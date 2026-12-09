@@ -292,5 +292,179 @@
       "Whisk the lemon juice and olive oil. Toss with the vegetables and chickpeas, then fold in the tuna.",
       "Divide into two portions."
     ]
+  },
+  {
+    "id": "rajma-quinoa-curry",
+    "name": "Tomato Rajma & Quinoa Bowl",
+    "description": "A thick tomato and cumin curry over quinoa with a cool yoghurt topping.",
+    "category": "Rajma",
+    "diet": "vegetarian",
+    "meal": "dinner",
+    "activeMinutes": 15,
+    "time": "15 min active",
+    "servings": 1,
+    "inspiration": "https://www.nhs.uk/healthier-families/recipes/kidney-bean-rajma-curry/",
+    "nutritionNote": "Estimated from USDA FoodData Central SR Legacy ingredient records.",
+    "ingredients": [
+      {
+        "fdcId": 175194,
+        "grams": 125,
+        "name": "Cooked red kidney beans, drained"
+      },
+      {
+        "fdcId": 170894,
+        "grams": 170,
+        "name": "Plain nonfat Greek yoghurt"
+      },
+      {
+        "fdcId": 170923,
+        "grams": 2,
+        "name": "Ground cumin"
+      },
+      {
+        "fdcId": 168917,
+        "grams": 75,
+        "name": "Cooked quinoa"
+      },
+      {
+        "fdcId": 170457,
+        "grams": 180,
+        "name": "Tomatoes"
+      },
+      {
+        "fdcId": 170000,
+        "grams": 50,
+        "name": "Onion"
+      },
+      {
+        "fdcId": 169230,
+        "grams": 5,
+        "name": "Garlic"
+      },
+      {
+        "fdcId": 171413,
+        "grams": 4,
+        "name": "Olive oil"
+      }
+    ],
+    "steps": [
+      "Dice the onion and tomatoes and mince the garlic. Cook the onion in the oil over medium heat until soft, about 5 minutes. Add garlic and cumin and stir for 30 seconds.",
+      "Add tomatoes and cook 8–10 minutes until they break down. Add the beans and simmer for 5 minutes, crushing a spoonful against the pan to thicken the sauce.",
+      "Warm the quinoa and spoon over the curry. Finish with all the yoghurt."
+    ]
+  },
+  {
+    "id": "rajma-edamame-salad",
+    "name": "Lemon Rajma & Edamame Salad",
+    "description": "A vegan bean salad with crunchy vegetables and a lemon-cumin dressing.",
+    "category": "Rajma",
+    "diet": "vegan",
+    "meal": "lunch",
+    "activeMinutes": 15,
+    "time": "15 min active",
+    "servings": 1,
+    "inspiration": "https://www.ushacook.com/en/recipes/kidney-beans-rajma-salad",
+    "nutritionNote": "Estimated from USDA FoodData Central SR Legacy ingredient records.",
+    "ingredients": [
+      {
+        "fdcId": 175194,
+        "grams": 125,
+        "name": "Cooked red kidney beans, drained"
+      },
+      {
+        "fdcId": 168411,
+        "grams": 160,
+        "name": "Cooked shelled edamame, drained"
+      },
+      {
+        "fdcId": 168409,
+        "grams": 100,
+        "name": "Cucumber"
+      },
+      {
+        "fdcId": 170108,
+        "grams": 100,
+        "name": "Red pepper"
+      },
+      {
+        "fdcId": 170000,
+        "grams": 25,
+        "name": "Onion"
+      },
+      {
+        "fdcId": 167747,
+        "grams": 15,
+        "name": "Lemon juice"
+      },
+      {
+        "fdcId": 170923,
+        "grams": 2,
+        "name": "Ground cumin"
+      }
+    ],
+    "steps": [
+      "Cook shelled edamame according to its packet. Drain and let it cool while you dice the cucumber, pepper and onion.",
+      "Whisk lemon juice with cumin. Toss both beans with the vegetables and dressing. Serve immediately or chill until serving."
+    ]
+  },
+  {
+    "id": "rajma-roasted-chaat",
+    "name": "Roasted Cauliflower & Rajma Chaat Bowl",
+    "description": "Cumin-roasted cauliflower and warm rajma over lemon yoghurt.",
+    "category": "Rajma",
+    "diet": "vegetarian",
+    "meal": "lunch",
+    "activeMinutes": 15,
+    "time": "15 min active",
+    "servings": 1,
+    "inspiration": "https://www.ishrikitchen.com/post/rajma-chaat",
+    "nutritionNote": "Estimated from USDA FoodData Central SR Legacy ingredient records.",
+    "ingredients": [
+      {
+        "fdcId": 175194,
+        "grams": 125,
+        "name": "Cooked red kidney beans, drained"
+      },
+      {
+        "fdcId": 170894,
+        "grams": 200,
+        "name": "Plain nonfat Greek yoghurt"
+      },
+      {
+        "fdcId": 169986,
+        "grams": 200,
+        "name": "Cauliflower"
+      },
+      {
+        "fdcId": 171413,
+        "grams": 5,
+        "name": "Olive oil"
+      },
+      {
+        "fdcId": 170000,
+        "grams": 30,
+        "name": "Onion"
+      },
+      {
+        "fdcId": 170457,
+        "grams": 100,
+        "name": "Tomato"
+      },
+      {
+        "fdcId": 167747,
+        "grams": 15,
+        "name": "Lemon juice"
+      },
+      {
+        "fdcId": 170923,
+        "grams": 2,
+        "name": "Ground cumin"
+      }
+    ],
+    "steps": [
+      "Toss bite-size cauliflower florets with oil and half the cumin. Roast at 220°C for 22–28 minutes, turning halfway, until browned and tender.",
+      "Warm the drained beans with the remaining cumin and a splash of water. Dice the onion and tomato.",
+      "Stir lemon juice into the yoghurt. Top with the beans, roasted cauliflower, onion and tomato."
+    ]
   }
 ]

@@ -40,11 +40,19 @@ function displayRecipe(recipe) {
   body.append(element('p',recipe.category+' · '+recipe.time),element('h2',recipe.name),element('p',recipe.description));
   const stats = element('ul',undefined,'recipe-stats');
   const names = ['kcal','g protein','g carbs','g fat'];
-  keys.forEach((key,index)=>stats.append(element('li',format.format(recipe.nutrition[key])+' '+names[index])));
+  keys.forEach((key,index)=>{
+    if (Number.isFinite(recipe.nutrition[key])) stats.append(element('li',format.format(recipe.nutrition[key])+' '+names[index]));
+  });
   if (Number.isFinite(recipe.nutrition.fiber)) stats.append(element('li',format.format(recipe.nutrition.fiber)+' g fiber'));
   const diet = {vegan:'Vegan',vegetarian:'Vegetarian','non-veg':'Non-veg'}[recipe.diet];
   if (diet) stats.append(element('li',diet));
   body.append(stats,element('small','Estimated per serving · Makes '+recipe.servings));
+  if (recipe.nutritionNote) body.append(element('p',recipe.nutritionNote,'recipe-credit'));
+  if (recipe.inspiration) {
+    const link = element('a','Recipe inspiration','recipe-credit');
+    link.href = recipe.inspiration;
+    body.append(link);
+  }
   const details = element('details');
   details.append(element('summary','Ingredients and method'));
   const ingredients = element('ul');
@@ -52,6 +60,19 @@ function displayRecipe(recipe) {
   const method = element('ol');
   for (const step of recipe.steps) method.append(element('li',step));
   details.append(element('h3','Ingredients'),ingredients,element('h3','Method'),method);
+  if (recipe.category==='Rajma') {
+    const safety = element('a','FDA kidney-bean preparation guidance','recipe-credit');
+    safety.href = 'https://www.fda.gov/media/83271/download';
+    details.append(safety);
+  }
+  body.append(details);
+  if (recipe.image) card.append(recipePhoto(recipe));
+  else card.classList.add('no-photo');
+  card.append(body);
+  if (!keys.every(key=>Number.isFinite(recipe.nutrition[key]))) {
+    body.append(element('small','Diary logging and ingredient editing require all four macros.'));
+    return card;
+  }
   const controls = element('div',undefined,'recipe-actions');
   const save = element('button','Save to my library','primary');
   const originalId = 'momentum-public:'+recipe.id;
@@ -88,32 +109,36 @@ function displayRecipe(recipe) {
     }
   };
   controls.append(save,customize,status);
-  body.append(details,controls);
-  card.append(recipePhoto(recipe),body);
+  body.append(controls);
   return card;
 }
-Promise.all([loadJson('public-recipes.json'),loadJson('catalog.json')]).then(([published,foods])=>{
+Promise.all([loadJson('public-recipes.json'),loadJson('catalog.json'),loadJson('rajma-recipes.json')]).then(([published,foods,rajma])=>{
   const catalog=new Map(foods.map(food=>[food.source.split(' · ').at(-1),food]));
   const ids = new Set();
-  const recipes = published.flatMap(recipe=>{
+  const recipes = [...published,...rajma].flatMap(recipe=>{
     const text = value=>typeof value==='string' && !!value.trim();
     if (!recipe || !/^[a-z0-9-]{1,80}$/.test(recipe.id) || ids.has(recipe.id) ||
-        !['name','description','category','time','image'].every(key=>text(recipe[key])) || recipe.name.length>160 ||
+        !['name','description','category','time'].every(key=>text(recipe[key])) || recipe.name.length>160 ||
         !Number.isInteger(recipe.servings) || recipe.servings<1 || recipe.servings>1000 ||
         !Array.isArray(recipe.steps) || !recipe.steps.length || !recipe.steps.every(text) ||
         !Array.isArray(recipe.ingredients) || !recipe.ingredients.length) return [];
     const rows = recipe.ingredients.flatMap(ingredient=>{
-      const food = catalog.get(String(ingredient?.fdcId));
+      const food = catalog.get(String(ingredient?.fdcId)) ?? ingredient?.per100;
       const {grams,name} = ingredient ?? {};
-      if (!food || !text(name) || name.length>500 || !Number.isFinite(grams) || grams<1 || grams>100000) return [];
-      return [{name,unit:'100 g',amount:grams/100,source:food.source,
-        ...Object.fromEntries([...keys,...extras].filter(key=>Number.isFinite(food[key])).map(key=>[key,food[key]]))}];
+      if (!food || !text(name) || name.length>500 || !Number.isFinite(grams) || grams<=0 || grams>100000) return [];
+      return [{name,unit:'100 g',amount:grams/100,source:food.source ?? 'Vegetarian Rajma Collection estimate',
+        ...Object.fromEntries([...keys,...extras].filter(key=>Number.isFinite(food[key]) && food[key]>=0).map(key=>[key,food[key]]))}];
     });
     if (rows.length!==recipe.ingredients.length) return [];
     ids.add(recipe.id);
     const nutrition = Object.fromEntries([...keys,'fiber'].filter(key=>rows.every(row=>Number.isFinite(row[key])))
       .map(key=>[key,rows.reduce((total,row)=>total+row[key]*row.amount,0)/recipe.servings]));
-    return [{...recipe,rows,nutrition}];
+    if (!['kcal','protein','fiber'].every(key=>Number.isFinite(nutrition[key])) && !keys.every(key=>Number.isFinite(nutrition[key]))) return [];
+    const steps = recipe.category==='Rajma' ? [
+      'Use fully cooked kidney beans, weighed after draining. If starting from dry, soak at least 5 hours, discard the soaking water, then vigorously boil in fresh water for at least 30 minutes and continue cooking until tender. For canned beans, drain and rinse.',
+      ...recipe.steps
+    ] : recipe.steps;
+    return [{...recipe,steps,rows,nutrition}];
   });
   for (const name of [...new Set(recipes.map(recipe=>recipe.category))].sort()) category.append(new Option(name,name));
   function render() {
@@ -125,7 +150,7 @@ Promise.all([loadJson('public-recipes.json'),loadJson('catalog.json')]).then(([p
       const energyMatch = !filters.energy || (filters.energy==='lighter' && n.kcal<=350) ||
         (filters.energy==='moderate' && n.kcal>350 && n.kcal<=550) || (filters.energy==='higher' && n.kcal>550);
       return dietMatch && energyMatch && (!category.value || recipe.category===category.value) &&
-        (!filters.meal || recipe.meal===filters.meal) && (!filters.prep || recipe.tags?.includes(filters.prep)) &&
+        (!filters.meal || recipe.meal?.toLowerCase()===filters.meal.toLowerCase()) && (!filters.prep || recipe.tags?.includes(filters.prep)) &&
         (!filters.protein || n.protein>=Number(filters.protein)) && (!filters.fiber || n.fiber>=Number(filters.fiber)) &&
         (!filters.carbs || n.carbs<=Number(filters.carbs)) &&
         (!filters.minutes || (recipe.activeMinutes ?? Infinity)<=Number(filters.minutes)) &&

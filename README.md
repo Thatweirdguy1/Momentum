@@ -10,7 +10,7 @@
 
 | | |
 | --- | --- |
-| **Find foods** | Search 31,092 searchable food and restaurant records, enter a packaged barcode, reuse recent foods, or enter calories and macros directly. |
+| **Find foods** | Search 31,108 food, packaged-product, and restaurant records, enter a packaged barcode, reuse recent foods, or enter calories and macros directly. |
 | **Log your day** | Use one Log Food button for breakfast, lunch, dinner, and one Snacks section. Track meal macros, water, and notes, or copy foods to another date. |
 | **Save what you cook** | Build foods, meals, and recipes directly in the library without logging them. Reuse meals or scale a recipe by servings. |
 | **Keep your data** | Export food entries as CSV, or export and restore a complete JSON backup including saved meals and recipes. |
@@ -60,6 +60,18 @@ The current design uses olive ink, warm paper, and citron. The landing page incl
 | Library and settings | [Addy](https://onepagelove.com/addy), [Luffu](https://onepagelove.com/luffu) |
 
 ## Nutrition sources
+
+### Packaged foods
+
+Select **Packaged labels** in Log Food to search 16 region- and product-specific entries, including Ragu, Heinz, Myprotein, Optimum Nutrition, Pepsi, Coca-Cola, Lay’s, Haldiram’s, Hershey’s, Cadbury, and fairlife. Each result links to its manufacturer label, manufacturer PDF, or identified retailer label transcription. Values use the published serving. Match the market, flavour and package to your own label.
+
+[USDA Global Branded Foods](https://fdc.nal.usda.gov/food-search/?type=Branded) provides searchable label data and [bulk downloads](https://fdc.nal.usda.gov/download-datasets/). Momentum supports [Open Food Facts](https://openfoodfacts.github.io/documentation/docs/Product-Opener/api/) by barcode. [PackSense India](https://huggingface.co/datasets/PackSense/packsense-india) is an Open Food Facts–derived research lead for Indian products. The bulk databases and PackSense are external resources.
+
+### Rajma recipe collection
+
+Open **Momentum Recipes** and choose **Rajma**. Thirteen supplied recipes use the collection’s ingredient assumptions for calories, protein and fibre. The importer checks each displayed ingredient row, recalculates serving totals from unrounded inputs, and tests the collection’s targets on each recipe and the optional sesame variant. The calculation can be rerun with `python build_rajma_recipes.py PATH_TO_Vegetarian_Rajma_Recipe_Collection.md`.
+
+Three original adaptations inspired by the [NHS rajma curry](https://www.nhs.uk/healthier-families/recipes/kidney-bean-rajma-curry/), [Usha Cook’s kidney-bean salad](https://www.ushacook.com/en/recipes/kidney-beans-rajma-salad), and [Ishri’s rajma chaat](https://www.ishrikitchen.com/post/rajma-chaat) use USDA SR Legacy ingredient records. The three adaptations can be saved, copied, and edited. All Rajma cards include [FDA kidney-bean preparation guidance](https://www.fda.gov/media/83271/download). The figures are recipe estimates and the recipes have not been kitchen-tested.
 
 The searchable catalog includes 7,793 USDA SR Legacy foods, 5,431 [USDA FNDDS 2021–23 survey foods](https://fdc.nal.usda.gov/download-datasets/), 374 USDA Foundation Foods, and 236 restaurant items. Run `python build_catalog.py` for SR Legacy and `python build_catalog.py --survey` for FNDDS. Use the same builder with `--foundation` for the October 2026 USDA Foundation release. Barcode results come from [Open Food Facts](https://openfoodfacts.github.io/documentation/docs/Product-Opener/api/) under ODbL. Verify packaged foods against the product label. Default goals are editable placeholders.
 
