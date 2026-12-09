@@ -1,0 +1,2362 @@
+[
+  {
+    "name": "McDonald's India (North & East) · Veg Mc Muffin",
+    "unit": "119 g",
+    "kcal": 303.35,
+    "protein": 10.22,
+    "carbs": 38.86,
+    "fat": 11.78,
+    "source": "McDonald's India (North & East) nutrition sheet",
+    "sourceUrl": "https://mcdindia.com/wp-content/uploads/2025/12/product-nutritional-information-bookletpdf.pdf#page=2"
+  },
+  {
+    "name": "McDonald's India (North & East) · Hash Brown",
+    "unit": "64 g",
+    "kcal": 136.8,
+    "protein": 1.93,
+    "carbs": 15.63,
+    "fat": 7.32,
+    "source": "McDonald's India (North & East) nutrition sheet",
+    "sourceUrl": "https://mcdindia.com/wp-content/uploads/2025/12/product-nutritional-information-bookletpdf.pdf#page=3"
+  },
+  {
+    "name": "McDonald's India (North & East) · Egg Mc Muffin",
+    "unit": "112 g",
+    "kcal": 283.46,
+    "protein": 14.05,
+    "carbs": 28.12,
+    "fat": 12.31,
+    "source": "McDonald's India (North & East) nutrition sheet",
+    "sourceUrl": "https://mcdindia.com/wp-content/uploads/2025/12/product-nutritional-information-bookletpdf.pdf#page=4"
+  },
+  {
+    "name": "McDonald's India (North & East) · Veg Supreme Mc Muffin",
+    "unit": "140 g",
+    "kcal": 347.96,
+    "protein": 10.5,
+    "carbs": 40.96,
+    "fat": 15.78,
+    "source": "McDonald's India (North & East) nutrition sheet",
+    "sourceUrl": "https://mcdindia.com/wp-content/uploads/2025/12/product-nutritional-information-bookletpdf.pdf#page=5"
+  },
+  {
+    "name": "McDonald's India (North & East) · McVeggie Burger",
+    "unit": "168 g",
+    "kcal": 387.88,
+    "protein": 10.24,
+    "carbs": 56.54,
+    "fat": 13.83,
+    "source": "McDonald's India (North & East) nutrition sheet",
+    "sourceUrl": "https://mcdindia.com/wp-content/uploads/2025/12/product-nutritional-information-bookletpdf.pdf#page=6"
+  },
+  {
+    "name": "McDonald's India (North & East) · Veg Surprise Burger",
+    "unit": "132 g",
+    "kcal": 313.44,
+    "protein": 5.71,
+    "carbs": 39.84,
+    "fat": 14.95,
+    "source": "McDonald's India (North & East) nutrition sheet",
+    "sourceUrl": "https://mcdindia.com/wp-content/uploads/2025/12/product-nutritional-information-bookletpdf.pdf#page=7"
+  },
+  {
+    "name": "McDonald's India (North & East) · Sausage Mc Muffin",
+    "unit": "112 g",
+    "kcal": 281.44,
+    "protein": 16.25,
+    "carbs": 28.62,
+    "fat": 10.81,
+    "source": "McDonald's India (North & East) nutrition sheet",
+    "sourceUrl": "https://mcdindia.com/wp-content/uploads/2025/12/product-nutritional-information-bookletpdf.pdf#page=8"
+  },
+  {
+    "name": "McDonald's India (North & East) · Desi Dragon Burger",
+    "unit": "140 g",
+    "kcal": 323.72,
+    "protein": 6.34,
+    "carbs": 41.22,
+    "fat": 6.6,
+    "source": "McDonald's India (North & East) nutrition sheet",
+    "sourceUrl": "https://mcdindia.com/wp-content/uploads/2025/12/product-nutritional-information-bookletpdf.pdf#page=9"
+  },
+  {
+    "name": "McDonald's India (North & East) · Aloo Tikki Burger",
+    "unit": "146 g",
+    "kcal": 339.52,
+    "protein": 8.5,
+    "carbs": 50.27,
+    "fat": 11.31,
+    "source": "McDonald's India (North & East) nutrition sheet",
+    "sourceUrl": "https://mcdindia.com/wp-content/uploads/2025/12/product-nutritional-information-bookletpdf.pdf#page=10"
+  },
+  {
+    "name": "McDonald's India (North & East) · Cripsy Veggie Burger",
+    "unit": "212 g",
+    "kcal": 482.33,
+    "protein": 9.9,
+    "carbs": 62.37,
+    "fat": 19.8,
+    "source": "McDonald's India (North & East) nutrition sheet",
+    "sourceUrl": "https://mcdindia.com/wp-content/uploads/2025/12/product-nutritional-information-bookletpdf.pdf#page=11"
+  },
+  {
+    "name": "McDonald's India (North & East) · McSpicy Paneer Burger",
+    "unit": "199 g",
+    "kcal": 646.52,
+    "protein": 20.29,
+    "carbs": 52.33,
+    "fat": 39.45,
+    "source": "McDonald's India (North & East) nutrition sheet",
+    "sourceUrl": "https://mcdindia.com/wp-content/uploads/2025/12/product-nutritional-information-bookletpdf.pdf#page=12"
+  },
+  {
+    "name": "McDonald's India (North & East) · McSpicy Paneer Wrap",
+    "unit": "250 g",
+    "kcal": 674.68,
+    "protein": 20.96,
+    "carbs": 59.27,
+    "fat": 39.1,
+    "source": "McDonald's India (North & East) nutrition sheet",
+    "sourceUrl": "https://mcdindia.com/wp-content/uploads/2025/12/product-nutritional-information-bookletpdf.pdf#page=13"
+  },
+  {
+    "name": "McDonald's India (North & East) · Butter Paneer Grilled Burger",
+    "unit": "142 g",
+    "kcal": 382.26,
+    "protein": 12.85,
+    "carbs": 44.12,
+    "fat": 17.15,
+    "source": "McDonald's India (North & East) nutrition sheet",
+    "sourceUrl": "https://mcdindia.com/wp-content/uploads/2025/12/product-nutritional-information-bookletpdf.pdf#page=14"
+  },
+  {
+    "name": "McDonald's India (North & East) · Cheesy Mushroom Burger",
+    "unit": "220 g",
+    "kcal": 778.21,
+    "protein": 20.82,
+    "carbs": 75.34,
+    "fat": 44.35,
+    "source": "McDonald's India (North & East) nutrition sheet",
+    "sourceUrl": "https://mcdindia.com/wp-content/uploads/2025/12/product-nutritional-information-bookletpdf.pdf#page=15"
+  },
+  {
+    "name": "McDonald's India (North & East) · Pizza Puff",
+    "unit": "87 g",
+    "kcal": 225.21,
+    "protein": 5.45,
+    "carbs": 24.79,
+    "fat": 11.44,
+    "source": "McDonald's India (North & East) nutrition sheet",
+    "sourceUrl": "https://mcdindia.com/wp-content/uploads/2025/12/product-nutritional-information-bookletpdf.pdf#page=16"
+  },
+  {
+    "name": "McDonald's India (North & East) · McEgg Burger",
+    "unit": "115 g",
+    "kcal": 262.77,
+    "protein": 12.0,
+    "carbs": 31.0,
+    "fat": 10.0,
+    "source": "McDonald's India (North & East) nutrition sheet",
+    "sourceUrl": "https://mcdindia.com/wp-content/uploads/2025/12/product-nutritional-information-bookletpdf.pdf#page=17"
+  },
+  {
+    "name": "McDonald's India (North & East) · Chicken Puff",
+    "unit": "80 g",
+    "kcal": 212.6,
+    "protein": 5.13,
+    "carbs": 22.28,
+    "fat": 11.44,
+    "source": "McDonald's India (North & East) nutrition sheet",
+    "sourceUrl": "https://mcdindia.com/wp-content/uploads/2025/12/product-nutritional-information-bookletpdf.pdf#page=18"
+  },
+  {
+    "name": "McDonald's India (North & East) · McChicken Burger",
+    "unit": "173 g",
+    "kcal": 396.77,
+    "protein": 15.66,
+    "carbs": 47.98,
+    "fat": 15.7,
+    "source": "McDonald's India (North & East) nutrition sheet",
+    "sourceUrl": "https://mcdindia.com/wp-content/uploads/2025/12/product-nutritional-information-bookletpdf.pdf#page=19"
+  },
+  {
+    "name": "McDonald's India (North & East) · Chicken McGrill Burger",
+    "unit": "142 g",
+    "kcal": 274.17,
+    "protein": 13.19,
+    "carbs": 36.18,
+    "fat": 8.52,
+    "source": "McDonald's India (North & East) nutrition sheet",
+    "sourceUrl": "https://mcdindia.com/wp-content/uploads/2025/12/product-nutritional-information-bookletpdf.pdf#page=20"
+  },
+  {
+    "name": "McDonald's India (North & East) · Butter Chicken Grilled Burger",
+    "unit": "153 g",
+    "kcal": 357.01,
+    "protein": 17.06,
+    "carbs": 39.76,
+    "fat": 14.41,
+    "source": "McDonald's India (North & East) nutrition sheet",
+    "sourceUrl": "https://mcdindia.com/wp-content/uploads/2025/12/product-nutritional-information-bookletpdf.pdf#page=21"
+  },
+  {
+    "name": "McDonald's India (North & East) · Filet-o-Fish Burger",
+    "unit": "136 g",
+    "kcal": 345.11,
+    "protein": 15.44,
+    "carbs": 38.85,
+    "fat": 14.16,
+    "source": "McDonald's India (North & East) nutrition sheet",
+    "sourceUrl": "https://mcdindia.com/wp-content/uploads/2025/12/product-nutritional-information-bookletpdf.pdf#page=22"
+  },
+  {
+    "name": "McDonald's India (North & East) · Cheesy Chicken Burger",
+    "unit": "235 g",
+    "kcal": 496.74,
+    "protein": 29.86,
+    "carbs": 41.7,
+    "fat": 22.92,
+    "source": "McDonald's India (North & East) nutrition sheet",
+    "sourceUrl": "https://mcdindia.com/wp-content/uploads/2025/12/product-nutritional-information-bookletpdf.pdf#page=23"
+  },
+  {
+    "name": "McDonald's India (North & East) · McCrispy Chicken Burger",
+    "unit": "227 g",
+    "kcal": 507.72,
+    "protein": 22.32,
+    "carbs": 49.38,
+    "fat": 27.65,
+    "source": "McDonald's India (North & East) nutrition sheet",
+    "sourceUrl": "https://mcdindia.com/wp-content/uploads/2025/12/product-nutritional-information-bookletpdf.pdf#page=24"
+  },
+  {
+    "name": "McDonald's India (North & East) · Veg Maharaja Mac",
+    "unit": "306 g",
+    "kcal": 832.67,
+    "protein": 24.17,
+    "carbs": 93.84,
+    "fat": 37.94,
+    "source": "McDonald's India (North & East) nutrition sheet",
+    "sourceUrl": "https://mcdindia.com/wp-content/uploads/2025/12/product-nutritional-information-bookletpdf.pdf#page=25"
+  },
+  {
+    "name": "McDonald's India (North & East) · Saucy Wrap - Egg",
+    "unit": "132 g",
+    "kcal": 283.78,
+    "protein": 7.34,
+    "carbs": 29.48,
+    "fat": 15.13,
+    "source": "McDonald's India (North & East) nutrition sheet",
+    "sourceUrl": "https://mcdindia.com/wp-content/uploads/2025/12/product-nutritional-information-bookletpdf.pdf#page=26"
+  },
+  {
+    "name": "McDonald's India (North & East) · Saucy Wrap - Chicken",
+    "unit": "137 g",
+    "kcal": 312.1,
+    "protein": 13.6,
+    "carbs": 30.83,
+    "fat": 14.9,
+    "source": "McDonald's India (North & East) nutrition sheet",
+    "sourceUrl": "https://mcdindia.com/wp-content/uploads/2025/12/product-nutritional-information-bookletpdf.pdf#page=27"
+  },
+  {
+    "name": "McDonald's India (North & East) · Saucy Wrap - Aloo",
+    "unit": "147 g",
+    "kcal": 386.92,
+    "protein": 7.19,
+    "carbs": 41.94,
+    "fat": 21.1,
+    "source": "McDonald's India (North & East) nutrition sheet",
+    "sourceUrl": "https://mcdindia.com/wp-content/uploads/2025/12/product-nutritional-information-bookletpdf.pdf#page=28"
+  },
+  {
+    "name": "McDonald's India (North & East) · Hot Coffee",
+    "unit": "200 ml",
+    "kcal": 6.8,
+    "protein": 0.0,
+    "carbs": 1.7,
+    "fat": 0.0,
+    "source": "McDonald's India (North & East) nutrition sheet",
+    "sourceUrl": "https://mcdindia.com/wp-content/uploads/2025/12/product-nutritional-information-bookletpdf.pdf#page=32"
+  },
+  {
+    "name": "McDonald's India (North & East) · Soft Serve Cone",
+    "unit": "81.29 g",
+    "kcal": 85.73,
+    "protein": 1.99,
+    "carbs": 15.23,
+    "fat": 1.82,
+    "source": "McDonald's India (North & East) nutrition sheet",
+    "sourceUrl": "https://mcdindia.com/wp-content/uploads/2025/12/product-nutritional-information-bookletpdf.pdf#page=33"
+  },
+  {
+    "name": "McDonald's India (North & East) · McSwirl ButterScotch",
+    "unit": "94.78 g",
+    "kcal": 173.54,
+    "protein": 2.82,
+    "carbs": 22.18,
+    "fat": 8.11,
+    "source": "McDonald's India (North & East) nutrition sheet",
+    "sourceUrl": "https://mcdindia.com/wp-content/uploads/2025/12/product-nutritional-information-bookletpdf.pdf#page=35"
+  },
+  {
+    "name": "McDonald's India (North & East) · McSwirl Mango dip",
+    "unit": "91 g",
+    "kcal": 150.03,
+    "protein": 2.6,
+    "carbs": 19.4,
+    "fat": 9.32,
+    "source": "McDonald's India (North & East) nutrition sheet",
+    "sourceUrl": "https://mcdindia.com/wp-content/uploads/2025/12/product-nutritional-information-bookletpdf.pdf#page=38"
+  },
+  {
+    "name": "McDonald's India (North & East) · McSwirl Chocodip",
+    "unit": "93.29 g",
+    "kcal": 160.14,
+    "protein": 2.71,
+    "carbs": 20.92,
+    "fat": 7.14,
+    "source": "McDonald's India (North & East) nutrition sheet",
+    "sourceUrl": "https://mcdindia.com/wp-content/uploads/2025/12/product-nutritional-information-bookletpdf.pdf#page=41"
+  },
+  {
+    "name": "McDonald's India (North & East) · Schweppes Packaged Water",
+    "unit": "500 ml",
+    "kcal": 0.0,
+    "protein": 0.0,
+    "carbs": 0.0,
+    "fat": 0.0,
+    "source": "McDonald's India (North & East) nutrition sheet",
+    "sourceUrl": "https://mcdindia.com/wp-content/uploads/2025/12/product-nutritional-information-bookletpdf.pdf#page=61"
+  },
+  {
+    "name": "Burger King India (2022) · Crispy Veg",
+    "unit": "137 g",
+    "kcal": 361.0,
+    "protein": 7.2,
+    "carbs": 52.0,
+    "fat": 13.7,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=1"
+  },
+  {
+    "name": "Burger King India (2022) · Tikki Twist Burger",
+    "unit": "145 g",
+    "kcal": 406.0,
+    "protein": 8.6,
+    "carbs": 57.1,
+    "fat": 16.0,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=1"
+  },
+  {
+    "name": "Burger King India (2022) · Veg Tikki Twist Double Patty Burger",
+    "unit": "208 g",
+    "kcal": 598.0,
+    "protein": 12.4,
+    "carbs": 77.4,
+    "fat": 26.6,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=1"
+  },
+  {
+    "name": "Burger King India (2022) · Veg Makhani Burst Veg",
+    "unit": "135 g",
+    "kcal": 315.0,
+    "protein": 9.6,
+    "carbs": 48.5,
+    "fat": 9.2,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=1"
+  },
+  {
+    "name": "Burger King India (2022) · Veg Makhani Burst Double Patty Burger",
+    "unit": "202 g",
+    "kcal": 478.0,
+    "protein": 11.6,
+    "carbs": 67.0,
+    "fat": 18.2,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=1"
+  },
+  {
+    "name": "Burger King India (2022) · Crispy Veg Double Patty",
+    "unit": "204 g",
+    "kcal": 521.0,
+    "protein": 13.7,
+    "carbs": 72.8,
+    "fat": 19.4,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=1"
+  },
+  {
+    "name": "Burger King India (2022) · Classic Veg",
+    "unit": "152 g",
+    "kcal": 350.0,
+    "protein": 7.4,
+    "carbs": 51.1,
+    "fat": 12.8,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=1"
+  },
+  {
+    "name": "Burger King India (2022) · Lite Whopper Jr Veg",
+    "unit": "194 g",
+    "kcal": 456.0,
+    "protein": 7.2,
+    "carbs": 61.6,
+    "fat": 20.0,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=1"
+  },
+  {
+    "name": "Burger King India (2022) · Crunchy Veg Whopper",
+    "unit": "285 g",
+    "kcal": 698.0,
+    "protein": 9.1,
+    "carbs": 91.7,
+    "fat": 32.6,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=1"
+  },
+  {
+    "name": "Burger King India (2022) · Hot N Cheezy burger",
+    "unit": "256 g",
+    "kcal": 667.0,
+    "protein": 16.6,
+    "carbs": 78.1,
+    "fat": 32.0,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=1"
+  },
+  {
+    "name": "Burger King India (2022) · Paneer Royale",
+    "unit": "255 g",
+    "kcal": 558.0,
+    "protein": 18.9,
+    "carbs": 84.0,
+    "fat": 29.0,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=1"
+  },
+  {
+    "name": "Burger King India (2022) · Indie Tikka Veg Whopper",
+    "unit": "328 g",
+    "kcal": 745.0,
+    "protein": 15.9,
+    "carbs": 100.6,
+    "fat": 31.1,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=1"
+  },
+  {
+    "name": "Burger King India (2022) · Crispy Veg Wrap",
+    "unit": "145 g",
+    "kcal": 362.0,
+    "protein": 7.7,
+    "carbs": 55.0,
+    "fat": 16.1,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=1"
+  },
+  {
+    "name": "Burger King India (2022) · Crunchy Veg Volcano",
+    "unit": "105 g",
+    "kcal": 246.0,
+    "protein": 3.0,
+    "carbs": 29.7,
+    "fat": 12.8,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=1"
+  },
+  {
+    "name": "Burger King India (2022) · King Egg Wrap",
+    "unit": "154 g",
+    "kcal": 289.0,
+    "protein": 9.2,
+    "carbs": 43.3,
+    "fat": 18.2,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=1"
+  },
+  {
+    "name": "Burger King India (2022) · Crunchy Chicken Volcano",
+    "unit": "135 g",
+    "kcal": 262.0,
+    "protein": 5.1,
+    "carbs": 24.8,
+    "fat": 16.0,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=1"
+  },
+  {
+    "name": "Burger King India (2022) · Crispy Chicken Wrap",
+    "unit": "136 g",
+    "kcal": 359.0,
+    "protein": 13.3,
+    "carbs": 44.7,
+    "fat": 22.3,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=1"
+  },
+  {
+    "name": "Burger King India (2022) · Veg Strips 5 Pcs",
+    "unit": "70 g",
+    "kcal": 184.0,
+    "protein": 3.6,
+    "carbs": 22.5,
+    "fat": 8.8,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=1"
+  },
+  {
+    "name": "Burger King India (2022) · Chicken Fries 5 Pcs",
+    "unit": "63 g",
+    "kcal": 206.0,
+    "protein": 10.9,
+    "carbs": 19.9,
+    "fat": 9.2,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=1"
+  },
+  {
+    "name": "Burger King India (2022) · Regular Fries",
+    "unit": "74 g",
+    "kcal": 264.0,
+    "protein": 4.4,
+    "carbs": 37.7,
+    "fat": 10.6,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=1"
+  },
+  {
+    "name": "Burger King India (2022) · Medium Fries",
+    "unit": "114 g",
+    "kcal": 407.0,
+    "protein": 6.8,
+    "carbs": 58.1,
+    "fat": 16.3,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=1"
+  },
+  {
+    "name": "Burger King India (2022) · King Fries",
+    "unit": "150 g",
+    "kcal": 535.0,
+    "protein": 8.9,
+    "carbs": 76.5,
+    "fat": 21.5,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=1"
+  },
+  {
+    "name": "Burger King India (2022) · Peri Peri Fries Regular",
+    "unit": "79 g",
+    "kcal": 274.0,
+    "protein": 4.8,
+    "carbs": 39.2,
+    "fat": 10.9,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=1"
+  },
+  {
+    "name": "Burger King India (2022) · Peri Peri Fries Medium",
+    "unit": "119 g",
+    "kcal": 417.0,
+    "protein": 7.2,
+    "carbs": 59.6,
+    "fat": 16.6,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=1"
+  },
+  {
+    "name": "Burger King India (2022) · Peri Peri Fries King",
+    "unit": "155 g",
+    "kcal": 545.0,
+    "protein": 9.3,
+    "carbs": 78.0,
+    "fat": 21.8,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=1"
+  },
+  {
+    "name": "Burger King India (2022) · Cheesy Fries",
+    "unit": "154 g",
+    "kcal": 461.0,
+    "protein": 7.0,
+    "carbs": 40.1,
+    "fat": 22.9,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=1"
+  },
+  {
+    "name": "Burger King India (2022) · Hash Brown",
+    "unit": "60 g",
+    "kcal": 158.0,
+    "protein": 1.7,
+    "carbs": 19.7,
+    "fat": 8.1,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=1"
+  },
+  {
+    "name": "Burger King India (2022) · Easy cheesy Dip",
+    "unit": "20 g",
+    "kcal": 50.0,
+    "protein": 0.4,
+    "carbs": 2.2,
+    "fat": 4.4,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=1"
+  },
+  {
+    "name": "Burger King India (2022) · Sweet Spice Dip",
+    "unit": "20 g",
+    "kcal": 64.0,
+    "protein": 0.3,
+    "carbs": 4.4,
+    "fat": 5.1,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=1"
+  },
+  {
+    "name": "Burger King India (2022) · Fiery Hell Dip",
+    "unit": "20 g",
+    "kcal": 73.0,
+    "protein": 0.0,
+    "carbs": 2.0,
+    "fat": 7.2,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=1"
+  },
+  {
+    "name": "Burger King India (2022) · Cheese Slice",
+    "unit": "12 g",
+    "kcal": 41.0,
+    "protein": 2.4,
+    "carbs": 0.5,
+    "fat": 3.2,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=1"
+  },
+  {
+    "name": "Burger King India (2022) · Tomato Ketchup",
+    "unit": "8 g",
+    "kcal": 14.0,
+    "protein": 0.1,
+    "carbs": 3.5,
+    "fat": 0.1,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=1"
+  },
+  {
+    "name": "Burger King India (2022) · King Egg",
+    "unit": "143 g",
+    "kcal": 349.0,
+    "protein": 14.6,
+    "carbs": 40.4,
+    "fat": 14.3,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=1"
+  },
+  {
+    "name": "Burger King India (2022) · Crispy Chicken",
+    "unit": "125 g",
+    "kcal": 430.0,
+    "protein": 8.7,
+    "carbs": 47.7,
+    "fat": 22.8,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=1"
+  },
+  {
+    "name": "Burger King India (2022) · Makhani Chicken Burst",
+    "unit": "125 g",
+    "kcal": 316.0,
+    "protein": 10.7,
+    "carbs": 41.7,
+    "fat": 11.1,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=1"
+  },
+  {
+    "name": "Burger King India (2022) · Makhani Burst Double patty chicken",
+    "unit": "182 g",
+    "kcal": 476.0,
+    "protein": 20.8,
+    "carbs": 54.7,
+    "fat": 19.3,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=1"
+  },
+  {
+    "name": "Burger King India (2022) · Classic Chicken",
+    "unit": "139 g",
+    "kcal": 353.0,
+    "protein": 10.3,
+    "carbs": 45.5,
+    "fat": 14.4,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=1"
+  },
+  {
+    "name": "Burger King India (2022) · Spicy Grill Chicken",
+    "unit": "135 g",
+    "kcal": 313.0,
+    "protein": 16.0,
+    "carbs": 33.0,
+    "fat": 12.9,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=1"
+  },
+  {
+    "name": "Burger King India (2022) · Crispy Chicken Double Patty",
+    "unit": "182 g",
+    "kcal": 548.0,
+    "protein": 23.7,
+    "carbs": 59.4,
+    "fat": 24.0,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=1"
+  },
+  {
+    "name": "Burger King India (2022) · Lite Whopper Jr Chicken",
+    "unit": "167 g",
+    "kcal": 369.0,
+    "protein": 18.0,
+    "carbs": 43.4,
+    "fat": 13.7,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=1"
+  },
+  {
+    "name": "Burger King India (2022) · Chicken Tandoori",
+    "unit": "236 g",
+    "kcal": 460.0,
+    "protein": 25.2,
+    "carbs": 60.7,
+    "fat": 12.8,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=1"
+  },
+  {
+    "name": "Burger King India (2022) · Big Smoky Grilled Chicken",
+    "unit": "243 g",
+    "kcal": 595.0,
+    "protein": 30.6,
+    "carbs": 64.4,
+    "fat": 23.9,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=1"
+  },
+  {
+    "name": "Burger King India (2022) · Spiced Chicken Whopper",
+    "unit": "280 g",
+    "kcal": 619.0,
+    "protein": 22.4,
+    "carbs": 75.7,
+    "fat": 25.3,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=1"
+  },
+  {
+    "name": "Burger King India (2022) · Fiery Chicken Burger",
+    "unit": "247 g",
+    "kcal": 588.0,
+    "protein": 23.1,
+    "carbs": 64.0,
+    "fat": 26.6,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=1"
+  },
+  {
+    "name": "Burger King India (2022) · Indie Tikka Chicken whopper",
+    "unit": "328 g",
+    "kcal": 582.0,
+    "protein": 28.4,
+    "carbs": 74.9,
+    "fat": 18.8,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=1"
+  },
+  {
+    "name": "Burger King India (2022) · Indie Tikka Mutton whopper",
+    "unit": "342 g",
+    "kcal": 613.0,
+    "protein": 25.3,
+    "carbs": 74.7,
+    "fat": 23.7,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=1"
+  },
+  {
+    "name": "Burger King India (2022) · Classic Mutton Whopper",
+    "unit": "298 g",
+    "kcal": 673.0,
+    "protein": 32.8,
+    "carbs": 76.5,
+    "fat": 26.2,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=1"
+  },
+  {
+    "name": "Burger King India (2022) · Boneless Chicken Wings (4Pcs)",
+    "unit": "94 g",
+    "kcal": 212.0,
+    "protein": 16.6,
+    "carbs": 15.9,
+    "fat": 9.1,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=1"
+  },
+  {
+    "name": "Burger King India (2022) · Boneless Chicken Wings (7Pcs)",
+    "unit": "165 g",
+    "kcal": 371.0,
+    "protein": 29.2,
+    "carbs": 27.9,
+    "fat": 16.0,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=1"
+  },
+  {
+    "name": "Burger King India (2022) · Chicken Wings Fried ( 2Pcs)",
+    "unit": "70 g",
+    "kcal": 150.0,
+    "protein": 15.9,
+    "carbs": 0.8,
+    "fat": 9.3,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=1"
+  },
+  {
+    "name": "Burger King India (2022) · Chicken Wings Fried ( 4Pcs)",
+    "unit": "140 g",
+    "kcal": 300.0,
+    "protein": 31.8,
+    "carbs": 1.6,
+    "fat": 18.6,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=1"
+  },
+  {
+    "name": "Burger King India (2022) · Chicken Wings Fried ( 8Pcs)",
+    "unit": "280 g",
+    "kcal": 600.0,
+    "protein": 63.6,
+    "carbs": 3.2,
+    "fat": 37.1,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=1"
+  },
+  {
+    "name": "Burger King India (2022) · Chicken Wings Fried ( 15Pcs)",
+    "unit": "525 g",
+    "kcal": 1124.0,
+    "protein": 116.9,
+    "carbs": 6.0,
+    "fat": 68.2,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=1"
+  },
+  {
+    "name": "Burger King India (2022) · Chicken Wings Grilled ( 2Pcs)",
+    "unit": "65 g",
+    "kcal": 168.0,
+    "protein": 13.8,
+    "carbs": 18.1,
+    "fat": 4.4,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=1"
+  },
+  {
+    "name": "Burger King India (2022) · Chicken Wings Grilled ( 4Pcs)",
+    "unit": "126 g",
+    "kcal": 335.0,
+    "protein": 27.7,
+    "carbs": 36.2,
+    "fat": 8.8,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=1"
+  },
+  {
+    "name": "Burger King India (2022) · Chicken Wings Grilled ( 8Pcs)",
+    "unit": "252 g",
+    "kcal": 649.0,
+    "protein": 53.7,
+    "carbs": 70.2,
+    "fat": 17.2,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=1"
+  },
+  {
+    "name": "Burger King India (2022) · Chicken Wings Grilled ( 15Pcs)",
+    "unit": "532 g",
+    "kcal": 1350.0,
+    "protein": 113.3,
+    "carbs": 148.1,
+    "fat": 36.1,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=1"
+  },
+  {
+    "name": "Burger King India (2022) · Chocolate mousse cup",
+    "unit": "80 g",
+    "kcal": 200.0,
+    "protein": 2.2,
+    "carbs": 35.0,
+    "fat": 5.7,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=1"
+  },
+  {
+    "name": "Burger King India (2022) · Choco Lava Cake",
+    "unit": "80 g",
+    "kcal": 349.0,
+    "protein": 3.55,
+    "carbs": 44.384,
+    "fat": 4.904,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=1"
+  },
+  {
+    "name": "Burger King India (2022) · Loaded Sundae-Black Currant",
+    "unit": "90 g",
+    "kcal": 209.0,
+    "protein": 3.2,
+    "carbs": 31.0,
+    "fat": 8.0,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=1"
+  },
+  {
+    "name": "Burger King India (2022) · Hot -Espresso Small",
+    "unit": "240 g",
+    "kcal": 50.0,
+    "protein": 0.0,
+    "carbs": 12.0,
+    "fat": 0.7,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=2"
+  },
+  {
+    "name": "Burger King India (2022) · Espresso Regular",
+    "unit": "330 g",
+    "kcal": 69.0,
+    "protein": 0.0,
+    "carbs": 16.5,
+    "fat": 1.0,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=2"
+  },
+  {
+    "name": "Burger King India (2022) · Americano Small",
+    "unit": "240 g",
+    "kcal": 11.0,
+    "protein": 0.1,
+    "carbs": 0.0,
+    "fat": 1.2,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=2"
+  },
+  {
+    "name": "Burger King India (2022) · Americano Regular",
+    "unit": "330 g",
+    "kcal": 15.0,
+    "protein": 0.1,
+    "carbs": 0.0,
+    "fat": 1.7,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=2"
+  },
+  {
+    "name": "Burger King India (2022) · Cappuccino Small",
+    "unit": "240 g",
+    "kcal": 101.0,
+    "protein": 3.0,
+    "carbs": 9.8,
+    "fat": 5.8,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=2"
+  },
+  {
+    "name": "Burger King India (2022) · Cappuccino Regular",
+    "unit": "330 g",
+    "kcal": 139.0,
+    "protein": 4.1,
+    "carbs": 13.5,
+    "fat": 7.9,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=2"
+  },
+  {
+    "name": "Burger King India (2022) · Café Latte Small",
+    "unit": "240 g",
+    "kcal": 110.0,
+    "protein": 3.4,
+    "carbs": 9.8,
+    "fat": 6.5,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=2"
+  },
+  {
+    "name": "Burger King India (2022) · Café Latte Regular",
+    "unit": "330 g",
+    "kcal": 151.0,
+    "protein": 4.8,
+    "carbs": 13.5,
+    "fat": 8.9,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=2"
+  },
+  {
+    "name": "Burger King India (2022) · Mochaccino Small",
+    "unit": "240 g",
+    "kcal": 246.0,
+    "protein": 4.3,
+    "carbs": 41.0,
+    "fat": 5.8,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=2"
+  },
+  {
+    "name": "Burger King India (2022) · Mochaccino Regular",
+    "unit": "330 g",
+    "kcal": 338.0,
+    "protein": 5.9,
+    "carbs": 56.4,
+    "fat": 7.9,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=2"
+  },
+  {
+    "name": "Burger King India (2022) · Café Caramello Small",
+    "unit": "240 g",
+    "kcal": 222.0,
+    "protein": 2.5,
+    "carbs": 42.0,
+    "fat": 5.3,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=2"
+  },
+  {
+    "name": "Burger King India (2022) · Café Caramello Regular",
+    "unit": "330 g",
+    "kcal": 305.0,
+    "protein": 3.4,
+    "carbs": 57.8,
+    "fat": 7.3,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=2"
+  },
+  {
+    "name": "Burger King India (2022) · Irish Cappuccino Small",
+    "unit": "240 g",
+    "kcal": 169.0,
+    "protein": 1.9,
+    "carbs": 31.4,
+    "fat": 4.6,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=2"
+  },
+  {
+    "name": "Burger King India (2022) · Irish Cappuccino Regular",
+    "unit": "330 g",
+    "kcal": 232.0,
+    "protein": 2.6,
+    "carbs": 43.2,
+    "fat": 6.3,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=2"
+  },
+  {
+    "name": "Burger King India (2022) · Hazelnut Cappuccino Small",
+    "unit": "240 g",
+    "kcal": 178.0,
+    "protein": 2.8,
+    "carbs": 30.7,
+    "fat": 5.0,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=2"
+  },
+  {
+    "name": "Burger King India (2022) · Hazelnut Cappuccino Regular",
+    "unit": "330 g",
+    "kcal": 245.0,
+    "protein": 3.8,
+    "carbs": 42.2,
+    "fat": 6.9,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=2"
+  },
+  {
+    "name": "Burger King India (2022) · Hot Chocolate",
+    "unit": "240 g",
+    "kcal": 209.0,
+    "protein": 2.9,
+    "carbs": 36.2,
+    "fat": 6.6,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=2"
+  },
+  {
+    "name": "Burger King India (2022) · Classic cold coffee",
+    "unit": "350 g",
+    "kcal": 215.0,
+    "protein": 7.0,
+    "carbs": 24.2,
+    "fat": 9.5,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=2"
+  },
+  {
+    "name": "Burger King India (2022) · Mocha Frappe",
+    "unit": "350 g",
+    "kcal": 328.0,
+    "protein": 8.7,
+    "carbs": 48.3,
+    "fat": 10.2,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=2"
+  },
+  {
+    "name": "Burger King India (2022) · Caramello frappe",
+    "unit": "350 g",
+    "kcal": 294.0,
+    "protein": 7.5,
+    "carbs": 46.9,
+    "fat": 4.6,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=2"
+  },
+  {
+    "name": "Burger King India (2022) · Irish Frappe",
+    "unit": "350 g",
+    "kcal": 280.0,
+    "protein": 3.9,
+    "carbs": 50.4,
+    "fat": 8.8,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=2"
+  },
+  {
+    "name": "Burger King India (2022) · Hazelnut Frappe",
+    "unit": "350 g",
+    "kcal": 272.0,
+    "protein": 3.2,
+    "carbs": 49.0,
+    "fat": 10.5,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=2"
+  },
+  {
+    "name": "Burger King India (2022) · Berry Blast Thick shake",
+    "unit": "350 g",
+    "kcal": 553.0,
+    "protein": 7.0,
+    "carbs": 106.1,
+    "fat": 9.2,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=2"
+  },
+  {
+    "name": "Burger King India (2022) · Chocolate Thick shake",
+    "unit": "350 g",
+    "kcal": 531.0,
+    "protein": 8.2,
+    "carbs": 96.4,
+    "fat": 12.1,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=2"
+  },
+  {
+    "name": "Burger King India (2022) · Mango Thick shake",
+    "unit": "350 g",
+    "kcal": 433.0,
+    "protein": 9.3,
+    "carbs": 72.6,
+    "fat": 8.3,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=2"
+  },
+  {
+    "name": "Burger King India (2022) · Caramel Crunch Shake",
+    "unit": "350 g",
+    "kcal": 314.0,
+    "protein": 6.0,
+    "carbs": 56.0,
+    "fat": 6.0,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=2"
+  },
+  {
+    "name": "Burger King India (2022) · Choco Berry Shake",
+    "unit": "350 g",
+    "kcal": 405.0,
+    "protein": 5.2,
+    "carbs": 79.8,
+    "fat": 5.3,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=2"
+  },
+  {
+    "name": "Burger King India (2022) · Cold - Coffee Shots",
+    "unit": "150 g",
+    "kcal": 164.0,
+    "protein": 1.8,
+    "carbs": 34.2,
+    "fat": 2.1,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=2"
+  },
+  {
+    "name": "Burger King India (2022) · Cold -Coffee O Rum",
+    "unit": "330 g",
+    "kcal": 221.0,
+    "protein": 4.0,
+    "carbs": 35.0,
+    "fat": 7.6,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=2"
+  },
+  {
+    "name": "Burger King India (2022) · Chocolate mousse cup",
+    "unit": "80 g",
+    "kcal": 200.0,
+    "protein": 2.2,
+    "carbs": 35.0,
+    "fat": 5.7,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=2"
+  },
+  {
+    "name": "Burger King India (2022) · Crispy Veg",
+    "unit": "130 g",
+    "kcal": 351.0,
+    "protein": 6.8,
+    "carbs": 45.3,
+    "fat": 15.8,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=3"
+  },
+  {
+    "name": "Burger King India (2022) · Crispy Veg Double patty",
+    "unit": "182 g",
+    "kcal": 466.0,
+    "protein": 9.5,
+    "carbs": 59.9,
+    "fat": 20.9,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=3"
+  },
+  {
+    "name": "Burger King India (2022) · Tikki Twist Burger",
+    "unit": "148 g",
+    "kcal": 417.0,
+    "protein": 7.5,
+    "carbs": 53.7,
+    "fat": 19.1,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=3"
+  },
+  {
+    "name": "Burger King India (2022) · Veg Makhani Burst Veg",
+    "unit": "144 g",
+    "kcal": 360.0,
+    "protein": 8.0,
+    "carbs": 56.0,
+    "fat": 11.5,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=3"
+  },
+  {
+    "name": "Burger King India (2022) · Classic Veg",
+    "unit": "144 g",
+    "kcal": 341.0,
+    "protein": 7.5,
+    "carbs": 45.5,
+    "fat": 14.3,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=3"
+  },
+  {
+    "name": "Burger King India (2022) · Classic Veg Double patty",
+    "unit": "196 g",
+    "kcal": 443.0,
+    "protein": 8.0,
+    "carbs": 60.0,
+    "fat": 19.0,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=3"
+  },
+  {
+    "name": "Burger King India (2022) · WhopperJr Veg",
+    "unit": "199 g",
+    "kcal": 454.0,
+    "protein": 7.3,
+    "carbs": 62.4,
+    "fat": 19.3,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=3"
+  },
+  {
+    "name": "Burger King India (2022) · Veg Whopper",
+    "unit": "307 g",
+    "kcal": 712.0,
+    "protein": 13.8,
+    "carbs": 87.8,
+    "fat": 34.1,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=3"
+  },
+  {
+    "name": "Burger King India (2022) · Hot N Cheezy burger",
+    "unit": "255 g",
+    "kcal": 667.0,
+    "protein": 24.3,
+    "carbs": 77.3,
+    "fat": 28.9,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=3"
+  },
+  {
+    "name": "Burger King India (2022) · Paneer Royale",
+    "unit": "255 g",
+    "kcal": 715.0,
+    "protein": 22.7,
+    "carbs": 69.8,
+    "fat": 38.4,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=3"
+  },
+  {
+    "name": "Burger King India (2022) · Indie Masala Whopper",
+    "unit": "330 g",
+    "kcal": 726.0,
+    "protein": 17.4,
+    "carbs": 84.0,
+    "fat": 35.5,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=3"
+  },
+  {
+    "name": "Burger King India (2022) · Crispy Veg Wrap",
+    "unit": "102 g",
+    "kcal": 297.0,
+    "protein": 3.8,
+    "carbs": 35.3,
+    "fat": 15.6,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=3"
+  },
+  {
+    "name": "Burger King India (2022) · Crunchy Veg Volcano",
+    "unit": "127 g",
+    "kcal": 442.0,
+    "protein": 3.4,
+    "carbs": 44.0,
+    "fat": 28.0,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=3"
+  },
+  {
+    "name": "Burger King India (2022) · Regular Fries",
+    "unit": "72 g",
+    "kcal": 204.0,
+    "protein": 3.6,
+    "carbs": 273.6,
+    "fat": 8.9,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=3"
+  },
+  {
+    "name": "Burger King India (2022) · Medium Fries",
+    "unit": "114 g",
+    "kcal": 333.0,
+    "protein": 5.9,
+    "carbs": 445.4,
+    "fat": 14.4,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=3"
+  },
+  {
+    "name": "Burger King India (2022) · King Fries",
+    "unit": "156 g",
+    "kcal": 455.0,
+    "protein": 8.0,
+    "carbs": 609.5,
+    "fat": 19.7,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=3"
+  },
+  {
+    "name": "Burger King India (2022) · Cheesy Fries",
+    "unit": "154 g",
+    "kcal": 461.0,
+    "protein": 7.0,
+    "carbs": 40.1,
+    "fat": 22.9,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=3"
+  },
+  {
+    "name": "Burger King India (2022) · Vanilla Softie (Medium Fat)",
+    "unit": "75 g",
+    "kcal": 115.0,
+    "protein": 3.1,
+    "carbs": 18.2,
+    "fat": 3.3,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=3"
+  },
+  {
+    "name": "Burger King India (2022) · Choco Dip Softie (Medium Fat)",
+    "unit": "105 g",
+    "kcal": 215.0,
+    "protein": 4.5,
+    "carbs": 26.6,
+    "fat": 10.0,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=3"
+  },
+  {
+    "name": "Burger King India (2022) · BK Sundae- Mango",
+    "unit": "90 g",
+    "kcal": 116.0,
+    "protein": 3.8,
+    "carbs": 17.2,
+    "fat": 3.5,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=3"
+  },
+  {
+    "name": "Burger King India (2022) · BK Sundae - Chocolate",
+    "unit": "90 g",
+    "kcal": 161.0,
+    "protein": 3.3,
+    "carbs": 28.8,
+    "fat": 3.7,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=3"
+  },
+  {
+    "name": "Burger King India (2022) · Loaded Sundae - Black Currant",
+    "unit": "90 g",
+    "kcal": 209.0,
+    "protein": 3.2,
+    "carbs": 31.0,
+    "fat": 3.0,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=3"
+  },
+  {
+    "name": "Burger King India (2022) · Loaded Sundae - Cookie Crumble",
+    "unit": "105 g",
+    "kcal": 255.0,
+    "protein": 4.4,
+    "carbs": 41.1,
+    "fat": 8.1,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=3"
+  },
+  {
+    "name": "Burger King India (2022) · Cheese Slice",
+    "unit": "12 g",
+    "kcal": 41.0,
+    "protein": 2.4,
+    "carbs": 0.5,
+    "fat": 3.2,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=3"
+  },
+  {
+    "name": "Burger King India (2022) · Chocolate mousse cup",
+    "unit": "80 g",
+    "kcal": 200.0,
+    "protein": 2.2,
+    "carbs": 35.0,
+    "fat": 5.7,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=3"
+  },
+  {
+    "name": "Burger King India (2022) · Choco lava cake",
+    "unit": "80 g",
+    "kcal": 349.0,
+    "protein": 3.55,
+    "carbs": 44.384,
+    "fat": 4.904,
+    "source": "Burger King India (2022) nutrition sheet",
+    "sourceUrl": "https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf#page=3"
+  },
+  {
+    "name": "Taco Bell India · Green Lemon-ade",
+    "unit": "330 ml",
+    "kcal": 139.37,
+    "protein": 0.08,
+    "carbs": 33.42,
+    "fat": 0.03,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · Mango Chilli Twist",
+    "unit": "330 ml",
+    "kcal": 148.12,
+    "protein": 0.11,
+    "carbs": 35.75,
+    "fat": 0.17,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · Hazelnut Cold Coffee",
+    "unit": "330 ml",
+    "kcal": 402.57,
+    "protein": 10.32,
+    "carbs": 62.5,
+    "fat": 12.32,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · Naked Chicken Taco",
+    "unit": "190 g",
+    "kcal": 478.12,
+    "protein": 18.05,
+    "carbs": 50.05,
+    "fat": 22.94,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · Mini Cheese Quesadilla Veg",
+    "unit": "87 g",
+    "kcal": 253.01,
+    "protein": 10.99,
+    "carbs": 20.06,
+    "fat": 14.0,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · Mini Cheese Quesadilla Non Veg",
+    "unit": "125 g",
+    "kcal": 254.31,
+    "protein": 15.69,
+    "carbs": 22.62,
+    "fat": 10.84,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · Melted Cheese Quesadilla Veg",
+    "unit": "203 g",
+    "kcal": 489.26,
+    "protein": 21.97,
+    "carbs": 44.5,
+    "fat": 22.56,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · Melted Cheese Quesadilla Non Veg",
+    "unit": "198 g",
+    "kcal": 484.55,
+    "protein": 29.17,
+    "carbs": 41.44,
+    "fat": 21.59,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · Crunchy Wheat Taco Veg",
+    "unit": "108 g",
+    "kcal": 255.47,
+    "protein": 4.32,
+    "carbs": 28.67,
+    "fat": 13.9,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · Crunchy Wheat Taco Non Veg",
+    "unit": "114 g",
+    "kcal": 277.35,
+    "protein": 9.36,
+    "carbs": 27.88,
+    "fat": 14.03,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · Crunchy Taco Supreme Non Veg",
+    "unit": "109 g",
+    "kcal": 240.63,
+    "protein": 10.16,
+    "carbs": 21.89,
+    "fat": 12.19,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · Crunchy Taco Supreme Veg",
+    "unit": "103 g",
+    "kcal": 218.75,
+    "protein": 5.13,
+    "carbs": 22.67,
+    "fat": 12.06,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · Crispy Chalupa Taco Veg",
+    "unit": "193 g",
+    "kcal": 476.79,
+    "protein": 11.83,
+    "carbs": 47.09,
+    "fat": 25.43,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · Crispy Chalupa Taco Non Veg",
+    "unit": "212 g",
+    "kcal": 444.89,
+    "protein": 21.69,
+    "carbs": 43.08,
+    "fat": 20.22,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · 7 Layer Burrito- Non Veg",
+    "unit": "409 g",
+    "kcal": 659.83,
+    "protein": 30.89,
+    "carbs": 86.64,
+    "fat": 20.96,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · 7 Layer Burrito- Veg",
+    "unit": "347 g",
+    "kcal": 610.73,
+    "protein": 15.32,
+    "carbs": 86.88,
+    "fat": 21.87,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · Fiery Volcano Burrito - Veg",
+    "unit": "258 g",
+    "kcal": 582.65,
+    "protein": 17.0,
+    "carbs": 76.99,
+    "fat": 22.49,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · Fiery Volcano Burrito - Non Veg",
+    "unit": "250 g",
+    "kcal": 562.04,
+    "protein": 17.91,
+    "carbs": 79.38,
+    "fat": 19.05,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · Regular Rice Bowl - Veg",
+    "unit": "446 g",
+    "kcal": 820.54,
+    "protein": 15.49,
+    "carbs": 136.01,
+    "fat": 23.8,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · Regular Rice Bowl - Non-Veg",
+    "unit": "471 g",
+    "kcal": 641.06,
+    "protein": 20.54,
+    "carbs": 105.81,
+    "fat": 15.67,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · THICK SHAKE COOKIE CRUMBLE",
+    "unit": "330 ml",
+    "kcal": 481.79,
+    "protein": 10.09,
+    "carbs": 71.24,
+    "fat": 17.26,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · THICK SHAKE CHOCOLATE",
+    "unit": "330 ml",
+    "kcal": 401.37,
+    "protein": 9.32,
+    "carbs": 61.43,
+    "fat": 13.02,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · THICK SHAKE MANGO",
+    "unit": "330 ml",
+    "kcal": 385.89,
+    "protein": 8.3,
+    "carbs": 61.98,
+    "fat": 11.63,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · Cheesy Fries",
+    "unit": "136 g",
+    "kcal": 316.88,
+    "protein": 7.62,
+    "carbs": 42.7,
+    "fat": 12.78,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · Cheesy Seasoned Nachos",
+    "unit": "115 g",
+    "kcal": 311.63,
+    "protein": 6.93,
+    "carbs": 35.59,
+    "fat": 15.7,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · Value Rice Bowl Non-Veg",
+    "unit": "252 g",
+    "kcal": 393.42,
+    "protein": 13.46,
+    "carbs": 67.15,
+    "fat": 7.22,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · Value Rice Bowl Veg",
+    "unit": "246 g",
+    "kcal": 371.54,
+    "protein": 8.42,
+    "carbs": 67.93,
+    "fat": 7.09,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · Hot and Cheesy Crunch wrap-Non Veg",
+    "unit": "278 g",
+    "kcal": 678.97,
+    "protein": 26.21,
+    "carbs": 67.84,
+    "fat": 33.63,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · Hot and Cheesy Crunch wrap-Veg",
+    "unit": "253 g",
+    "kcal": 541.48,
+    "protein": 23.12,
+    "carbs": 51.95,
+    "fat": 25.6,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · Seasoned Fries",
+    "unit": "87 g",
+    "kcal": 218.05,
+    "protein": 3.73,
+    "carbs": 39.29,
+    "fat": 5.11,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · Seasoned Fries small",
+    "unit": "67 g",
+    "kcal": 166.74,
+    "protein": 2.85,
+    "carbs": 30.04,
+    "fat": 3.91,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · Seasoned Nachos & Salsa",
+    "unit": "73 g",
+    "kcal": 228.21,
+    "protein": 3.46,
+    "carbs": 34.94,
+    "fat": 8.29,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · Churros and Chocolate Regular",
+    "unit": "89 g",
+    "kcal": 262.56,
+    "protein": 3.83,
+    "carbs": 35.88,
+    "fat": 11.53,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · Cinnamon Twist",
+    "unit": "29 g",
+    "kcal": 137.76,
+    "protein": 1.18,
+    "carbs": 22.16,
+    "fat": 4.93,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · Chicken Nuggets",
+    "unit": "90 g",
+    "kcal": 257.02,
+    "protein": 12.12,
+    "carbs": 17.98,
+    "fat": 15.18,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · Chicken Nuggets with Dip",
+    "unit": "143 g",
+    "kcal": 440.43,
+    "protein": 15.69,
+    "carbs": 27.16,
+    "fat": 29.89,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · Extra Protein - Fajita Veg",
+    "unit": "29 g",
+    "kcal": 28.59,
+    "protein": 0.51,
+    "carbs": 2.97,
+    "fat": 0.81,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · Extra Protein - Mexican Chicken",
+    "unit": "44 g",
+    "kcal": 71.28,
+    "protein": 6.94,
+    "carbs": 5.68,
+    "fat": 2.03,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · Extra Protein - Mexican Paneer",
+    "unit": "50 g",
+    "kcal": 91.89,
+    "protein": 6.035,
+    "carbs": 3.295,
+    "fat": 5.47,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · Extra Protein - Pinto Beans",
+    "unit": "38 g",
+    "kcal": 49.4,
+    "protein": 1.9,
+    "carbs": 6.46,
+    "fat": 1.9,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · Extra Protein -Chipotle Diced Chicken",
+    "unit": "54 g",
+    "kcal": 52.47,
+    "protein": 8.23,
+    "carbs": 2.88,
+    "fat": 0.66,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · Chocolate Sauce",
+    "unit": "15 g",
+    "kcal": 42.08,
+    "protein": 0.37,
+    "carbs": 9.76,
+    "fat": 0.18,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · Lava Sauce",
+    "unit": "30 g",
+    "kcal": 119.16,
+    "protein": 0.54,
+    "carbs": 4.68,
+    "fat": 10.92,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · Sour Cream Sauce",
+    "unit": "30 g",
+    "kcal": 106.26,
+    "protein": 0.6,
+    "carbs": 1.8,
+    "fat": 10.74,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · Spicy Salsa Sauce",
+    "unit": "30 g",
+    "kcal": 21.9,
+    "protein": 0.6,
+    "carbs": 4.2,
+    "fat": 0.3,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · Nacho Sauce",
+    "unit": "21 g",
+    "kcal": 38.22,
+    "protein": 1.18,
+    "carbs": 1.64,
+    "fat": 3.0,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · Cheesy Lava Taco - Nonveg with seasoned nachos",
+    "unit": "266 g",
+    "kcal": 912.25,
+    "protein": 17.61,
+    "carbs": 91.36,
+    "fat": 52.93,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · Cheesy lava Taco - Veg with seasoned nachos",
+    "unit": "251 g",
+    "kcal": 891.57,
+    "protein": 15.52,
+    "carbs": 105.64,
+    "fat": 45.21,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · Naked VegTaco",
+    "unit": "209 g",
+    "kcal": 612.27,
+    "protein": 18.32,
+    "carbs": 43.96,
+    "fat": 39.58,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · Boss Burrito Chicken",
+    "unit": "427 g",
+    "kcal": 844.69,
+    "protein": 37.76,
+    "carbs": 104.97,
+    "fat": 29.51,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · Boss Burrito -Veg",
+    "unit": "446 g",
+    "kcal": 857.74,
+    "protein": 27.68,
+    "carbs": 115.15,
+    "fat": 30.68,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · Ultimate Cheese Crunch Wrap Chicken",
+    "unit": "300 g",
+    "kcal": 820.41,
+    "protein": 30.51,
+    "carbs": 73.93,
+    "fat": 44.78,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · Ultimate Cheese Crunch Wrap Veg",
+    "unit": "305 g",
+    "kcal": 708.61,
+    "protein": 28.3,
+    "carbs": 67.66,
+    "fat": 34.95,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · CHURROS SUNDAE",
+    "unit": "196 g",
+    "kcal": 471.82,
+    "protein": 7.6,
+    "carbs": 72.17,
+    "fat": 16.88,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · MASALA PEPSI",
+    "unit": "330 ml",
+    "kcal": 181.91,
+    "protein": 0.03,
+    "carbs": 45.47,
+    "fat": 0.01,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · Cheesy Lava Taco - Nonveg",
+    "unit": "246 g",
+    "kcal": 816.29,
+    "protein": 16.28,
+    "carbs": 77.07,
+    "fat": 49.21,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · Cheesy lava Taco - Veg",
+    "unit": "231 g",
+    "kcal": 795.61,
+    "protein": 14.19,
+    "carbs": 91.34,
+    "fat": 41.5,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · Big Baddie Rice Bowl-Veg",
+    "unit": "560 g",
+    "kcal": 948.63,
+    "protein": 24.18,
+    "carbs": 148.49,
+    "fat": 28.13,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · Big Baddie Rice Bowl-Non-Veg",
+    "unit": "564 g",
+    "kcal": 903.7,
+    "protein": 35.0,
+    "carbs": 137.3,
+    "fat": 23.7,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · OG Double Stacker Taco-Veg",
+    "unit": "326 g",
+    "kcal": 769.0,
+    "protein": 22.0,
+    "carbs": 70.0,
+    "fat": 44.0,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · OG Double Stacker Taco-Non-Veg",
+    "unit": "301 g",
+    "kcal": 743.0,
+    "protein": 32.0,
+    "carbs": 68.0,
+    "fat": 37.0,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · Habanero Burrito-Non Veg",
+    "unit": "220 g",
+    "kcal": 470.03,
+    "protein": 18.01,
+    "carbs": 67.65,
+    "fat": 14.09,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · Habanero Burrito-Veg",
+    "unit": "205 g",
+    "kcal": 427.3,
+    "protein": 11.6,
+    "carbs": 64.9,
+    "fat": 12.9,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · Soft Taco Paneer-Veg",
+    "unit": "129 g",
+    "kcal": 236.4,
+    "protein": 10.3,
+    "carbs": 24.4,
+    "fat": 10.3,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · Soft Taco Chicken-Non-Veg",
+    "unit": "133 g",
+    "kcal": 197.0,
+    "protein": 12.5,
+    "carbs": 24.0,
+    "fat": 5.5,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · Crispy potato Wrap-Veg",
+    "unit": "118 g",
+    "kcal": 286.1,
+    "protein": 6.9,
+    "carbs": 37.4,
+    "fat": 12.1,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · Crispy Chicken Wrap-Non-Veg",
+    "unit": "138 g",
+    "kcal": 271.2,
+    "protein": 10.4,
+    "carbs": 31.9,
+    "fat": 11.3,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · Crunchy Wheat taco-Veg-soft shell (e)",
+    "unit": "113 g",
+    "kcal": 197.2,
+    "protein": 6.0,
+    "carbs": 27.0,
+    "fat": 7.4,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · Crunchy Wheat Shell-Non Veg soft shell (e)",
+    "unit": "119 g",
+    "kcal": 219.1,
+    "protein": 11.0,
+    "carbs": 26.3,
+    "fat": 7.5,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · OG double stacker taco-veg (e)",
+    "unit": "301 g",
+    "kcal": 596.62,
+    "protein": 21.08,
+    "carbs": 54.42,
+    "fat": 32.64,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · OG Double Stacker Taco-Non-Veg (e)",
+    "unit": "276 g",
+    "kcal": 570.4,
+    "protein": 31.4,
+    "carbs": 52.6,
+    "fat": 24.7,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · Fiery Volcano burrito-Veg (e)",
+    "unit": "253 g",
+    "kcal": 534.28,
+    "protein": 16.2,
+    "carbs": 66.1,
+    "fat": 21.49,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · Fiery Volcano burrito-Non-Veg (e)",
+    "unit": "247 g",
+    "kcal": 513.67,
+    "protein": 17.1,
+    "carbs": 68.48,
+    "fat": 18.06,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · Burrito-7 layer-veg (e)",
+    "unit": "346 g",
+    "kcal": 560.82,
+    "protein": 14.57,
+    "carbs": 76.45,
+    "fat": 20.48,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · Classic crunchwrap-Veg (e)",
+    "unit": "247 g",
+    "kcal": 512.7,
+    "protein": 22.73,
+    "carbs": 47.66,
+    "fat": 24.48,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · Classic Crunchwrap -Non veg (e)",
+    "unit": "255 g",
+    "kcal": 433.85,
+    "protein": 27.11,
+    "carbs": 46.83,
+    "fat": 14.86,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · Ultimate crunchwrap-Non veg (e)",
+    "unit": "301 g",
+    "kcal": 565.7,
+    "protein": 31.3,
+    "carbs": 51.5,
+    "fat": 25.6,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · Ultimate crunchwrap veg (e)",
+    "unit": "301 g",
+    "kcal": 633.4,
+    "protein": 27.2,
+    "carbs": 53.7,
+    "fat": 32.4,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · Ultimate rice bowl-Non veg (e)",
+    "unit": "467 g",
+    "kcal": 621.9,
+    "protein": 20.3,
+    "carbs": 102.9,
+    "fat": 14.9,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · Big baddie rice bowl-Non Veg (e)",
+    "unit": "572 g",
+    "kcal": 773.1,
+    "protein": 30.3,
+    "carbs": 122.7,
+    "fat": 17.5,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · Sweet Corn-Cup-veg",
+    "unit": "167 g",
+    "kcal": 191.0,
+    "protein": 5.2,
+    "carbs": 36.8,
+    "fat": 1.7,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · Choco Mud pie-Dining",
+    "unit": "127 g",
+    "kcal": 349.9,
+    "protein": 6.5,
+    "carbs": 49.1,
+    "fat": 14.1,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · Smokin Grilled NVT",
+    "unit": "208 g",
+    "kcal": 507.7,
+    "protein": 23.4,
+    "carbs": 31.2,
+    "fat": 32.1,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · Smokin Grilled NCT",
+    "unit": "201 g",
+    "kcal": 560.1,
+    "protein": 23.4,
+    "carbs": 37.5,
+    "fat": 35.2,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · Crispy Chicken Taco",
+    "unit": "138 g",
+    "kcal": 333.9,
+    "protein": 10.4,
+    "carbs": 32.1,
+    "fat": 18.2,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · Crispy Potato Taco-Veg",
+    "unit": "118 g",
+    "kcal": 312.9,
+    "protein": 6.3,
+    "carbs": 33.9,
+    "fat": 16.9,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  },
+  {
+    "name": "Taco Bell India · Chilli lime Hash Brown Potato bite-Veg",
+    "unit": "70 g",
+    "kcal": 209.1,
+    "protein": 3.8,
+    "carbs": 21.1,
+    "fat": 12.2,
+    "source": "Taco Bell India nutrition sheet",
+    "sourceUrl": "https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf#page=1"
+  }
+]

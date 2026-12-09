@@ -3,7 +3,7 @@
 <header><a class="brand" href="#top">MOMENTUM<span></span></a><nav aria-label="Main"><a href="#diary">Diary ↘</a><button id="settings">Goals & backup</button></nav></header>
 <div id="top" class="landing">
   <section class="hero">
-    <div class="hero-copy"><h1>WHAT'S<br>ON YOUR<br><em>PLATE?</em></h1>
+    <div class="hero-copy"><h1>WHAT'S ON YOUR <em>PLATE?</em></h1>
     <p>A food diary for the meals you actually eat.</p><a href="#diary" class="hero-link">Open food diary <span aria-hidden="true">↘</span></a></div>
     <div class="preview">
       <div class="preview-top"><span>Portion preview</span><span>USDA</span></div>
@@ -18,7 +18,7 @@
     <article><h2>Keep the good ones.</h2><p>Save meals and recipes to log them again without starting over.</p></article>
   </div>
 </div>
-<main id="diary" tabindex="-1"><div class="heading"><h2 class="page-title">Food diary</h2><div class="dates"><button id="previous" aria-label="Previous day">‹</button><input aria-label="Diary date" id="day" type="date"><button id="next" aria-label="Next day">›</button><button class="primary" id="open-food">Save Food</button></div></div>
+<main id="diary" tabindex="-1"><div class="heading"><h2 class="page-title">Food diary</h2><div class="dates"><button id="previous" aria-label="Previous day">‹</button><input aria-label="Diary date" id="day" type="date"><button id="next" aria-label="Next day">›</button></div></div><div class="diary-actions"><button class="primary" id="open-food">Save Food</button><button id="open-library">Food library</button></div>
 <div class="layout"><aside><section class="energy"><h2>Daily energy</h2><div class="ring" id="ring"><div><strong id="remaining"></strong><small id="energy-label"></small></div></div><p id="energy-detail"></p></section><section><h2>Macros</h2><div id="macros"></div></section></aside><div id="meals"></div></div>
 <div class="diary-tools">
   <section><h2>Water</h2><p id="water-total" aria-live="polite"></p><form id="water-form" class="line"><label>Amount (mL)<input name="ml" type="number" min="1" max="10000" required value="250"></label><button>Add water</button><button type="button" id="undo-water">Undo last</button></form></section>
@@ -27,12 +27,12 @@
 </div>
 </main>
 <dialog id="editor"><div class="dialog-head"><h2 id="editor-title">Log food</h2><button aria-label="Close food logger" data-close="editor">×</button></div>
-<label>Meal or snack <select id="meal"></select></label><nav id="modes" aria-label="Food entry mode"><button data-mode="search">Search</button><button data-mode="recent">Recent</button><button data-mode="favorites">My Foods</button><button data-mode="barcode">Barcode</button><button data-mode="manual">Quick add</button></nav>
+<label id="meal-field">Meal or snack <select id="meal"></select></label><nav id="modes" aria-label="Food entry mode"><button data-mode="search">Search</button><button data-mode="recent">Recent</button><button data-mode="favorites">My Foods</button><button data-mode="barcode">Barcode</button><button data-mode="manual">Quick add</button></nav>
 <button type="button" id="library-toggle">Saved meals & recipes</button>
 <button type="button" id="voice" hidden>Speak food name</button><label id="scan-label" class="file" hidden>Scan barcode from photo<input id="scan" type="file" accept="image/*" capture="environment"></label>
 <button type="button" id="camera" hidden>Use live camera</button><video id="camera-preview" playsinline muted hidden aria-label="Barcode camera preview"></video>
 <form id="lookup"><label id="query-label" for="query">Find a food</label><div class="line"><input id="query" required><button>Find</button></div></form><div id="results" aria-live="polite"></div>
-<form id="entry" hidden><label>Food name<input name="name" required maxlength="160"></label><label id="portion-label">Number of portions<input name="amount" type="number" min=".01" max="1000" step="any" required value="1"></label><label>Time eaten (optional)<input name="time" type="time"></label><div class="fields" id="nutrients"></div><label class="ingredient"><input name="favorite" type="checkbox"> Keep in My Foods</label><p id="source"></p><button type="submit" hidden>Save</button><button type="button" id="queue-food">Add to batch</button><button type="button" id="remove" hidden>Delete entry</button></form>
+<form id="entry" hidden><label>Food name<input name="name" required maxlength="160"></label><label id="portion-label">Number of portions<input name="amount" type="number" min=".01" max="1000" step="any" required value="1"></label><label id="time-field">Time eaten (optional)<input name="time" type="time"></label><div class="fields" id="nutrients"></div><label class="ingredient" id="favorite-field"><input name="favorite" type="checkbox"> Keep in My Foods</label><p id="source"></p><button type="submit" hidden>Save</button><button type="button" id="queue-food">Add to batch</button><button type="button" id="remove" hidden>Delete entry</button></form>
 <div id="pending" hidden><h3>Ready to save</h3><ul id="pending-foods"></ul></div><button type="button" class="primary" id="save-food" hidden>Save Food</button></dialog>
 <dialog id="preferences"><div class="dialog-head"><h2>Goals & backup</h2><button aria-label="Close settings" data-close="preferences">×</button></div><form id="goals"><div class="fields" id="targets"></div><button class="primary">Save goals</button></form><hr><div class="line"><button id="export">Download backup</button><button id="export-csv">Food CSV</button><label class="file">Restore backup<input id="restore" type="file" accept=".json,application/json"></label></div><p>Diary entries are stored in this browser. Backups can be saved to your <a href="https://drive.google.com/drive/folders/12mxlPFV_1hnw_WLcU2Y5jmxThgfzFPXj" target="_blank" rel="noopener">private Drive folder</a>.</p></dialog>
 <dialog id="template"><div class="dialog-head"><h2>Save foods for reuse</h2><button aria-label="Close" data-close="template">×</button></div>

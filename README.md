@@ -10,9 +10,9 @@
 
 | | |
 | --- | --- |
-| **Find foods** | Search 7,793 USDA records, enter a packaged barcode, reuse recent foods, or enter calories and macros directly. |
-| **Log your day** | Use one Save Food button for meals and their associated snacks. Track meal macros, water, and notes, or copy foods to another date. |
-| **Save what you cook** | Re-log a saved meal item by item or calculate recipe nutrition from the ingredients and batch yield. |
+| **Find foods** | Search 13,460 USDA and restaurant records, enter a packaged barcode, reuse recent foods, or enter calories and macros directly. |
+| **Log your day** | Use one Save Food button for breakfast, lunch, dinner, and one Snacks section. Track meal macros, water, and notes, or copy foods to another date. |
+| **Save what you cook** | Build foods, meals, and recipes directly in the library without logging them. Reuse meals or scale a recipe by servings. |
 | **Keep your data** | Export food entries as CSV, or export and restore a complete JSON backup including saved meals and recipes. |
 
 | Desktop diary | Mobile food search |
@@ -51,4 +51,7 @@ The current design uses olive ink, warm paper, and citron. The landing page incl
 
 ## Nutrition sources
 
-The bundled catalog uses [USDA FoodData Central SR Legacy](https://fdc.nal.usda.gov/download-datasets/). Rebuild it with `python build_catalog.py`. Barcode results come from [Open Food Facts](https://openfoodfacts.github.io/documentation/docs/Product-Opener/api/) under ODbL. Verify packaged foods against the product label. Default goals are editable placeholders.
+The searchable catalog includes 7,793 USDA SR Legacy foods, 5,431 [USDA FNDDS 2021–23 survey foods](https://fdc.nal.usda.gov/download-datasets/), and 236 restaurant items. Run `python build_catalog.py` for SR Legacy and `python build_catalog.py --survey` for FNDDS. Barcode results come from [Open Food Facts](https://openfoodfacts.github.io/documentation/docs/Product-Opener/api/) under ODbL. Verify packaged foods against the product label. Default goals are editable placeholders.
+
+
+The restaurant catalog includes complete rows extracted from official nutrition PDFs for [McDonald's India (North & East)](https://mcdindia.com/wp-content/uploads/2025/12/product-nutritional-information-bookletpdf.pdf), [Burger King India (2022)](https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf), and [Taco Bell India](https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf). Values are per published serving and apply to the listed market. Results link to their source PDF page. With PyMuPDF installed, run python build_restaurant_catalog.py PATH_TO_PDFS to rebuild the catalog.

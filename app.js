@@ -2,14 +2,18 @@ const $ = id => document.getElementById(id);
 const keys = ['kcal', 'protein', 'carbs', 'fat'];
 const labels = ['Calories', 'Protein', 'Carbs', 'Fat'];
 const mainMeals = ['Breakfast', 'Lunch', 'Dinner'];
-const snackFor = meal => meal + ' snack';
-const meals = [...mainMeals.flatMap(meal => [meal, snackFor(meal)]), 'Snacks'];
+const meals = [...mainMeals, 'Snacks'];
+const legacySnacks = mainMeals.map(meal => meal + ' snack');
+const normalizeMeals = data => ({...data, entries:data.entries.map(row =>
+  legacySnacks.includes(row.meal) ? {...row, meal:'Snacks'} : row
+)});
 const storageKey = 'momentum-diary-v1';
 const defaults = [2000, 120, 230, 65];
 const initial = { entries: [], goals: defaults };
-let state = JSON.parse(localStorage.getItem(storageKey) || 'null') || initial;
+let state = normalizeMeals(JSON.parse(localStorage.getItem(storageKey) || 'null') || initial);
 let editing, origin, mode, request;
 let batch = [];
+let libraryOnly = false;
 const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 let speech;
 let cameraSession;
@@ -54,14 +58,15 @@ function render() {
     row.append(bar);
     return row;
   }));
-  $('meals').replaceChildren(...meals.filter(meal => meal !== 'Snacks' || entries.some(row => row.meal === meal)).map(meal => {
-    const rows = entries.filter(row => row.meal === meal);
+  $('meals').replaceChildren(...meals.map((meal, index) => {
+    const rows = entries.filter(row => row.meal === meal).sort((a,b) => (a.time || '99').localeCompare(b.time || '99'));
     const section = document.createElement('section');
+    section.className = 'meal-section';
+    section.style.setProperty('--meal-order', index);
     const head = document.createElement('div');
     head.className = 'meal-head';
     const title = document.createElement('h2');
     title.textContent = meal + (rows.length ? ' · ' + number(sum(rows)[0]) + ' kcal' : '');
-    section.classList.toggle('snack-slot', meal.endsWith(' snack'));
     head.append(title);
     section.append(head);
     if (rows.length) {
@@ -80,11 +85,18 @@ function render() {
       const name = document.createElement('span');
       name.textContent = row.name;
       const detail = document.createElement('small');
-      detail.textContent = number(row.amount) + ' × ' + row.unit + (row.time ? ' · ' + row.time : '');
+      detail.textContent = number(row.amount) + ' × ' + row.unit;
       name.append(detail);
+      const time = document.createElement(row.time ? 'time' : 'span');
+      time.className = 'food-time';
+      if (row.time) {
+        time.dateTime = row.time;
+        const [hours, minutes] = row.time.split(':').map(Number);
+        time.textContent = new Intl.DateTimeFormat(undefined, {hour:'numeric', minute:'2-digit', timeZone:'UTC'}).format(new Date(Date.UTC(2000,0,1,hours,minutes)));
+      } else time.textContent = 'Time not set';
       const calories = document.createElement('span');
       calories.textContent = number(row.kcal * row.amount) + ' kcal';
-      item.append(name, calories);
+      item.append(name, time, calories);
       section.append(item);
     }
     return section;
@@ -108,13 +120,23 @@ function fill(row = {}) {
   fields.time.value = editing ? row.time ?? '' : '';
   fields.favorite.checked = false;
   $('portion-label').firstChild.textContent = 'Portions (' + (row.unit ?? 'serving') + ')';
-  $('source').textContent = row.source || 'Enter nutrition per serving.';
+  const source = $('source');
+  source.textContent = row.source || 'Enter nutrition per serving.';
+  if (typeof row.sourceUrl === 'string' && /^https:\/\//.test(row.sourceUrl)) {
+    const link = document.createElement('a');
+    link.href = row.sourceUrl;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = 'Open nutrition PDF';
+    source.append(' · ', link);
+  }
   $('remove').hidden = !editing;
   $('queue-food').hidden = !!editing;
   renderBatch();
 }
 function showResults(rows) {
-  $('results').replaceChildren(...rows.map(row => button(row.name + ' · ' + number(row.kcal) + ' kcal / ' + row.unit, () => {
+  $('results').replaceChildren(...rows.map(row => button(row.name + ' · ' + number(row.kcal) + ' kcal / ' + row.unit +
+    (row.source?.includes('FNDDS') ? ' · USDA survey' : ''), () => {
     fill(row);
     $('entry').elements.amount.focus();
   }, 'food')));
@@ -161,16 +183,20 @@ function setMode(value) {
   }
   renderBatch();
 }
-function open(meal, row) {
+function open(meal, row, onlyLibrary = false) {
+  libraryOnly = onlyLibrary;
   batch = [];
-  $('meal').options[$('meal').options.length - 1].hidden = meal !== 'Snacks';
   renderBatch();
   editing = row?.id;
   $('meal').value = meal;
-  $('editor-title').textContent = row ? 'Edit food' : 'Log food';
+  $('editor-title').textContent = libraryOnly ? 'Build your library' : row ? 'Edit food' : 'Log food';
+  $('meal-field').hidden = libraryOnly;
+  $('time-field').hidden = libraryOnly;
+  $('favorite-field').hidden = libraryOnly;
+  $('queue-food').textContent = libraryOnly ? 'Add ingredient' : 'Add to batch';
   $('modes').hidden = !!row;
   $('library-toggle').hidden = !!row;
-  setMode(row ? 'manual' : 'search');
+  setMode(row ? 'manual' : libraryOnly ? 'library' : 'search');
   if (row) fill(row);
   $('editor').showModal();
 }
@@ -178,6 +204,7 @@ $('open-food').onclick = () => {
   const hour = new Date().getHours();
   open(mainMeals[hour < 11 ? 0 : hour < 16 ? 1 : 2]);
 };
+$('open-library').onclick = () => open('Breakfast', undefined, true);
 $('modes').onclick = e => { if (e.target.dataset.mode) setMode(e.target.dataset.mode); };
 $('library-toggle').onclick = () => setMode('library');
 let templateRows = [];
@@ -229,6 +256,7 @@ templateForm.onsubmit = e => {
   if (save({...state, library:editingTemplate ? library.map(saved => saved.id === editingTemplate ? item : saved) : [...library, item]})) {
     $('template').close();
     if ($('editor').open && mode === 'library') {
+      if (libraryOnly) batch = [];
       $('entry').hidden = true;
       showLibrary();
       renderBatch();
@@ -278,6 +306,7 @@ function showLibrary() {
     const row = document.createElement('div');
     row.className = 'line';
     const add = button(item.name + (item.kind === 'recipe' ? ' · Recipe' : ' · Meal'), () => {
+      if (libraryOnly) { openTemplate(item.rows, item); return; }
       if (item.kind === 'recipe') {
         const totals = sum(item.rows);
         fill({name:item.name, unit:'recipe serving', source:'Saved recipe', ...Object.fromEntries(
@@ -399,12 +428,21 @@ $('lookup').onsubmit = async e => {
         name:product.product_name, unit:'100 g', kcal:n['energy-kcal_100g'], protein:n.proteins_100g, carbs:n.carbohydrates_100g, fat:n.fat_100g, source:'Open Food Facts (ODbL)'
       }] : [];
     } else {
-      const response = await fetch('catalog.json', {signal:controller.signal});
-      if (!response.ok) throw Error();
-      const catalog = await response.json();
+      const load = async path => {
+        const response = await fetch(path, {signal:controller.signal});
+        if (!response.ok) throw Error();
+        return response.json();
+      };
+      const catalogs = await Promise.allSettled([load('restaurant-catalog.json'), load('catalog.json'), load('survey-catalog.json')]);
+      const catalog = catalogs.flatMap(result => result.status === 'fulfilled' ? result.value : []);
+      if (!catalog.length) throw Error();
       const phrases = query.toLowerCase().split(/[,;\n]|\s+and\s+/).map(value => value.trim()).filter(Boolean).slice(0, 8);
       const matches = phrase => catalog.filter(row => phrase.split(/\s+/).every(term => row.name.toLowerCase().includes(term)));
-      rows = matches(query.toLowerCase()).slice(0, 30);
+      const normalized = query.toLowerCase().replace(/[’']/g, '');
+      const direct = catalog.filter(row => normalized.split(/\s+/).every(term =>
+        row.name.toLowerCase().replace(/[’']/g, '').includes(term)
+      ));
+      rows = direct.slice(0, 30);
       if (!rows.length && phrases.length > 1) {
         rows = [...new Set(phrases.flatMap(phrase => matches(phrase).slice(0, 5)))];
       }
@@ -419,15 +457,17 @@ function readFood() {
   const name = form.get('name').trim();
   if (!name || !$('day').value) { $('entry').elements.namedItem('name').focus(); return; }
   const row = {id:editing || crypto.randomUUID(), day:$('day').value, meal:$('meal').value, name, amount:Number(form.get('amount')), unit:origin.unit ?? 'serving', source:origin.source ?? 'Manual entry', time:form.get('time')};
+  if (origin.sourceUrl) row.sourceUrl = origin.sourceUrl;
   for (const key of keys) row[key] = Number(form.get(key));
   return {...row, favorite:form.has('favorite')};
 }
 function renderBatch() {
   $('pending').hidden = !batch.length;
   $('save-food').hidden = $('entry').hidden && !batch.length;
+  $('save-food').textContent = libraryOnly ? 'Save to library' : 'Save Food';
   $('pending-foods').replaceChildren(...batch.map((row, index) => {
     const item = document.createElement('li');
-    item.append(row.name + ' · ' + row.meal + ' ', button('Remove', () => {
+    item.append(row.name + (libraryOnly ? ' ' : ' · ' + row.meal + ' '), button('Remove', () => {
       batch.splice(index, 1);
       renderBatch();
     }));
@@ -444,6 +484,19 @@ function saveFoods(rows) {
   const next = editing ? state.entries.map(row => row.id === editing ? entries[0] : row) : [...state.entries, ...entries];
   if (save({...state, entries:next, favorites})) { $('editor').close(); notice('Saved to diary'); }
 }
+function saveLibraryFoods(rows) {
+  if (batch.length) {
+    mode = 'library';
+    openTemplate(rows);
+    return;
+  }
+  const {name, unit, source, sourceUrl, amount, ...food} = rows[0];
+  const saved = {name, unit, source, sourceUrl, amount, ...Object.fromEntries(keys.map(key => [key, food[key]]))};
+  const favorites = state.favorites ?? [];
+  if (favorites.some(item => item.name === name && item.unit === unit && keys.every(key => item[key] === saved[key]))) {
+    setMode('favorites');
+  } else if (save({...state, favorites:[...favorites, saved]})) setMode('favorites');
+}
 $('queue-food').onclick = () => {
   if (!$('entry').reportValidity()) return;
   const food = readFood();
@@ -453,12 +506,12 @@ $('queue-food').onclick = () => {
 };
 $('save-food').onclick = () => {
   if (!$('entry').hidden) $('entry').requestSubmit();
-  else if (batch.length) saveFoods(batch);
+  else if (batch.length) (libraryOnly ? saveLibraryFoods : saveFoods)(batch);
 };
 $('entry').onsubmit = e => {
   e.preventDefault();
   const food = readFood();
-  if (food) saveFoods([...batch, food]);
+  if (food) (libraryOnly ? saveLibraryFoods : saveFoods)([...batch, food]);
 };
 $('remove').onclick = () => {
   if (confirm('Delete this diary entry?') && save({...state, entries:state.entries.filter(row => row.id !== editing)})) $('editor').close();
@@ -491,8 +544,8 @@ $('export-csv').onclick = () => {
     if (typeof value === 'string' && /^[\s]*[=+@-]|^[\t\r\n]/.test(text)) text = "'" + text;
     return '"' + text.replaceAll('"', '""') + '"';
   };
-  const records = [['Date','Meal','Food','Portions','Unit','Calories','Protein (g)','Carbs (g)','Fat (g)','Source']];
-  for (const row of state.entries) records.push([row.day,row.meal,row.name,row.amount,row.unit,...keys.map(key => row[key] * row.amount),row.source]);
+  const records = [['Date','Meal','Time eaten','Food','Portions','Unit','Calories','Protein (g)','Carbs (g)','Fat (g)','Source']];
+  for (const row of state.entries) records.push([row.day,row.meal,row.time ?? '',row.name,row.amount,row.unit,...keys.map(key => row[key] * row.amount),row.source]);
   download('\ufeff' + records.map(row => row.map(cell).join(',')).join('\r\n'), 'text/csv;charset=utf-8', 'csv');
 };
 $('restore').onchange = async e => {
@@ -524,12 +577,13 @@ $('restore').onchange = async e => {
     if (!Array.isArray(backup.goals) || backup.goals.length !== 4 || !backup.goals.every(n => numeric(n,1,100000)) ||
         !Array.isArray(backup.entries) || !backup.entries.every(row => {
           if (!validNutrition(row) || !['id','day','meal'].every(k => typeof row[k] === 'string' && row[k].length <= 500) ||
-              !row.id || ids.has(row.id) || !/^\d{4}-\d{2}-\d{2}$/.test(row.day) || !meals.includes(row.meal) ||
+              !row.id || ids.has(row.id) || !/^\d{4}-\d{2}-\d{2}$/.test(row.day) || ![...meals,...legacySnacks].includes(row.meal) ||
+              (row.time && (typeof row.time !== 'string' || !/^([01]\d|2[0-3]):[0-5]\d$/.test(row.time))) ||
               !row.name.trim()) return false;
           ids.add(row.id);
           return true;
         })) throw Error();
-    if (confirm('Replace this browser’s diary and goals with this backup?') && save(backup)) { $('preferences').close(); notice('Backup restored'); }
+    if (confirm('Replace this browser’s diary and goals with this backup?') && save(normalizeMeals(backup))) { $('preferences').close(); notice('Backup restored'); }
   } catch { notice('This is not a valid Momentum backup.'); }
 };
 const previewPortion = $('preview-portion');
