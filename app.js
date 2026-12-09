@@ -1,24 +1,7 @@
+import {keys, labels, extraNutrients, extras, mainMeals, meals, macroEnergy, legacySnacks, normalizeMeals, storageKey, initial, goalsFor} from './nutrition-data.js';
 const $ = id => document.getElementById(id);
-const keys = ['kcal', 'protein', 'carbs', 'fat'];
-const labels = ['Calories', 'Protein', 'Carbs', 'Fat'];
-const extraNutrients = {
-  fiber:['Fiber','g'], sugar:['Total sugar','g'], saturatedFat:['Saturated fat','g'],
-  sodium:['Sodium','mg'], calcium:['Calcium','mg'], iron:['Iron','mg'],
-  potassium:['Potassium','mg'], vitaminC:['Vitamin C','mg']
-};
-const extras = Object.keys(extraNutrients);
-const mainMeals = ['Breakfast', 'Lunch', 'Dinner'];
-const meals = [...mainMeals, 'Snacks'];
 const weekdays = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
-const macroEnergy = [4, 4, 9];
 const measurementTypes = {weight:['Weight','kg'], waist:['Waist','cm'], hips:['Hips','cm'], neck:['Neck','cm']};
-const legacySnacks = mainMeals.map(meal => meal + ' snack');
-const normalizeMeals = data => ({...data, entries:data.entries.map(row =>
-  legacySnacks.includes(row.meal) ? {...row, meal:'Snacks'} : row
-)});
-const storageKey = 'momentum-diary-v1';
-const defaults = [2000, 120, 230, 65];
-const initial = { entries: [], goals: defaults };
 let state = normalizeMeals(JSON.parse(localStorage.getItem(storageKey) || 'null') || initial);
 let editing, origin, mode, request;
 let batch = [];
@@ -33,6 +16,11 @@ let catalogCache;
 const number = n => Number(n.toFixed(1)).toLocaleString();
 const date = d => [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-');
 $('day').value = date(new Date());
+const linkedDate = new URLSearchParams(location.search).get('date');
+if (linkedDate && /^\d{4}-\d{2}-\d{2}$/.test(linkedDate)) {
+  $('day').value = linkedDate;
+  if (!$('day').value) $('day').value = date(new Date());
+}
 const button = (label, click, cls = '') => Object.assign(document.createElement('button'), {textContent:label, onclick:click, className:cls, type:'button'});
 const sum = rows => keys.map(k => rows.reduce((total, row) => total + row[k] * row.amount, 0));
 let noticeTimer;
@@ -49,6 +37,7 @@ function save(next) {
   return true;
 }
 function render() {
+  $('open-nutrition').href = 'nutrition.html?date=' + encodeURIComponent($('day').value);
   const entries = state.entries.filter(row => row.day === $('day').value);
   renderNutrients(entries);
   const log = state.daily?.[$('day').value];
@@ -64,7 +53,7 @@ function render() {
   const totals = sum(entries);
   const weekday = new Date($('day').value + 'T12:00:00').getDay();
   const targets = state.goalDays?.[weekday];
-  const goals = targets?.values ?? state.goals;
+  const goals = goalsFor(state, day.value);
   const mealGoals = targets?.meals ?? state.mealGoals ?? {};
   const balance = goals[0] - totals[0];
   $('remaining').textContent = number(Math.abs(balance));
@@ -971,6 +960,7 @@ $('lookup').onsubmit = async e => {
       }] : [];
       if (rows.length) {
         for (const [key, apiKey, factor] of [['fiber','fiber',1],['sugar','sugars',1],['saturatedFat','saturated-fat',1],
+            ['polyunsaturatedFat','polyunsaturated-fat',1],['monounsaturatedFat','monounsaturated-fat',1],['transFat','trans-fat',1],
             ['sodium','sodium',1000],['calcium','calcium',1000],['iron','iron',1000],['potassium','potassium',1000],['vitaminC','vitamin-c',1000]]) {
           const value = n[apiKey + '_100g'];
           if (Number.isFinite(value) && value >= 0) rows[0][key] = value * factor;
@@ -1173,6 +1163,9 @@ $('restore').onchange = async e => {
     const backup = JSON.parse(await file.text());
     const ids = new Set();
     const numeric = (n, min, max) => Number.isFinite(n) && n >= min && n <= max;
+    if (backup.nutrientGoals !== undefined && (!backup.nutrientGoals || typeof backup.nutrientGoals !== 'object' ||
+        Array.isArray(backup.nutrientGoals) || !Object.entries(backup.nutrientGoals).every(([key,value]) =>
+          extras.includes(key) && numeric(value,.01,100000)))) throw Error();
     const datedRecords = (records, valid) => records === undefined ||
       (records && typeof records === 'object' && !Array.isArray(records) &&
        Object.entries(records).every(([day, value]) => /^\d{4}-\d{2}-\d{2}$/.test(day) && valid(value)));

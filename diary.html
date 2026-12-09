@@ -4,7 +4,7 @@
 <main id="diary" tabindex="-1"><div class="heading"><h1 class="page-title">Food diary</h1><div class="dates"><button id="previous" aria-label="Previous day">‹</button><input aria-label="Diary date" id="day" type="date"><button id="next" aria-label="Next day">›</button></div></div><div class="diary-actions"><button id="open-library">Food library</button><button id="print-diary">Print diary</button></div>
 <div class="layout"><aside><section class="energy"><h2>Daily energy</h2><div class="ring" id="ring"><div><strong id="remaining"></strong><small id="energy-label"></small></div></div><p id="energy-detail"></p><button class="primary" id="open-food">Log Food</button></section><section><h2>Macros</h2><div id="macros"></div></section></aside><div id="meals"></div></div>
 <div class="diary-tools">
-  <section><h2>Nutrient breakdown</h2><div id="nutrient-report"></div></section>
+  <section><h2>Nutrient breakdown</h2><a id="open-nutrition" href="nutrition.html">Open Nutrition report</a><div id="nutrient-report"></div></section>
   <section><h2>Water</h2><p id="water-total" aria-live="polite"></p><form id="water-form" class="line"><label>Amount (mL)<input name="ml" type="number" min="1" max="10000" required value="250"></label><button>Add water</button><button type="button" id="undo-water">Undo last</button></form></section>
   <section><h2>Diary notes</h2><form id="note-form"><label>Notes for this date<textarea name="note" maxlength="2000" rows="3"></textarea></label><button>Save notes</button></form></section>
   <section><h2>Seven-day nutrition</h2><p id="week-average"></p><ol id="week-history" aria-label="Daily calorie totals"></ol></section>

@@ -99,3 +99,8 @@ Recipe URL import works with public HTTPS pages that allow cross-origin browser 
 For optional local meal photo recognition, run Ollama on the same computer as the browser and install the vision model with ollama pull gemma3:4b. Open Momentum on localhost or 127.0.0.1 to see the photo option. Photos are sent to Ollama on that computer. The resulting names suggest catalog searches and require a portion and confirmation before logging.
 
 Automatic Google Drive sync is pending. The available Drive workflow uses JSON backup and restore.
+
+## Nutrition reports
+
+Open Nutrition from the homepage or the diary. Switch between Calories, Nutrients, and Macros for a day or seven days ending on the selected date. Reports include meal calorie shares, net calories after recorded exercise, macro energy shares versus goals, nutrient coverage, leading food contributors, and CSV export. Optional nutrient goals are included in JSON backups.
+![Momentum nutrient report](docs/screenshots/nutrition.png)

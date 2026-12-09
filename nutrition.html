@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#181a13"><title>Momentum · Nutrition</title><link rel="stylesheet" href="style.css">
+<header><a class="brand" href="index.html">MOMENTUM<span></span></a><nav aria-label="Main"><a href="diary.html" id="nutrition-diary">Diary</a><button id="nutrition-export">Export CSV</button></nav></header>
+<main class="nutrition-page">
+<h1>Nutrition</h1>
+<nav class="nutrition-views" aria-label="Nutrition views"><a href="#calories">Calories</a><a href="#nutrients">Nutrients</a><a href="#macros">Macros</a></nav>
+<section class="nutrition-dates" aria-label="Reporting period">
+<label>Period<select id="nutrition-range" aria-label="Period"><option value="1">Day</option><option value="7">7 days ending on date</option></select></label>
+<div class="dates"><button id="nutrition-prev" aria-label="Previous period">‹</button><input id="nutrition-date" aria-label="Report date" type="date"><button id="nutrition-next" aria-label="Next period">›</button><button id="nutrition-today">Today</button></div>
+<p id="nutrition-period"></p>
+</section>
+<div id="nutrition-report"></div>
+</main><script type="module" src="nutrition.js"></script></html>
