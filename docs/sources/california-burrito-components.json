@@ -1,0 +1,362 @@
+[
+  {
+    "name": "GRILLED BARBEQUE CHICKEN",
+    "component": "protein selection",
+    "kcal": 190,
+    "fat": 10.2,
+    "protein": 21.4,
+    "carbs": 1.8
+  },
+  {
+    "name": "CRISPY PERI PERI CHICKEN",
+    "component": "protein selection",
+    "kcal": 238,
+    "fat": 13.4,
+    "protein": 19.4,
+    "carbs": 13.8
+  },
+  {
+    "name": "CHILI CHIPOTLE CHICKEN",
+    "component": "protein selection",
+    "kcal": 207,
+    "fat": 11.8,
+    "protein": 18,
+    "carbs": 7
+  },
+  {
+    "name": "CARNITAS CHICKEN",
+    "component": "protein selection",
+    "kcal": 207,
+    "fat": 11.8,
+    "protein": 18,
+    "carbs": 7
+  },
+  {
+    "name": "MEXICAN PANEER",
+    "component": "protein selection",
+    "kcal": 291,
+    "fat": 22.6,
+    "protein": 13.5,
+    "carbs": 7.5
+  },
+  {
+    "name": "BBQ PANEER",
+    "component": "protein selection",
+    "kcal": 302,
+    "fat": 20.6,
+    "protein": 13.6,
+    "carbs": 16.1
+  },
+  {
+    "name": "CRISPY MUSHROOM",
+    "component": "protein selection",
+    "kcal": 209,
+    "fat": 15.3,
+    "protein": 4.8,
+    "carbs": 14.5
+  },
+  {
+    "name": "PERI PERI POTATO",
+    "component": "protein selection",
+    "kcal": 187,
+    "fat": 3.7,
+    "protein": 4,
+    "carbs": 34.8
+  },
+  {
+    "name": "GUACMOLE AND VEGGIE",
+    "component": "protein selection",
+    "kcal": 197,
+    "fat": 17.7,
+    "protein": 2.6,
+    "carbs": 12.3
+  },
+  {
+    "name": "CILANTRO RICE",
+    "component": "rice selection",
+    "kcal": 314,
+    "fat": 6.9,
+    "protein": 5.5,
+    "carbs": 55.5
+  },
+  {
+    "name": "BROWN RICE",
+    "component": "rice selection",
+    "kcal": 268,
+    "fat": 3.3,
+    "protein": 5.6,
+    "carbs": 53.2
+  },
+  {
+    "name": "BLACK BEANS",
+    "component": "bean selection",
+    "kcal": 94,
+    "fat": 3.4,
+    "protein": 4.9,
+    "carbs": 13.3
+  },
+  {
+    "name": "PINTO BEANS",
+    "component": "bean selection",
+    "kcal": 71,
+    "fat": 1.8,
+    "protein": 3.7,
+    "carbs": 10.5
+  },
+  {
+    "name": "GRILLED ONION & CAPSICUM",
+    "component": "topping",
+    "kcal": 28,
+    "fat": 0.6,
+    "protein": 1.4,
+    "carbs": 5.5
+  },
+  {
+    "name": "CORN SALSA",
+    "component": "topping",
+    "kcal": 41,
+    "fat": 0.6,
+    "protein": 1.6,
+    "carbs": 8.9
+  },
+  {
+    "name": "SOUR CREAM",
+    "component": "topping",
+    "kcal": 57,
+    "fat": 5.6,
+    "protein": 0.5,
+    "carbs": 1.1
+  },
+  {
+    "name": "FRESH TOMATO AND ONION SALSA",
+    "component": "topping",
+    "kcal": 13,
+    "fat": 0.1,
+    "protein": 0.6,
+    "carbs": 2.9
+  },
+  {
+    "name": "ROASTED TOMATILLO SALSA",
+    "component": "topping",
+    "kcal": 7,
+    "fat": 0.1,
+    "protein": 0.2,
+    "carbs": 1.4
+  },
+  {
+    "name": "RED CHILI TOMATILLO SALSA",
+    "component": "topping",
+    "kcal": 14,
+    "fat": 0.3,
+    "protein": 0.4,
+    "carbs": 2.8
+  },
+  {
+    "name": "CHEESE",
+    "component": "topping",
+    "kcal": 23,
+    "fat": 1.8,
+    "protein": 1.2,
+    "carbs": 0
+  },
+  {
+    "name": "LETTUCE",
+    "component": "topping",
+    "kcal": 2,
+    "fat": 0,
+    "protein": 0.1,
+    "carbs": 0
+  },
+  {
+    "name": "JALAPENOS",
+    "component": "topping",
+    "kcal": 1,
+    "fat": 0,
+    "protein": 0,
+    "carbs": 0.1
+  },
+  {
+    "name": "MEXICAN VEGGIE MIX",
+    "component": "topping",
+    "kcal": 10,
+    "fat": 0.1,
+    "protein": 0.4,
+    "carbs": 2.3
+  },
+  {
+    "name": "LETTUCE",
+    "component": "extra topping",
+    "kcal": 2,
+    "fat": 0,
+    "protein": 0,
+    "carbs": 0
+  },
+  {
+    "name": "JALAPENOS",
+    "component": "extra topping",
+    "kcal": 1,
+    "fat": 0,
+    "protein": 0,
+    "carbs": 0.1
+  },
+  {
+    "name": "CHEESE",
+    "component": "extra topping",
+    "kcal": 23,
+    "fat": 1.8,
+    "protein": 1.2,
+    "carbs": 0
+  },
+  {
+    "name": "CORN SALSA",
+    "component": "extra topping",
+    "kcal": 35,
+    "fat": 0,
+    "protein": 1.2,
+    "carbs": 7.2
+  },
+  {
+    "name": "MEXICAN VEGGIE MIX",
+    "component": "extra topping",
+    "kcal": 24,
+    "fat": 0.8,
+    "protein": 0.8,
+    "carbs": 3.6
+  },
+  {
+    "name": "GRILLED BARBEQUE CHICKEN",
+    "component": "extra filling",
+    "kcal": 190,
+    "fat": 10.2,
+    "protein": 21.4,
+    "carbs": 1.8
+  },
+  {
+    "name": "CRISPY PERI PERI CHICKEN",
+    "component": "extra filling",
+    "kcal": 238,
+    "fat": 13.4,
+    "protein": 19.4,
+    "carbs": 13.8
+  },
+  {
+    "name": "CHILI CHIPOTLE CHICKEN",
+    "component": "extra filling",
+    "kcal": 207,
+    "fat": 11.8,
+    "protein": 18,
+    "carbs": 7
+  },
+  {
+    "name": "CARNITAS CHICKEN",
+    "component": "extra filling",
+    "kcal": 154,
+    "fat": 6.4,
+    "protein": 20.3,
+    "carbs": 3.2
+  },
+  {
+    "name": "MEXICAN PANEER",
+    "component": "extra filling",
+    "kcal": 291,
+    "fat": 22.6,
+    "protein": 13.5,
+    "carbs": 7.5
+  },
+  {
+    "name": "BARBEQUE PANEER",
+    "component": "extra filling",
+    "kcal": 302,
+    "fat": 20.6,
+    "protein": 13.6,
+    "carbs": 16.1
+  },
+  {
+    "name": "CRISPY MUSHROOM",
+    "component": "extra filling",
+    "kcal": 209,
+    "fat": 15.3,
+    "protein": 4.8,
+    "carbs": 14.5
+  },
+  {
+    "name": "PERI PERI POTATO",
+    "component": "extra filling",
+    "kcal": 187,
+    "fat": 3.7,
+    "protein": 4,
+    "carbs": 34.8
+  },
+  {
+    "name": "SUNFLOWER SEEDS",
+    "component": "add-on",
+    "kcal": 9,
+    "fat": 0.2,
+    "protein": 0.2,
+    "carbs": 1.9
+  },
+  {
+    "name": "GUACAMOLE",
+    "component": "add-on",
+    "kcal": 148,
+    "fat": 13.3,
+    "protein": 1.9,
+    "carbs": 9.2
+  },
+  {
+    "name": "CRUSHED CORN CHIPS",
+    "component": "add-on",
+    "kcal": 10,
+    "fat": 0.2,
+    "protein": 0.3,
+    "carbs": 1.8
+  },
+  {
+    "name": "CHIPOTLE MAYO",
+    "component": "add-on",
+    "kcal": 24,
+    "fat": 0.8,
+    "protein": 0.8,
+    "carbs": 3.6
+  },
+  {
+    "name": "SOUTHWEST SAUCE",
+    "component": "add-on",
+    "kcal": 18,
+    "fat": 0.2,
+    "protein": 0.6,
+    "carbs": 3.6
+  },
+  {
+    "name": "HOT HABANERO SAUCE",
+    "component": "add-on",
+    "kcal": 9,
+    "fat": 0.3,
+    "protein": 0.1,
+    "carbs": 0.9
+  },
+  {
+    "name": "SOUR CREAM",
+    "component": "add-on",
+    "kcal": 57,
+    "fat": 5.6,
+    "protein": 0.5,
+    "carbs": 1.1
+  },
+  {
+    "name": "MANGO SALSA",
+    "component": "add-on",
+    "kcal": 9,
+    "fat": 0.2,
+    "protein": 0.2,
+    "carbs": 1.9
+  },
+  {
+    "name": "MELTED CHEESE QUESO",
+    "component": "add-on",
+    "kcal": 107,
+    "fat": 8,
+    "protein": 4,
+    "carbs": 4
+  }
+]

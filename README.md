@@ -10,7 +10,7 @@
 
 | | |
 | --- | --- |
-| **Find foods** | Search 29,784 searchable food and restaurant records, enter a packaged barcode, reuse recent foods, or enter calories and macros directly. |
+| **Find foods** | Search 31,092 searchable food and restaurant records, enter a packaged barcode, reuse recent foods, or enter calories and macros directly. |
 | **Log your day** | Use one Save Food button for breakfast, lunch, dinner, and one Snacks section. Track meal macros, water, and notes, or copy foods to another date. |
 | **Save what you cook** | Build foods, meals, and recipes directly in the library without logging them. Reuse meals or scale a recipe by servings. |
 | **Keep your data** | Export food entries as CSV, or export and restore a complete JSON backup including saved meals and recipes. |
@@ -31,9 +31,11 @@ python -m http.server 49183 --bind 127.0.0.1
 
 Open [localhost:49183](http://localhost:49183), or bookmark [the direct diary view](http://localhost:49183/#diary). Open **Save Food** for the dedicated search page. Results update as you type, and weight-based foods accept grams or portions with a live calorie preview. Diary data stays in browser storage. Use **Goals & backup** to export before clearing browser data. Packaged barcode lookup needs an internet connection. Live scanning and speech require compatible browser APIs and device permissions. Use typed entry wherever those APIs are absent.
 
+The homepage links to the separate diary, food logger, library, progress, meal planner, and calculator menu. Use **Print diary** for a printable view.
+
 ## Calculators
 
-Open **Calculators** from the header for adult BMI, Mifflin–St Jeor resting energy, estimated maintenance, adjustable cut and bulk scenarios, and macro grams from a calorie split. Estimates are independent of diary goals.
+Open **Calculators** and choose a dedicated page for BMI, resting energy, maintenance, cut, bulk, or macros. Maintenance and calorie scenarios ask about movement outside workouts, weekly exercise, and observed intake during stable weight. Estimates are independent of diary goals.
 
 ## Feature coverage
 
@@ -83,3 +85,11 @@ The diary's nutrient breakdown distinguishes missing values from measured zeroes
 The barcode fallback bundles [ZXing JS 0.23.0](https://www.npmjs.com/package/@zxing/library/v/0.23.0), under [Apache 2.0](vendor/zxing-LICENSE.txt). Camera access still depends on browser permissions and a secure origin.
 
 Feature design references include [Cronometer’s daily nutrient report](https://support.cronometer.com/hc/en-us/articles/32689033683220-Mobile-Daily-Report) for nutrient contributors and [MacroFactor’s food timeline](https://macrofactor.com/timeline-based-food-logger/) for reviewing a batch before logging.
+### More Indian restaurant data
+
+The searchable restaurant expansion adds 804 [Starbucks India](https://www.starbucks.in/assets/pdf/TATA%20Starbucks_NI_Guide_Food_and_Bev.pdf) entries, 241 [Pizza Hut India](https://www.pizzahut.co.in/nutrition) entries, 164 [Blue Tokai](https://nutritionalvalue.bluetokaicoffee.com/btc/) entries, 45 [California Burrito](https://trans.californiaburrito.in/nutrition) calculator components, and 54 [Domino's India](https://m.dominos.co.in/jfl-discovery-ui/en/pwa/nutritional-info) pizza variants. Domino's entries use the slice count printed for each size and crust. California Burrito entries represent individual components, so build an order by adding what you selected. Blue Tokai rows with macros inconsistent with their published gram serving were omitted. The earlier McDonald’s, Burger King and Taco Bell India records remain searchable.
+
+The homepage and calculator index draw on [The Drake’s boxed navigation](https://maxibestof.one/sections/the-drake-section-header-u3fp8c) and [MaxiBestOf’s food and drink collection](https://maxibestof.one/websites/food-drink), alongside the earlier One Page Love references.
+To rebuild the additional restaurant catalog, provide the official Pizza Hut and Starbucks India PDFs as pizza-hut-india.pdf and starbucks-india.pdf, and the Blue Tokai public all-menu response as blue-tokai-3.json. Run python build_chain_catalog.py with that folder path. The reviewed Domino’s and California Burrito records are stored in docs/sources.
+
+No complete, serving-specific macro table was verified for Sagar Ratna or Third Wave Coffee in this pass.

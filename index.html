@@ -1,56 +1,15 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#181a13"><title>Momentum · Food diary</title><link rel="stylesheet" href="style.css">
-<header><a class="brand" href="#top">MOMENTUM<span></span></a><nav aria-label="Main"><a href="#diary">Diary ↘</a><a href="calculators.html">Calculators</a><button id="settings">Goals & backup</button></nav></header>
-<div id="top" class="landing">
-  <section class="hero">
-    <div class="hero-copy"><h1>WHAT'S ON YOUR <em>PLATE?</em></h1>
-    <p>A food diary for the meals you actually eat.</p><a href="#diary" class="hero-link">Open food diary <span aria-hidden="true">↘</span></a></div>
-    <div class="preview">
-      <div class="preview-top"><span>Portion preview</span><span>USDA</span></div>
-      <div class="dial" id="preview-dial"><div><output id="preview-energy" for="preview-portion">89</output><span>kcal</span></div></div>
-      <label for="preview-portion">Banana <output id="preview-weight" for="preview-portion">100 g</output></label>
-      <input id="preview-portion" type="range" min="25" max="250" value="100" step="5">
-    </div>
-  </section>
-  <div class="workflow">
-    <article><h2>Find your food.</h2><p>Search the catalog, enter a barcode, or add calories and macros yourself.</p></article>
-    <article><h2>Set the portion.</h2><p>See how the serving size changes your daily calories and macros.</p></article>
-    <article><h2>Keep the good ones.</h2><p>Save meals and recipes to log them again without starting over.</p></article>
-  </div>
-</div>
-<main id="diary" tabindex="-1"><div class="heading"><h2 class="page-title">Food diary</h2><div class="dates"><button id="previous" aria-label="Previous day">‹</button><input aria-label="Diary date" id="day" type="date"><button id="next" aria-label="Next day">›</button></div></div><div class="diary-actions"><button class="primary" id="open-food">Save Food</button><button id="open-library">Food library</button></div>
-<div class="layout"><aside><section class="energy"><h2>Daily energy</h2><div class="ring" id="ring"><div><strong id="remaining"></strong><small id="energy-label"></small></div></div><p id="energy-detail"></p></section><section><h2>Macros</h2><div id="macros"></div></section></aside><div id="meals"></div></div>
-<div class="diary-tools">
-  <section><h2>Nutrient breakdown</h2><div id="nutrient-report"></div></section>
-  <section><h2>Water</h2><p id="water-total" aria-live="polite"></p><form id="water-form" class="line"><label>Amount (mL)<input name="ml" type="number" min="1" max="10000" required value="250"></label><button>Add water</button><button type="button" id="undo-water">Undo last</button></form></section>
-  <section><h2>Diary notes</h2><form id="note-form"><label>Notes for this date<textarea name="note" maxlength="2000" rows="3"></textarea></label><button>Save notes</button></form></section>
-  <section><h2>Seven-day nutrition</h2><p id="week-average"></p><ol id="week-history" aria-label="Daily calorie totals"></ol></section>
-  <section><h2>Fasting history</h2><p id="fast-status" aria-live="polite"></p><button id="start-fast">Start fast</button> <button id="end-fast" hidden>End fast</button><ul id="fast-history"></ul></section>
-  <section><h2>Exercise</h2><form id="exercise-form"><label>Activity<input name="name" required maxlength="100" placeholder="e.g. Walking"></label><div class="fields"><label>Minutes<input name="minutes" type="number" min="1" max="1440" required></label><label>Calories burned (optional)<input name="kcal" type="number" min="0" max="10000"></label></div><button>Log exercise</button></form><p id="exercise-total"></p><ul id="exercise-list"></ul></section>
-  <section><h2>Measurements</h2><form id="measurement-form"><label>Measurement<select name="kind"><option value="weight">Weight (kg)</option><option value="waist">Waist (cm)</option><option value="hips">Hips (cm)</option><option value="neck">Neck (cm)</option></select></label><label>Value<input name="value" type="number" min="0.1" max="1000" step="any" required></label><button>Save measurement</button></form><ul id="measurement-history"></ul></section>
-  <section><h2>Meal plan</h2><form id="plan-form"><label>Saved meal or recipe<select name="item" required></select></label><div class="fields"><label>Meal<select name="meal" aria-label="Planned meal"></select></label><label>Servings or meal portions<input name="servings" type="number" min="0.25" max="100" step="any" value="1" required></label></div><button>Plan meal</button></form><ul id="plan-list"></ul><details><summary>Shopping list · next 7 days</summary><p>Quantities use the units saved in your meals and recipes.</p><ul id="shopping-list"></ul></details></section>
-  <section><h2>Copy diary</h2><form id="copy-form"><div id="copy-dates"><label>Copy food entries to<input name="destination" type="date" required></label></div><button type="button" id="add-copy-date">Add another date</button> <button>Copy foods</button></form></section>
-</div>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#181a13"><title>Momentum · Home</title><link rel="stylesheet" href="style.css">
+<header><a class="brand" href="index.html" aria-current="page">MOMENTUM<span></span></a><nav aria-label="Main"><a href="diary.html">Diary</a><a href="calculators.html">Calculators</a></nav></header>
+<main class="home-page">
+  <section class="home-lead"><h1>Make your<br>next meal count.</h1><p>Log what you eat, plan what’s next, or work out an energy target.</p><a class="hero-link" href="diary.html">Open food diary <span aria-hidden="true">↗</span></a></section>
+  <nav class="home-links" aria-label="Explore Momentum">
+    <a href="diary.html#save-food"><span class="home-symbol" aria-hidden="true">＋</span><div><strong>Save Food</strong><small>Find a food, scan a barcode, or enter nutrition.</small></div><span aria-hidden="true">↗</span></a>
+    <a href="diary.html#food-library"><span class="home-symbol" aria-hidden="true">▤</span><div><strong>Food library</strong><small>Build meals and recipes for later.</small></div><span aria-hidden="true">↗</span></a>
+    <a href="diary.html#meal-planner"><span class="home-symbol" aria-hidden="true">▦</span><div><strong>Meal planner</strong><small>Schedule meals and build a shopping list.</small></div><span aria-hidden="true">↗</span></a>
+    <a href="diary.html#progress"><span class="home-symbol" aria-hidden="true">↗</span><div><strong>Progress</strong><small>Review and log exercise and measurements.</small></div><span aria-hidden="true">↗</span></a>
+    <a href="calculators.html"><span class="home-symbol" aria-hidden="true">∑</span><div><strong>Calculators</strong><small>Choose BMI, resting energy, maintenance, cut, bulk, or macros.</small></div><span aria-hidden="true">↗</span></a>
+  </nav>
 </main>
-<section id="editor" aria-labelledby="editor-title" hidden><a id="back-diary" href="#diary">← Back to diary</a><h1 id="editor-title" tabindex="-1">Log food</h1>
-<label id="meal-field">Meal or snack <select id="meal"></select></label><nav id="modes" aria-label="Food entry mode"><button data-mode="search">Search</button><button data-mode="recent">Recent</button><button data-mode="favorites">My Foods</button><button data-mode="barcode">Barcode</button><button data-mode="manual">Quick add</button></nav>
-<button type="button" id="library-toggle">Saved meals & recipes</button>
-<button type="button" id="import-recipe" hidden>Import recipe data</button>
-<button type="button" id="voice" hidden>Speak food name</button><label id="scan-label" class="file" hidden>Scan barcode from photo<input id="scan" type="file" accept="image/*" capture="environment"></label>
-<button type="button" id="camera" hidden>Use live camera</button><video id="camera-preview" playsinline muted hidden aria-label="Barcode camera preview"></video>
-<form id="lookup"><label id="query-label" for="query">Find a food</label><div class="line"><input id="query" type="search" autocomplete="off" required><button type="submit">Search</button></div><label id="catalog-field">Food source<select id="catalog-filter"><option value="">All sources</option><option value="nutrition sheet">Restaurant menus</option><option value="USDA FoodData Central">USDA</option><option value="Health Canada">Canada · CNF</option><option value="CoFID">United Kingdom · CoFID</option><option value="Ciqual">France · Ciqual</option><option value="AUSNUT">Australia · AUSNUT</option></select></label></form><p id="search-status" role="status"></p><div id="results"></div>
-<form id="entry" hidden><label>Food name<input name="name" required maxlength="160"></label><label>Measure<select id="portion-measure"><option value="portion">Portions</option><option value="grams">Grams</option></select></label><label id="portion-label">Number of portions<input name="amount" type="number" min=".01" max="1000" step="any" required value="1"></label><p id="portion-total"></p><label id="time-field">Time eaten (optional)<input name="time" type="time"></label><div class="fields" id="nutrients"></div><details id="extra-details"><summary>More nutrients per serving</summary><div class="fields" id="extra-nutrients"></div></details><label class="ingredient" id="favorite-field"><input name="favorite" type="checkbox"> Keep in My Foods</label><p id="source"></p><button type="submit" hidden>Save</button><button type="button" id="queue-food">Add to batch</button><button type="button" id="remove" hidden>Delete entry</button></form>
-<button id="back-results" type="button" hidden>← Back to results</button>
-<div id="pending" hidden><h3>Ready to save</h3><ul id="pending-foods"></ul></div><div class="save-bar" id="save-bar" hidden><button type="button" class="primary" id="save-food">Save Food</button></div></section>
-<dialog id="preferences"><div class="dialog-head"><h2>Goals & backup</h2><button aria-label="Close settings" data-close="preferences">×</button></div><form id="goals"><label>Goals for <select id="goal-day"></select></label><label>Macro units <select id="goal-unit"><option value="grams">Grams</option><option value="percentage">Percent of calorie goal</option></select></label><div class="fields" id="targets"></div><fieldset id="meal-goals"><legend>Calories by meal (optional)</legend></fieldset><button class="primary">Save goals</button> <button type="button" id="reset-day-goals" hidden>Use default goals</button></form><hr><div class="line"><button id="export">Download backup</button><button id="export-csv">Food CSV</button><label class="file">Restore backup<input id="restore" type="file" accept=".json,application/json"></label></div><p>Diary entries are stored in this browser. Backups can be saved to your <a href="https://drive.google.com/drive/folders/12mxlPFV_1hnw_WLcU2Y5jmxThgfzFPXj" target="_blank" rel="noopener">private Drive folder</a>.</p></dialog>
-<dialog id="template"><div class="dialog-head"><h2>Save foods for reuse</h2><button aria-label="Close" data-close="template">×</button></div>
-<form id="template-form"><label>Name<input name="name" required maxlength="160"></label>
-<label>Save as<select name="kind"><option value="meal">Meal</option><option value="recipe">Recipe</option></select></label>
-<label id="yield-label" hidden>Servings made<input name="yield" type="number" value="1" min="1" max="1000" required></label>
-<fieldset id="ingredients"><legend>Foods to include</legend></fieldset>
-<button class="primary">Save to library</button></form></dialog>
-<dialog id="recipe-import"><div class="dialog-head"><h2>Import recipe data</h2><button aria-label="Close recipe import" data-close="recipe-import">×</button></div>
-<form id="import-recipe-form"><label>Recipe JSON-LD or recipe page source<textarea name="data" rows="6" required maxlength="2000000"></textarea></label>
-<p>Paste a recipe’s structured data with calories, protein, carbs, and fat. Check that the published nutrition is per serving before saving.</p>
-<p id="recipe-import-status" role="status"></p><button class="primary">Review recipe</button></form></dialog>
-<div id="notice" role="status"></div><script type="module" src="app.js"></script></html>
+<script>if (['#diary','#save-food','#food-library'].includes(location.hash)) location.replace('diary.html'+location.hash);</script>
+</html>

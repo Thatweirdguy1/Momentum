@@ -1,31 +1,14 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#181a13"><title>Momentum · Nutrition calculators</title><link rel="stylesheet" href="style.css">
-<header><a class="brand" href="index.html">MOMENTUM<span></span></a><nav aria-label="Main"><a href="index.html#diary">Back to diary</a></nav></header>
-<main class="calc-page">
-<h1>Nutrition calculators</h1>
-<section><h2>Your inputs</h2>
-<form id="calculator">
-<label>Units<select name="units"><option value="metric">Metric</option><option value="us">US customary</option></select></label>
-<div class="fields">
-<label id="height-label">Height (cm)<input name="height" type="number" required min="100" max="250" step="any"></label>
-<label id="weight-label">Weight (kg)<input name="weight" type="number" required min="25" max="400" step="any"></label>
-</div>
-<div class="fields">
-<label>Age<input name="age" type="number" min="20" max="100" required></label>
-<label>Mifflin–St Jeor equation<select name="equation" required><option value="">Choose equation</option><option value="5">Male coefficient</option><option value="-161">Female coefficient</option></select></label>
-</div>
-<label>Activity level<select name="activity"><option value="1.2">Sedentary · ×1.20</option><option value="1.375">Lightly active · ×1.375</option><option value="1.55">Moderately active · ×1.55</option><option value="1.725">Very active · ×1.725</option><option value="1.9">Extremely active · ×1.90</option></select></label>
-<div class="fields">
-<label>Cut adjustment (kcal/day)<input name="deficit" type="number" min="0" max="1000" step="1" placeholder="Optional"></label>
-<label>Bulk adjustment (kcal/day)<input name="surplus" type="number" min="0" max="1000" step="1" placeholder="Optional"></label>
-</div>
-<button class="primary">Calculate estimates</button>
-</form></section>
-<div id="calc-results" hidden aria-live="polite">
-<section><h2>Body mass index</h2><output id="bmi-value"></output><p id="bmi-band"></p><p>BMI is a screening measure for adults 20 and older.</p></section>
-<section><h2>Estimated daily energy</h2><dl class="calc-values"><div><dt>Resting energy</dt><dd id="resting"></dd></div><div><dt>Maintenance</dt><dd id="maintenance"></dd></div><div><dt>Below maintenance (cut)</dt><dd id="cut"></dd></div><div><dt>Above maintenance (bulk)</dt><dd id="bulk"></dd></div></dl><p>Maintenance uses estimated resting energy times the activity factor. Your actual needs may differ. Results do not change diary goals.</p></section>
-</div>
-<section><h2>Macro calculator</h2><form id="macro-calculator"><label>Daily calories<input name="calories" type="number" required min="1" max="30000" step="any"></label>
-<div class="fields"><label>Protein (%)<input name="protein" type="number" min="0" max="100" required step="any"></label><label>Carbohydrates (%)<input name="carbs" type="number" min="0" max="100" required step="any"></label><label>Fat (%)<input name="fat" type="number" min="0" max="100" required step="any"></label></div><button class="primary">Calculate grams</button><p id="macro-result" role="status"></p></form></section>
-<details><summary>Methods and sources</summary><p>These estimators are for adults. They are not designed for pregnancy or breastfeeding. <a href="https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html">CDC adult BMI categories</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/2305711/">Mifflin–St Jeor resting energy equation</a> · <a href="https://www.calculator.net/calorie-calculator.html">Activity factor examples</a> · <a href="https://www.niddk.nih.gov/health-information/weight-management/body-weight-planner">NIDDK Body Weight Planner</a></p></details>
-</main><script type="module" src="calculators.js"></script></html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#181a13"><title>Momentum · Calculators</title><link rel="stylesheet" href="style.css">
+<header><a class="brand" href="index.html">MOMENTUM<span></span></a><nav aria-label="Main"><a href="index.html">Home</a><a href="diary.html">Diary</a></nav></header>
+<main class="home-page">
+  <section class="home-lead compact"><h1>Nutrition calculators</h1><p>Choose what you want to estimate.</p></section>
+  <nav class="home-links" aria-label="Choose a calculator">
+    <a href="calculator.html?tool=bmi"><span class="home-symbol" aria-hidden="true">↕</span><div><strong>BMI</strong><small>Adult BMI and its screening range.</small></div><span aria-hidden="true">↗</span></a>
+    <a href="calculator.html?tool=resting"><span class="home-symbol" aria-hidden="true">◐</span><div><strong>Resting energy</strong><small>Estimate how much energy you use at rest.</small></div><span aria-hidden="true">↗</span></a>
+    <a href="calculator.html?tool=maintenance"><span class="home-symbol" aria-hidden="true">＝</span><div><strong>Maintenance calories</strong><small>Estimate energy needs for your current routine.</small></div><span aria-hidden="true">↗</span></a>
+    <a href="calculator.html?tool=cut"><span class="home-symbol" aria-hidden="true">−</span><div><strong>Cut calories</strong><small>Explore a calorie deficit from estimated maintenance.</small></div><span aria-hidden="true">↗</span></a>
+    <a href="calculator.html?tool=bulk"><span class="home-symbol" aria-hidden="true">＋</span><div><strong>Bulk calories</strong><small>Explore a calorie surplus from estimated maintenance.</small></div><span aria-hidden="true">↗</span></a>
+    <a href="calculator.html?tool=macros"><span class="home-symbol" aria-hidden="true">∑</span><div><strong>Macro split</strong><small>Convert your chosen split and calorie budget into grams.</small></div><span aria-hidden="true">↗</span></a>
+  </nav>
+</main></html>

@@ -471,7 +471,6 @@ function open(meal, row, onlyLibrary = false) {
 }
 function foodPageOpen() { return !$('editor').hidden; }
 function showFoodPage() {
-  $('top').hidden = true;
   $('diary').hidden = true;
   $('editor').hidden = false;
   window.scrollTo({top:0, behavior:'instant'});
@@ -484,7 +483,6 @@ function hideFoodPage() {
   speech?.abort();
   stopCamera();
   $('editor').hidden = true;
-  $('top').hidden = false;
   $('diary').hidden = false;
 }
 function routeFoodPage() {
@@ -508,6 +506,7 @@ $('open-food').onclick = () => {
   open(mainMeals[hour < 11 ? 0 : hour < 16 ? 1 : 2]);
 };
 $('open-library').onclick = () => open('Breakfast', undefined, true);
+$('print-diary').onclick = () => window.print();
 $('modes').onclick = e => { if (e.target.dataset.mode) setMode(e.target.dataset.mode); };
 $('library-toggle').onclick = () => setMode('library');
 $('import-recipe').onclick = () => {
@@ -834,7 +833,7 @@ function foodCatalog() {
       if (!response.ok) throw Error();
       return response.json();
     };
-    catalogCache = Promise.allSettled(['restaurant-catalog.json','catalog.json','survey-catalog.json','international-catalog.json','foundation-catalog.json'].map(load))
+    catalogCache = Promise.allSettled(['restaurant-catalog.json','chain-catalog.json','catalog.json','survey-catalog.json','international-catalog.json','foundation-catalog.json'].map(load))
       .then(results => {
         const foods = results.flatMap(result => result.status === 'fulfilled' ? result.value : []);
         if (results.some(result => result.status === 'rejected')) catalogCache = undefined;
@@ -1141,14 +1140,5 @@ $('restore').onchange = async e => {
     if (confirm('Replace this browser’s diary and goals with this backup?') && save(normalizeMeals(backup))) { $('preferences').close(); notice('Backup restored'); }
   } catch { notice('This is not a valid Momentum backup.'); }
 };
-const previewPortion = $('preview-portion');
-function updatePreview() {
-  const grams = previewPortion.valueAsNumber;
-  $('preview-energy').value = number(89 * grams / 100);
-  $('preview-weight').value = grams + ' g';
-  $('preview-dial').style.setProperty('--dial-fill', grams / 2.5 + '%');
-}
-previewPortion.addEventListener('input', updatePreview);
-updatePreview();
 render();
 routeFoodPage();

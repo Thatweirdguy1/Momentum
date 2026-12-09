@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#181a13"><title>Momentum · Calculator</title><link rel="stylesheet" href="style.css">
+<header><a class="brand" href="index.html">MOMENTUM<span></span></a><nav aria-label="Main"><a href="diary.html">Diary</a><a href="calculators.html">Calculators</a></nav></header>
+<main class="calc-page">
+<a href="calculators.html">← All calculators</a>
+<h1 id="calculator-title"></h1><p id="calculator-intro"></p>
+<form id="guided-calculator">
+<section data-flow="bmi resting maintenance cut bulk">
+<h2>About you</h2>
+<label>Which units do you use?<select name="units"><option value="metric">Metric</option><option value="us">US customary</option></select></label>
+<label>How old are you? <input name="age" type="number" min="20" max="100" required></label>
+<div class="fields">
+<label id="height-label">How tall are you? (cm)<input name="height" type="number" min="100" max="250" step="any" required></label>
+<label id="weight-label">What is your current weight? (kg)<input name="weight" type="number" min="25" max="400" step="any" required></label>
+</div>
+<label data-flow="resting maintenance cut bulk">Which sex coefficient should the equation use?<select name="equation" required><option value="">Choose coefficient</option><option value="5">Male coefficient</option><option value="-161">Female coefficient</option></select></label>
+</section>
+<section data-flow="maintenance cut bulk">
+<h2>Your typical week</h2>
+<label>How much do you move outside workouts?<select name="movement" required><option value="">Select daily movement</option><option value="0">Mostly seated</option><option value="1">On my feet or walking for much of the day</option><option value="2">Regular physical work</option></select></label>
+<label>How much intentional exercise do you usually do each week?<select name="training" required><option value="">Select weekly exercise</option><option value="0">Less than 60 minutes</option><option value="1">60 to 149 minutes</option><option value="2">150 to 299 minutes</option><option value="3">300 minutes or more</option></select></label>
+<label>Has your weight been broadly stable for at least four weeks?<select name="stable"><option value="no">No or unsure</option><option value="yes">Yes</option></select></label>
+<label id="observed-field" hidden>Average daily calories you logged over those weeks (optional)<input name="observed" type="number" min="1000" max="10000"></label>
+</section>
+<section data-flow="cut bulk">
+<h2>Your scenario</h2>
+<label>By how many kcal per day do you want to adjust your maintenance estimate?<input name="adjustment" type="number" min="1" max="1000" required></label>
+</section>
+<section data-flow="macros">
+<h2>Your calorie split</h2>
+<label>What is your daily calorie budget?<input name="calories" type="number" min="1" max="30000" step="any" required></label>
+<label>Choose a starting split or enter your own percentages<select name="preset"><option value="">Custom</option><option value="25,50,25">25% protein · 50% carbohydrates · 25% fat</option><option value="30,40,30">30% protein · 40% carbohydrates · 30% fat</option><option value="30,30,40">30% protein · 30% carbohydrates · 40% fat</option></select></label>
+<div class="fields"><label>Protein (%)<input name="protein" type="number" min="0" max="100" step="any" required></label><label>Carbohydrates (%)<input name="carbs" type="number" min="0" max="100" step="any" required></label><label>Fat (%)<input name="fat" type="number" min="0" max="100" step="any" required></label></div>
+</section>
+<button class="primary">Calculate</button>
+</form>
+<section id="guided-results" hidden aria-live="polite"><h2>Your result</h2><dl class="calc-values" id="guided-values"></dl><p id="guided-note"></p></section>
+<details class="calc-methods"><summary>Methods and sources</summary><p><a href="https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html">CDC adult BMI ranges</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/2305711/">Mifflin–St Jeor resting energy equation</a> · <a href="https://www.calculator.net/calorie-calculator.html">Activity multiplier examples</a> · <a href="https://www.niddk.nih.gov/health-information/weight-management/body-weight-planner">NIDDK Body Weight Planner</a></p><p>The activity questions select a rough multiplier from 1.20 to 1.90 using a simple rule, and the estimate is not a measured expenditure. These tools are for adults 20 and older and are not designed for pregnancy or breastfeeding. Results do not change your diary goals.</p></details>
+</main><script type="module" src="calculators.js"></script></html>
