@@ -32,9 +32,14 @@ function recipePhoto(recipe) {
       const y = Math.floor(recipe.imageTile / 4);
       photo.style.backgroundSize = '400% ' + (rows * 100) + '%';
       photo.style.backgroundPosition = (x * 100 / 3) + '% ' + (y * 100 / (rows - 1)) + '%';
-      photo.setAttribute('role','img');
-      photo.setAttribute('aria-label','AI-generated serving illustration for '+recipe.name);
-      photo.title = 'AI-generated serving illustration';
+      if (recipe.categoryArt) {
+        photo.setAttribute('aria-hidden','true');
+        photo.title = 'AI-generated category illustration';
+      } else {
+        photo.setAttribute('role','img');
+        photo.setAttribute('aria-label','AI-generated serving illustration for '+recipe.name);
+        photo.title = 'AI-generated serving illustration';
+      }
     } else if ([0,1,2].includes(recipe.imageTile)) {
       photo.classList.add('recipe-tile');
       photo.style.backgroundPosition = (recipe.imageTile * 50) + '% center';
@@ -232,25 +237,38 @@ $('external-recipes').onsubmit = async event=>{
   }
 };
 
-loadJson('verified-recipes.json').then(recipes=>{
+Promise.allSettled([loadJson('verified-recipes.json'),loadJson('bbc-protein-recipes.json')]).then(results=>{
+  const recipes = results.flatMap(result=>result.status==='fulfilled' ? result.value : []);
+  if (!recipes.length) throw Error('Source recipes unavailable');
   const source = $('verified-source');
   const protein = $('verified-protein');
   const calories = $('verified-calories');
+  const query = $('verified-query');
+  const more = $('verified-more');
+  let shown = 24;
   for (const name of [...new Set(recipes.map(recipe=>recipe.source))].sort()) source.append(new Option(name,name));
   function renderVerified() {
-    const matches = recipes.filter(recipe=>(!source.value || recipe.source===source.value) &&
+    const terms = query.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const matches = recipes.filter(recipe=>terms.every(term=>recipe.name.toLowerCase().includes(term)) &&
+      (!source.value || recipe.source===source.value) &&
       (!protein.value || recipe.protein>=Number(protein.value)) &&
       (!calories.value || recipe.kcal<=Number(calories.value)));
     $('verified-status').textContent = matches.length ?
-      matches.length+' source '+(matches.length===1?'recipe':'recipes')+' · checked 9 Dec 2026' :
+      'Showing '+Math.min(shown,matches.length)+' of '+matches.length+' source recipes' :
       'No source recipes match these filters.';
-    $('verified-list').replaceChildren(...matches.map(recipe=>{
+    more.hidden = shown>=matches.length;
+    $('verified-list').replaceChildren(...matches.slice(0,shown).map(recipe=>{
       const card = element('article',undefined,'verified-recipe');
       const body = element('div');
       if (recipe.image) card.append(recipePhoto(recipe));
       const approx = recipe.approximate ? 'About ' : '';
+      const nutrition = [
+        [recipe.kcal,'kcal'],[recipe.protein,'g protein'],[recipe.carbs,'g carbs'],
+        [recipe.fat,'g fat'],[recipe.fiber,'g fibre']
+      ].filter(([value])=>Number.isFinite(value)).map(([value,label])=>format.format(value)+' '+label);
       body.append(element('h3',recipe.name),element('p',recipe.source+' · '+recipe.serving),
-        element('p',approx+format.format(recipe.kcal)+' kcal · '+format.format(recipe.protein)+' g protein per serving'));
+        element('p',approx+nutrition.join(' · ')));
+      if (recipe.categoryArt) body.append(element('small','AI-generated category illustration','recipe-credit'));
       const link = element('a','View original recipe');
       link.href=recipe.url;
       link.target='_blank';
@@ -284,6 +302,15 @@ loadJson('verified-recipes.json').then(recipes=>{
       return card;
     }));
   }
-  source.onchange=protein.oninput=calories.oninput=renderVerified;
+  source.onchange=protein.oninput=calories.oninput=query.oninput=()=>{
+    shown=24;
+    renderVerified();
+  };
+  more.onclick=()=>{
+    shown+=24;
+    renderVerified();
+    const firstNew = $('verified-list').children[shown-24]?.querySelector('a');
+    if (firstNew) firstNew.focus();
+  };
   renderVerified();
 }).catch(()=>{ $('verified-status').textContent='Verified recipe finds could not load.'; });
