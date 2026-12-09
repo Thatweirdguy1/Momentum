@@ -15,6 +15,14 @@ export const normalizeMeals = data => ({...data, entries:data.entries.map(row =>
   legacySnacks.includes(row.meal) ? {...row, meal:'Snacks'} : row
 )});
 export const storageKey = 'momentum-diary-v1';
+export const mlPerFluidOunce = 29.5735295625;
+export const waterUnits = {ml:[1,'mL',[150,250,500]],oz:[mlPerFluidOunce,'US fl oz',[4,8,16]],
+  cup:[8*mlPerFluidOunce,'US cups',[.5,1,2]]};
+export function waterAmountMl(amount, unit) {
+  if (!Number.isFinite(amount)) return undefined;
+  const ml = Math.round(amount * (Object.hasOwn(waterUnits,unit) ? waterUnits[unit][0] : 1));
+  return ml >= 1 && ml <= 10000 ? ml : undefined;
+}
 export function recipeIngredientRows(lines) {
   if (!Array.isArray(lines)) return [];
   return lines.filter(line=>typeof line==='string' && line.trim()).slice(0,500).map(line=>{

@@ -127,6 +127,8 @@ Quick Log adds the displayed default portion directly from search results. The d
 
 Use **Complete diary** below the meal sections to mark a logged day as complete. Completed dates appear in the seven-day nutrition history and persist in JSON backups. Select **Reopen diary** to undo completion, or add, edit or delete food to reopen the date automatically.
 
+In **Goals & backup**, choose mL, US fluid ounces, or US cups and set an optional daily water goal. The diary offers quick amounts, custom amounts, individual removal, and undo. **Water CSV** exports each entry in mL.
+
 In Food library, search saved meals and recipes by name or ingredient. Download a single meal or recipe as a Momentum JSON file, or import one and review it before adding it to your library. Shared files contain the recipe and its nutrition, without diary history or timestamps. The seven-day shopping list supports checkboxes, extra items, and downloadable text.
 
 ## Momentum Recipes

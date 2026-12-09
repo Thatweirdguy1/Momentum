@@ -1,4 +1,4 @@
-import {keys, labels, extraNutrients, extras, mainMeals, meals, macroEnergy, legacySnacks, normalizeMeals, storageKey, recipeDraftKey, initial, goalsFor, energyGoal, mealName, netCarbEstimate, newId, recipeIngredientRows} from './nutrition-data.js';
+import {keys, labels, extraNutrients, extras, mainMeals, meals, macroEnergy, legacySnacks, normalizeMeals, storageKey, recipeDraftKey, initial, goalsFor, energyGoal, mealName, netCarbEstimate, newId, recipeIngredientRows, waterUnits, waterAmountMl} from './nutrition-data.js';
 const $ = id => document.getElementById(id);
 const weekdays = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const measurementTypes = {weight:['Weight','kg'], waist:['Waist','cm'], hips:['Hips','cm'], neck:['Neck','cm']};
@@ -57,9 +57,7 @@ function render() {
   $('finish-diary').textContent = completed ? 'Reopen diary' : 'Complete diary';
   $('finish-diary').disabled = !completed && (!entries.length || $('day').value > date(new Date()));
   $('diary-completion').textContent = completed ? 'Diary complete. Editing food reopens this date.' : '';
-  const water = log?.water ?? [];
-  $('water-total').textContent = number(water.reduce((total, ml) => total + ml, 0)) + ' mL logged';
-  $('undo-water').disabled = !water.length;
+  renderWater(log?.water ?? []);
   const notes = $('note-form').elements.note;
   if (notes.dataset.day !== $('day').value || document.activeElement !== notes) notes.value = log?.note ?? '';
   notes.dataset.day = $('day').value;
@@ -980,10 +978,47 @@ $('finish-diary').onclick = () => {
   if ($('finish-diary').disabled) return;
   if (updateDay({completed:!completed})) notice(completed ? 'Diary reopened' : 'Diary complete');
 };
+function renderWater(water) {
+  const [factor,unit,presets] = waterUnits[state.waterUnit] ?? waterUnits.ml;
+  const format = ml => number(ml/factor)+' '+unit;
+  const total = water.reduce((sum,ml)=>sum+ml,0);
+  const goal = state.waterGoal;
+  $('water-total').textContent = format(total) + (goal ? ' of '+format(goal) : ' logged');
+  const progress = $('water-progress');
+  progress.hidden = !goal;
+  if (goal) {
+    progress.max = goal;
+    progress.value = total;
+  }
+  const amount = $('water-form').elements.ml;
+  if (amount.dataset.unit!==unit) {
+    amount.dataset.unit = unit;
+    amount.min = factor===1 ? 1 : .1;
+    amount.max = Math.floor(100000/factor)/10;
+    amount.step = amount.min;
+    amount.value = presets[1];
+    $('water-presets').replaceChildren(...presets.map(value=>
+      button('+ '+value+' '+unit,()=>addWater(value))));
+  }
+  $('water-unit').textContent = unit;
+  $('water-entries').replaceChildren(...water.map((ml,index)=>{
+    const row = document.createElement('li');
+    const remove = button('Remove',()=>updateDay({water:water.filter((_,i)=>i!==index)}));
+    remove.setAttribute('aria-label','Remove water entry '+(index+1)+' ('+format(ml)+')');
+    row.append(format(ml),' ',remove);
+    return row;
+  }));
+  $('undo-water').disabled = !water.length;
+}
+function addWater(amount) {
+  const ml = waterAmountMl(amount,state.waterUnit);
+  if (ml===undefined) return;
+  const water = state.daily?.[$('day').value]?.water ?? [];
+  updateDay({water:[...water,ml]});
+}
 $('water-form').onsubmit = event => {
   event.preventDefault();
-  const water = state.daily?.[$('day').value]?.water ?? [];
-  updateDay({water:[...water, event.target.elements.ml.valueAsNumber]});
+  addWater(event.target.elements.ml.valueAsNumber);
 };
 $('undo-water').onclick = () => {
   const water = state.daily?.[$('day').value]?.water ?? [];
@@ -1525,12 +1560,15 @@ $('settings').onclick = () => {
   for (const meal of meals) $('diary-preferences').elements.namedItem(meal).value = state.mealNames?.[meal] ?? '';
   $('exercise-goal').checked = !!state.includeExerciseCalories;
   $('dashboard-mode').value = state.dashboardMode ?? 'macros';
+  $('water-display-unit').value = state.waterUnit ?? 'ml';
+  $('water-goal').value = state.waterGoal ?? '';
   $('preferences').showModal();
 };
 $('diary-preferences').onsubmit = event => {
   event.preventDefault();
   const mealNames = Object.fromEntries(meals.map(meal=>[meal,event.target.elements.namedItem(meal).value.trim()]).filter(([,name])=>name));
-  if (save({...state, mealNames, includeExerciseCalories:$('exercise-goal').checked, dashboardMode:$('dashboard-mode').value})) {
+  if (save({...state, mealNames, includeExerciseCalories:$('exercise-goal').checked, dashboardMode:$('dashboard-mode').value,
+    waterUnit:$('water-display-unit').value,waterGoal:$('water-goal').valueAsNumber || undefined})) {
     $('preferences').close();
     notice('Diary preferences saved');
   }
@@ -1582,6 +1620,9 @@ $('export-csv').onclick = () => {
     ...[...keys,...extras].map(key => Number.isFinite(row[key]) ? row[key] * row.amount : ''),row.source]);
   exportCsv(records,'momentum-food');
 };
+$('water-csv').onclick = () => exportCsv([['Date','Water (mL)'],
+  ...Object.entries(state.daily ?? {}).sort().flatMap(([day,log])=>(log.water ?? []).map(ml=>[day,ml]))
+],'momentum-water');
 $('exercise-csv').onclick = () => exportCsv([['Date','Activity','Minutes','Reported calories burned'],
   ...Object.entries(state.exercise ?? {}).sort().flatMap(([day,rows])=>rows.map(row=>[day,row.name,row.minutes,row.kcal ?? '']))
 ],'momentum-exercise');
@@ -1599,6 +1640,8 @@ $('restore').onchange = async e => {
     const backup = JSON.parse(await file.text());
     const ids = new Set();
     const numeric = (n, min, max) => Number.isFinite(n) && n >= min && n <= max;
+    if (backup.waterUnit!==undefined && (typeof backup.waterUnit!=='string' || !Object.hasOwn(waterUnits,backup.waterUnit)) ||
+        backup.waterGoal!==undefined && (!Number.isInteger(backup.waterGoal) || !numeric(backup.waterGoal,1,10000))) throw Error();
     if (backup.includeExerciseCalories !== undefined && typeof backup.includeExerciseCalories !== 'boolean') throw Error();
     if (backup.dashboardMode !== undefined && !['macros','heart','carb'].includes(backup.dashboardMode)) throw Error();
     if (backup.mealNames !== undefined && (!backup.mealNames || typeof backup.mealNames !== 'object' ||
