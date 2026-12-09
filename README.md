@@ -124,3 +124,5 @@ Recipe finder filters can be combined by diet, meal, category, calories, minimum
 The page also offers live, user-initiated lookup of the USDA MyPlate Kitchen collection through [MyPlate.food](https://myplate.food/recipes). Its search supports a calorie cap and opens the original recipe details. The site does not bulk-republish the third-party API feed. Good Food's lighter-meal and high-protein collections are linked as additional resources.
 
 Choose **Copy & edit recipe** on a public recipe card or **Copy & edit** on a saved recipe. Replace an ingredient by searching the catalog or My Foods, remove it, or add another. When a substitute uses the same serving unit, the old quantity carries over. The nutrition preview updates while you edit, and saving creates a separate library entry.
+
+Verified recipe finds are dated, linked nutrition records from MedlinePlus/Food Hero, the American Heart Association, HHS Real Food Show and USDA MyPlate Kitchen via MyPlate.food. The serving size comes from the publisher and estimates retain that label. Directions stay on the source sites. Saving one adds the published serving to My Foods for later logging.

@@ -1,0 +1,10 @@
+[
+  {"id":"heart-turkey-chili","name":"Turkey Chili","source":"American Heart Association","url":"https://recipes.heart.org/en/recipes/turkey-chili","serving":"1⅓ cups","kcal":347,"protein":34,"carbs":42,"fat":5,"fiber":10,"sodium":129},
+  {"id":"medline-white-chicken-chili","name":"White Chicken Chili","source":"MedlinePlus / Food Hero","url":"https://medlineplus.gov/recipes/white-chicken-chili/","serving":"1 cup (310 g)","kcal":260,"protein":23,"carbs":32,"fat":4.5,"fiber":6,"sodium":220},
+  {"id":"medline-tofu-scramble","name":"Tofu Scramble","source":"MedlinePlus / Food Hero","url":"https://medlineplus.gov/recipes/tofu-scramble/","serving":"1 cup (206 g)","kcal":140,"protein":11,"carbs":10,"fat":7,"fiber":3,"sodium":320},
+  {"id":"medline-lentil-tacos","name":"Lentil Taco Filling","source":"MedlinePlus / Food Hero","url":"https://medlineplus.gov/recipes/lentil-taco-filling/","serving":"¼ cup (71 g), filling only","kcal":60,"protein":3,"carbs":10,"fat":1,"fiber":2,"sodium":120},
+  {"id":"myplate-tuna-greens","name":"Tuna Salad on Greens","source":"USDA MyPlate Kitchen via MyPlate.food","url":"https://myplate.food/recipes/tuna-salad-greens","serving":"2 cups (203 g)","kcal":241.36,"protein":28.72,"carbs":9.35,"fat":9.97,"fiber":1.9,"sodium":550.81},
+  {"id":"hhs-one-skillet-chicken","name":"One-Skillet Chicken with Vegetables","source":"HHS Real Food Show","url":"https://www.hhs.gov/real-food-show/recipes/index.html","serving":"¼ of recipe","kcal":390,"protein":28,"carbs":14,"fat":26,"fiber":3,"approximate":true},
+  {"id":"hhs-crunch-wrap","name":"Healthy Crunch Wrap","source":"HHS Real Food Show","url":"https://www.hhs.gov/real-food-show/recipes/index.html","serving":"¼ of recipe","kcal":500,"protein":32,"carbs":51,"fat":17,"fiber":10,"approximate":true},
+  {"id":"hhs-wild-turkey-tamales","name":"Wild Turkey Tamales","source":"HHS Real Food Show","url":"https://www.hhs.gov/real-food-show/recipes/index.html","serving":"2 tamales","kcal":385,"protein":20,"carbs":33,"fat":20,"approximate":true}
+]

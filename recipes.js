@@ -197,3 +197,56 @@ $('external-recipes').onsubmit = async event=>{
     if (!controller.signal.aborted) status.textContent='USDA recipe search is unavailable. Try again or browse MyPlate.food.';
   }
 };
+
+loadJson('verified-recipes.json').then(recipes=>{
+  const source = $('verified-source');
+  const protein = $('verified-protein');
+  const calories = $('verified-calories');
+  for (const name of [...new Set(recipes.map(recipe=>recipe.source))].sort()) source.append(new Option(name,name));
+  function renderVerified() {
+    const matches = recipes.filter(recipe=>(!source.value || recipe.source===source.value) &&
+      (!protein.value || recipe.protein>=Number(protein.value)) &&
+      (!calories.value || recipe.kcal<=Number(calories.value)));
+    $('verified-status').textContent = matches.length ?
+      matches.length+' source '+(matches.length===1?'recipe':'recipes')+' · checked 9 Dec 2026' :
+      'No source recipes match these filters.';
+    $('verified-list').replaceChildren(...matches.map(recipe=>{
+      const card = element('article',undefined,'verified-recipe');
+      const approx = recipe.approximate ? 'About ' : '';
+      card.append(element('h3',recipe.name),element('p',recipe.source+' · '+recipe.serving),
+        element('p',approx+format.format(recipe.kcal)+' kcal · '+format.format(recipe.protein)+' g protein per serving'));
+      const link = element('a','View original recipe');
+      link.href=recipe.url;
+      link.target='_blank';
+      link.rel='noopener noreferrer';
+      const save = element('button','Save serving to My Foods');
+      save.type='button';
+      const id = 'momentum-source:'+recipe.id;
+      const status = element('span');
+      status.setAttribute('role','status');
+      const updateSaved = exists=>{
+        save.disabled=exists;
+        save.textContent=exists?'Saved to My Foods':'Save serving to My Foods';
+      };
+      try { updateSaved((savedState().favorites ?? []).some(food=>food.id===id)); } catch {}
+      save.onclick=()=>{
+        try {
+          const state=savedState();
+          const favorites=state.favorites ?? [];
+          if (!favorites.some(food=>food.id===id)) {
+            const serving={id,name:recipe.name,unit:recipe.serving,amount:1,source:recipe.source,sourceUrl:recipe.url,
+              ...Object.fromEntries([...keys,...extras].filter(key=>Number.isFinite(recipe[key])).map(key=>[key,recipe[key]]))};
+            localStorage.setItem(storageKey,JSON.stringify({...state,favorites:[...favorites,serving]}));
+          }
+          updateSaved(true);
+        } catch { status.textContent='Could not save to My Foods.'; }
+      };
+      const actions=element('div',undefined,'line verified-actions');
+      actions.append(link,save,status);
+      card.append(actions);
+      return card;
+    }));
+  }
+  source.onchange=protein.oninput=calories.oninput=renderVerified;
+  renderVerified();
+}).catch(()=>{ $('verified-status').textContent='Verified recipe finds could not load.'; });
