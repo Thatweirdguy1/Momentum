@@ -102,3 +102,4 @@ header nav a{padding:10px;color:inherit}
 .recipe-card.no-photo{grid-template-columns:1fr}
 .verified-recipe:has(.recipe-photo){display:grid;grid-template-columns:clamp(76px,22%,130px) minmax(0,1fr);gap:12px;align-items:start}.verified-recipe .recipe-photo{border-radius:8px}
 #verified-source{width:100%;min-width:0}
+#modes [data-mode=frequent]::before{background:linear-gradient(to top,currentColor 0 100%) left bottom/2px 5px no-repeat,linear-gradient(to top,currentColor 0 100%) center bottom/2px 8px no-repeat,linear-gradient(to top,currentColor 0 100%) right bottom/2px 11px no-repeat}

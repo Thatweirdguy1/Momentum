@@ -15,6 +15,16 @@ export const normalizeMeals = data => ({...data, entries:data.entries.map(row =>
   legacySnacks.includes(row.meal) ? {...row, meal:'Snacks'} : row
 )});
 export const storageKey = 'momentum-diary-v1';
+export function recipeIngredientRows(lines) {
+  if (!Array.isArray(lines)) return [];
+  return lines.filter(line=>typeof line==='string' && line.trim()).slice(0,500).map(line=>{
+    const name = line.trim().slice(0,160);
+    const grams = Number(/^(\d+(?:\.\d+)?)\s*g\b/i.exec(name)?.[1]);
+    const weighed = Number.isFinite(grams) && grams>=1 && grams<=100000;
+    return {name,unit:weighed ? '100 g' : 'listed quantity',amount:weighed ? grams/100 : 1,
+      source:'Published ingredient list'};
+  });
+}
 export const recipeDraftKey = 'momentum-recipe-draft-v1';
 // getRandomValues is also available on the local HTTP iPhone trial.
 export function newId() {

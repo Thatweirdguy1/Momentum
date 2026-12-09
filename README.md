@@ -43,9 +43,9 @@ Momentum is working toward the features described in the [MyFitnessPal plan comp
 
 | Area | Working in Momentum | Still open |
 | --- | --- | --- |
-| Food logging | Search, typed barcode, compatible live barcode camera and photo scanning, spoken multi-food suggestions with explicit gram, ounce, or serving amounts, edit/delete, quick add, recent foods, My Foods, timestamps, and batch logging | Meal identification from photos, broader natural-language quantity parsing and physical-device camera validation |
+| Food logging | Search, typed barcode, compatible live barcode camera and photo scanning, optional local photo identification, spoken multi-food suggestions, edit/delete, quick add, recent and frequent foods, editable My Foods, timestamps, and batch logging | Hosted photo identification, broader natural-language quantity parsing, and physical-device camera validation |
 | Diary and goals | Daily calories and macros, per-meal macros, water, notes, complete or reopen a diary date, copy food to another date, gram or percentage targets, weekday and meal calorie goals, copy to multiple dates, seven-day nutrition summary, fasting history, nutrient breakdown with contributors, exercise and measurements | Five-week completion projection, expanded net-carb coverage, exercise-device integrations |
-| Meals and recipes | Save logged foods as meals or recipes, reuse meals, edit ingredient portions and batch yield, import complete Recipe JSON-LD nutrition, schedule meals and generate shopping quantities | Recipe URL import and discovery, automated meal plans, dietary preferences |
+| Meals and recipes | Save logged foods as meals or recipes, copy and customize recipe cards, match or enter ingredients, import Recipe JSON-LD ingredients or nutrition, browse discovery sources, schedule meals and generate shopping quantities | Broader URL import on sites that restrict browser requests, automated meal plans, and dietary preferences |
 | Data and progress | Local storage, food CSV, JSON backup and restore | Automatic Drive sync, richer progress reports, diary sharing and partner integrations |
 
 ## Design references
@@ -110,7 +110,7 @@ To rebuild the additional restaurant catalog, provide the official Pizza Hut and
 
 No complete, serving-specific macro table was verified for Sagar Ratna or Third Wave Coffee in this pass.
 
-Recipe URL import works with public HTTPS pages that allow cross-origin browser requests and publish complete Recipe JSON-LD nutrition. The paste option covers sites that block direct access.
+Recipe URL import works with public HTTPS pages that allow cross-origin browser requests and publish Recipe JSON-LD nutrition or ingredients. The paste option covers pages that restrict browser access. Choose **Build from the ingredient list** to match the ingredients to catalog foods or enter their nutrition manually.
 
 For optional local meal photo recognition, run Ollama on the same computer as the browser and install the vision model with ollama pull gemma3:4b. Open Momentum on localhost or 127.0.0.1 to see the photo option. Photos are sent to Ollama on that computer. The resulting names suggest catalog searches and require a portion and confirmation before logging.
 
@@ -142,6 +142,10 @@ To rerun the import, install Scrapling and run `python audit_bbc_recipes.py PATH
 To post as the owner, [edit the public recipe collection on GitHub](https://github.com/Thatweirdguy1/Momentum/edit/main/public-recipes.json). Copy an existing recipe object and give it a new lowercase hyphenated ID. Include a name, category, prep time, number of servings, method, and ingredients with weights in grams and USDA FoodData Central IDs from catalog.json. Upload your image under assets/ and reference that path in image. Omit imageTile for an ordinary single photo. Commit the change to the branch your site serves. GitHub write access controls publishing. Readers can change their own saved copy without editing the public collection.
 
 On Momentum Recipes, choose **Create your own recipe** to build a private recipe from catalog foods or custom ingredients. Review the serving yield and live nutrition per serving, and add optional cooking steps. Saved and shared recipes preserve the method. The button does not publish to the public collection or log a meal.
+
+**Copy & edit recipe** opens a separate draft on every recipe card, including MyPlate search results. All 182 built-in source recipes include the publisher's ingredient list. Live MyPlate results open a draft with the original link. Select or enter complete nutrition for each ingredient before saving. The published serving remains available through **Save serving to My Foods**. Run `python build_source_recipe_ingredients.py` to refresh the built-in lists with Scrapling.
+
+In **Log Food → Frequent**, Momentum ranks repeated foods for the selected meal. In **My Foods**, edit a saved food for future use. Earlier diary entries retain the nutrition recorded at the time.
 
 Recipe finder filters can be combined by diet, meal, category, calories, minimum protein or fiber, maximum carbohydrates, active time, and preparation style. Vegetarian includes vegan recipes. Nutrition values are per serving and filters are browsing criteria. Public recipe editors can set diet, meal, activeMinutes, and tags alongside the existing recipe fields.
 

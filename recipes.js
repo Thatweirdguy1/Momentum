@@ -1,4 +1,4 @@
-import {initial, storageKey, recipeDraftKey, keys, extras} from './nutrition-data.js';
+import {initial, storageKey, recipeDraftKey, keys, extras, recipeIngredientRows} from './nutrition-data.js';
 
 const $ = id => document.getElementById(id);
 const cards = $('recipe-cards');
@@ -14,6 +14,23 @@ const element = (tag,text,className) => {
 };
 function savedState() {
   return JSON.parse(localStorage.getItem(storageKey) || 'null') || initial;
+}
+function copyRecipeButton(recipe, rows, status) {
+  const button = element('button','Copy & edit recipe');
+  button.type = 'button';
+  button.onclick = () => {
+    try {
+      sessionStorage.setItem(recipeDraftKey,JSON.stringify({
+        name:recipe.name.slice(0,153)+' (copy)',kind:'recipe',servings:recipe.servings ?? 1,
+        rows,method:recipe.steps?.join('\n').slice(0,4000),sourceUrl:recipe.url,
+        needsYield:recipe.needsYield===true
+      }));
+      location.href = 'diary.html#edit-recipe-copy';
+    } catch {
+      status.textContent = 'Could not open the recipe copy. Check browser storage permissions.';
+    }
+  };
+  return button;
 }
 function loadJson(path) {
   return fetch(path).then(response=>{
@@ -83,18 +100,24 @@ function displayRecipe(recipe) {
   if (recipe.image) card.append(recipePhoto(recipe));
   else card.classList.add('no-photo');
   card.append(body);
+  const controls = element('div',undefined,'recipe-actions');
+  const status = element('span');
+  status.setAttribute('role','status');
+  const draftRows = recipe.rows.map(row=>row.amount>=.01 ? row : {
+    ...row, unit:'1 g', amount:row.amount*100,
+    ...Object.fromEntries([...keys,...extras].filter(key=>Number.isFinite(row[key])).map(key=>[key,row[key]/100]))
+  });
+  controls.append(copyRecipeButton(recipe,draftRows,status),status);
+  body.append(controls);
   if (!keys.every(key=>Number.isFinite(recipe.nutrition[key]))) {
-    body.append(element('small','Diary logging and ingredient editing require all four macros.'));
+    body.append(element('small','Complete the missing nutrition in your copy before saving it for logging.'));
     return card;
   }
-  const controls = element('div',undefined,'recipe-actions');
   const save = element('button','Save to my library','primary');
   const originalId = 'momentum-public:'+recipe.id;
   const saved = () => (savedState().library ?? []).some(item=>item.id===originalId);
   save.disabled = saved();
   if (save.disabled) save.textContent = 'Saved to your library';
-  const status = element('span');
-  status.setAttribute('role','status');
   save.onclick = ()=>{
     try {
       const state = savedState();
@@ -110,20 +133,7 @@ function displayRecipe(recipe) {
       status.textContent = 'Unable to save. Your existing diary was left intact.';
     }
   };
-  const customize = element('button','Copy & edit recipe');
-  customize.onclick = () => {
-    try {
-      sessionStorage.setItem(recipeDraftKey,JSON.stringify({
-        name:(recipe.name+' (copy)').slice(0,160),kind:'recipe',servings:recipe.servings,
-        rows:recipe.rows,method:recipe.steps.join('\n').slice(0,4000)
-      }));
-      location.href = 'diary.html#edit-recipe-copy';
-    } catch {
-      status.textContent = 'Could not open the recipe copy. Check browser storage permissions.';
-    }
-  };
-  controls.append(save,customize,status);
-  body.append(controls);
+  controls.prepend(save);
   return card;
 }
 Promise.all([loadJson('public-recipes.json'),loadJson('catalog.json'),loadJson('rajma-recipes.json')]).then(([published,foods,rajma])=>{
@@ -220,7 +230,8 @@ $('external-recipes').onsubmit = async event=>{
     if (!response.ok) throw Error();
     const payload = await response.json();
     if (controller.signal.aborted) return;
-    const matches = payload.results.filter(recipe=>/^[a-z0-9-]+$/.test(recipe.slug));
+    const matches = payload.results.filter(recipe=>typeof recipe.name==='string' && recipe.name.trim() &&
+      /^[a-z0-9-]+$/.test(recipe.slug));
     status.textContent=matches.length ? 'Showing '+matches.length+' of '+payload.total+' USDA results.' : 'No USDA recipes match.';
     results.replaceChildren(...matches.map(recipe=>{
       const item = element('li');
@@ -230,6 +241,9 @@ $('external-recipes').onsubmit = async event=>{
       link.rel='noopener noreferrer';
       item.append(link);
       if (Number.isFinite(recipe.calories)) item.append(' · '+format.format(recipe.calories)+' kcal/serving');
+      const copyStatus = element('span');
+      copyStatus.setAttribute('role','status');
+      item.append(' ',copyRecipeButton({...recipe,url:link.href,steps:undefined,servings:1},[],copyStatus),copyStatus);
       return item;
     }));
   } catch {
@@ -237,8 +251,9 @@ $('external-recipes').onsubmit = async event=>{
   }
 };
 
-Promise.allSettled([loadJson('verified-recipes.json'),loadJson('bbc-protein-recipes.json')]).then(results=>{
-  const recipes = results.flatMap(result=>result.status==='fulfilled' ? result.value : []);
+Promise.allSettled([loadJson('verified-recipes.json'),loadJson('bbc-protein-recipes.json'),
+  loadJson('source-recipe-ingredients.json')]).then(([original, bbc, ingredients])=>{
+  const recipes = [original, bbc].flatMap(result=>result.status==='fulfilled' ? result.value : []);
   if (!recipes.length) throw Error('Source recipes unavailable');
   const source = $('verified-source');
   const protein = $('verified-protein');
@@ -296,7 +311,12 @@ Promise.allSettled([loadJson('verified-recipes.json'),loadJson('bbc-protein-reci
         } catch { status.textContent='Could not save to My Foods.'; }
       };
       const actions=element('div',undefined,'line verified-actions');
-      actions.append(link,save,status);
+      const publishedServing = {name:recipe.name,unit:recipe.serving,amount:1,source:recipe.source,sourceUrl:recipe.url,
+        ...Object.fromEntries([...keys,...extras].filter(key=>Number.isFinite(recipe[key])).map(key=>[key,recipe[key]]))};
+      const imported = ingredients.value?.[recipe.id];
+      const rows = imported ? recipeIngredientRows(imported.ingredients) : [publishedServing];
+      const draft = imported ? {...recipe,servings:imported.recipeServings ?? 1,needsYield:!imported.recipeServings} : recipe;
+      actions.append(link,save,copyRecipeButton(draft,rows,status),status);
       body.append(actions);
       card.append(body);
       return card;
