@@ -463,6 +463,7 @@ function open(meal, row, onlyLibrary = false) {
   $('modes').hidden = !!row;
   $('library-toggle').hidden = !!row;
   $('import-recipe').hidden = !libraryOnly;
+  $('meal-photo-label').hidden = !!row || libraryOnly || !['localhost','127.0.0.1'].includes(location.hostname);
   setMode(row ? 'manual' : libraryOnly ? 'library' : 'search');
   if (row) fill(row);
   const route = libraryOnly ? '#food-library' : '#save-food';
@@ -531,12 +532,48 @@ function structuredRecipe(text) {
     }
   }
 }
-$('import-recipe-form').onsubmit = event => {
+$('import-recipe-form').onsubmit = async event => {
   event.preventDefault();
   const status = $('recipe-import-status');
-  const recipe = structuredRecipe(event.target.elements.data.value);
+  const form = event.target;
+  if (form.querySelector('button[type=submit], button.primary').disabled) return;
+  const submit = form.querySelector('button.primary');
+  let text = form.elements.data.value.trim();
+  let sourceUrl;
+  if (!text) {
+    try {
+      const url = new URL(form.elements.url.value.trim());
+      if (url.protocol !== 'https:' || url.username || url.password) throw Error();
+      sourceUrl = url.href;
+    } catch {
+      status.textContent = 'Enter a public HTTPS recipe URL or paste recipe data.';
+      return;
+    }
+    status.textContent = 'Fetching recipe…';
+    submit.disabled = true;
+    try {
+      const response = await fetch(sourceUrl,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(10000)});
+      if (!response.ok || !response.body) throw Error();
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder();
+      let size = 0;
+      for (;;) {
+        const {value,done} = await reader.read();
+        if (done) break;
+        size += value.byteLength;
+        if (size > 2000000) { await reader.cancel(); throw Error(); }
+        text += decoder.decode(value,{stream:true});
+      }
+      text += decoder.decode();
+    } catch {
+      status.textContent = 'Could not read that URL. If the site blocks browser access, paste its recipe data instead.';
+      form.querySelector('details').open = true;
+      return;
+    } finally { submit.disabled = false; }
+  }
+  const recipe = structuredRecipe(text);
   const name = typeof recipe?.name === 'string' ? recipe.name.trim().slice(0,160) : '';
-  const row = {name, unit:'published serving', amount:1, source:'Imported recipe nutrition'};
+  const row = {name, unit:'published serving', amount:1, source:'Imported recipe nutrition', sourceUrl};
   const data = recipe?.nutrition;
   const fields = [['kcal','calories','kcal|calories?'],['protein','proteinContent','g|grams?'],
     ['carbs','carbohydrateContent','g|grams?'],['fat','fatContent','g|grams?']];
@@ -550,6 +587,7 @@ $('import-recipe-form').onsubmit = event => {
     }
     row[key] = parsed;
   }
+  if (!$('recipe-import').open) return;
   $('recipe-import').close();
   openTemplate([row], {name, kind:'recipe', servings:1});
 };
@@ -843,6 +881,52 @@ function foodCatalog() {
   }
   return catalogCache;
 }
+$('meal-photo').onchange = async event => {
+  const file = event.target.files[0];
+  event.target.value = '';
+  if (!file) return;
+  setMode('search');
+  const controller = request = new AbortController();
+  const status = $('search-status');
+  status.textContent = 'Identifying foods with local Ollama…';
+  try {
+    if (!file.type.startsWith('image/') || file.size > 12000000) {
+      status.textContent = 'Choose an image under 12 MB.';
+      return;
+    }
+    const image = await createImageBitmap(file);
+    let encoded;
+    try {
+      const canvas = document.createElement('canvas');
+      const scale = Math.min(1, 900 / Math.max(image.width,image.height));
+      canvas.width = Math.max(1,Math.round(image.width * scale));
+      canvas.height = Math.max(1,Math.round(image.height * scale));
+      canvas.getContext('2d').drawImage(image,0,0,canvas.width,canvas.height);
+      encoded = canvas.toDataURL('image/jpeg',.8).split(',')[1];
+    } finally { image.close(); }
+    const response = await fetch('http://127.0.0.1:11434/api/chat',{
+      method:'POST',headers:{'Content-Type':'application/json'}, signal:AbortSignal.any([controller.signal,AbortSignal.timeout(90000)]),
+      body:JSON.stringify({model:'gemma3:4b',stream:false,format:'json',messages:[{role:'user',images:[encoded],
+        content:'Identify visibly recognizable foods. Return only JSON as {"foods":["short plain food name"]}. Do not guess serving size, calories, or concealed ingredients.'}]})
+    });
+    if (!response.ok) throw Error();
+    const {message} = await response.json();
+    const {foods} = JSON.parse(message.content);
+    if (controller.signal.aborted || !foodPageOpen()) return;
+    const names = Array.isArray(foods) ? foods.filter(name => typeof name === 'string' && name.length <= 60).slice(0,5) : [];
+    if (!names.length) {
+      status.textContent = 'No foods identified. Try searching by name.';
+      return;
+    }
+    status.textContent = 'Possible foods. Choose one to find a catalog match, then check its portion.';
+    $('results').replaceChildren(...names.map(name => button(name, () => {
+      $('query').value = name;
+      $('lookup').requestSubmit();
+    },'food search-result')));
+  } catch {
+    if (!controller.signal.aborted) status.textContent = 'Photo recognition needs local Ollama with the gemma3:4b model. Search by name if it is unavailable.';
+  }
+};
 function queueSearch() {
   if (mode !== 'search') return;
   clearTimeout(searchTimer);
@@ -945,7 +1029,7 @@ function readFood() {
 function renderBatch() {
   $('pending').hidden = !batch.length;
   $('save-bar').hidden = $('entry').hidden && !batch.length;
-  $('save-food').textContent = libraryOnly ? 'Save to library' : 'Save Food';
+  $('save-food').textContent = libraryOnly ? 'Save to library' : 'Log Food';
   $('pending-foods').replaceChildren(...batch.map((row, index) => {
     const item = document.createElement('li');
     item.append(row.name + (libraryOnly ? ' ' : ' · ' + row.meal + ' '), button('Remove', () => {

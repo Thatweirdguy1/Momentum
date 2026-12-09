@@ -11,7 +11,7 @@
 | | |
 | --- | --- |
 | **Find foods** | Search 31,092 searchable food and restaurant records, enter a packaged barcode, reuse recent foods, or enter calories and macros directly. |
-| **Log your day** | Use one Save Food button for breakfast, lunch, dinner, and one Snacks section. Track meal macros, water, and notes, or copy foods to another date. |
+| **Log your day** | Use one Log Food button for breakfast, lunch, dinner, and one Snacks section. Track meal macros, water, and notes, or copy foods to another date. |
 | **Save what you cook** | Build foods, meals, and recipes directly in the library without logging them. Reuse meals or scale a recipe by servings. |
 | **Keep your data** | Export food entries as CSV, or export and restore a complete JSON backup including saved meals and recipes. |
 
@@ -29,7 +29,7 @@
 python -m http.server 49183 --bind 127.0.0.1
 ```
 
-Open [localhost:49183](http://localhost:49183), or bookmark [the direct diary view](http://localhost:49183/#diary). Open **Save Food** for the dedicated search page. Results update as you type, and weight-based foods accept grams or portions with a live calorie preview. Diary data stays in browser storage. Use **Goals & backup** to export before clearing browser data. Packaged barcode lookup needs an internet connection. Live scanning and speech require compatible browser APIs and device permissions. Use typed entry wherever those APIs are absent.
+Open [localhost:49183](http://localhost:49183), or bookmark [the direct diary view](http://localhost:49183/#diary). Open **Log Food** for the dedicated search page. Results update as you type, and weight-based foods accept grams or portions with a live calorie preview. Diary data stays in browser storage. Use **Goals & backup** to export before clearing browser data. Packaged barcode lookup needs an internet connection. Live scanning and speech require compatible browser APIs and device permissions. Use typed entry wherever those APIs are absent.
 
 The homepage links to the separate diary, food logger, library, progress, meal planner, and calculator menu. Use **Print diary** for a printable view.
 
@@ -93,3 +93,9 @@ The homepage and calculator index draw on [The Drake’s boxed navigation](https
 To rebuild the additional restaurant catalog, provide the official Pizza Hut and Starbucks India PDFs as pizza-hut-india.pdf and starbucks-india.pdf, and the Blue Tokai public all-menu response as blue-tokai-3.json. Run python build_chain_catalog.py with that folder path. The reviewed Domino’s and California Burrito records are stored in docs/sources.
 
 No complete, serving-specific macro table was verified for Sagar Ratna or Third Wave Coffee in this pass.
+
+Recipe URL import works with public HTTPS pages that allow cross-origin browser requests and publish complete Recipe JSON-LD nutrition. The paste option covers sites that block direct access.
+
+For optional local meal photo recognition, run Ollama on the same computer as the browser and install the vision model with ollama pull gemma3:4b. Open Momentum on localhost or 127.0.0.1 to see the photo option. Photos are sent to Ollama on that computer. The resulting names suggest catalog searches and require a portion and confirmation before logging.
+
+Automatic Google Drive sync is pending. The available Drive workflow uses JSON backup and restore.
