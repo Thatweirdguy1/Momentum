@@ -11,7 +11,7 @@
 | | |
 | --- | --- |
 | **Find foods** | Search 7,793 USDA records, enter a packaged barcode, reuse recent foods, or enter calories and macros directly. |
-| **Log your day** | Edit portions and meals, see per-meal macros, track water and notes, or copy foods to another date. |
+| **Log your day** | Use one Save Food button for meals and their associated snacks. Track meal macros, water, and notes, or copy foods to another date. |
 | **Save what you cook** | Re-log a saved meal item by item or calculate recipe nutrition from the ingredients and batch yield. |
 | **Keep your data** | Export food entries as CSV, or export and restore a complete JSON backup including saved meals and recipes. |
 
@@ -33,9 +33,9 @@ Momentum is working toward the features described in the [MyFitnessPal plan comp
 
 | Area | Working in Momentum | Still open |
 | --- | --- | --- |
-| Food logging | Search, typed barcode, compatible live barcode camera and photo scanning, spoken-name search, edit/delete, quick add, recent foods | Meal identification from photos, multi-item voice parsing, broader cross-browser scanning, favourites, timestamps, bulk actions |
+| Food logging | Search, typed barcode, compatible live barcode camera and photo scanning, spoken-name search, edit/delete, quick add, recent foods, My Foods, timestamps, and batch logging | Meal identification from photos, voice quantity recognition, broader cross-browser scanning |
 | Diary and goals | Daily calories and macros, per-meal macros, water, notes, copy food to another date, adjustable gram targets | Multiple destination dates, custom meals and goals by weekday or meal, percentage goals, micronutrients, net carbs, fasting |
-| Meals and recipes | Save logged foods as meals or recipes, reuse meals, scale recipe servings | Ingredient editor, recipe import and discovery, meal plans, grocery lists, dietary preferences |
+| Meals and recipes | Save logged foods as meals or recipes, reuse meals, edit ingredient portions and batch yield | Recipe import and discovery, meal plans, grocery lists, dietary preferences |
 | Data and progress | Local storage, food CSV, JSON backup and restore | Automatic Drive sync, exercise and measurements, history reports, data sharing and partner integrations |
 
 ## Design references
