@@ -555,6 +555,7 @@ function open(meal, row, onlyLibrary = false) {
   $('modes').hidden = !!row;
   $('library-toggle').hidden = !!row;
   $('import-recipe').hidden = !libraryOnly;
+  $('browse-recipes').hidden = !libraryOnly;
   $('library-import-label').hidden = !libraryOnly;
   $('meal-photo-label').hidden = !!row || libraryOnly || !['localhost','127.0.0.1'].includes(location.hostname);
   setMode(row ? 'manual' : libraryOnly ? 'library' : 'search');

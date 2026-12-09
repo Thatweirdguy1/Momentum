@@ -110,3 +110,9 @@ In Goals & backup, rename any of the four meal slots while keeping existing food
 Quick Log adds the displayed default portion directly from search results. The diary can copy one meal to another date or meal, and scheduled meals can be logged with their planned quantities. In Goals & backup, choose a dashboard focused on macros, heart nutrients, or carb nutrients. Nutrition reports include a net-carbohydrate estimate for comparable USDA entries with fiber data and show coverage for partial totals.
 
 In Food library, search saved meals and recipes by name or ingredient. Download a single meal or recipe as a Momentum JSON file, or import one and review it before adding it to your library. Shared files contain the recipe and its nutrition, without diary history or timestamps. The seven-day shopping list supports checkboxes, extra items, and downloadable text.
+
+## Momentum Recipes
+
+[Momentum Recipes](recipes.html) is the public collection. Visitors can browse it without an account and save recipes to their own browser library. The current collection includes overnight oats, a cumin chickpea bowl, and a lemon chicken bowl. Images are illustrative and nutrition is calculated from the USDA ingredients listed.
+
+To post as the owner, [edit the public recipe collection on GitHub](https://github.com/Thatweirdguy1/Momentum/edit/main/public-recipes.json). Copy an existing recipe object and give it a new lowercase hyphenated ID. Include a name, category, prep time, number of servings, method, and ingredients with weights in grams and USDA FoodData Central IDs from catalog.json. Upload your image under assets/ and reference that path in image. Omit imageTile for an ordinary single photo. Commit the change to the branch your site serves. GitHub write access controls publishing. Readers can change their own saved copy without editing the public collection.

@@ -1,0 +1,69 @@
+[
+  {
+    "id": "banana-overnight-oats",
+    "name": "Banana overnight oats",
+    "description": "Creamy oats with plain Greek yogurt, banana, and cinnamon.",
+    "category": "Breakfast",
+    "time": "5 min prep + overnight chill",
+    "servings": 1,
+    "image": "assets/momentum-recipe-photo.png",
+    "imageTile": 0,
+    "ingredients": [
+      {"fdcId":"173904","grams":40,"name":"Rolled oats"},
+      {"fdcId":"170894","grams":150,"name":"Plain Greek yogurt"},
+      {"fdcId":"173944","grams":90,"name":"Banana"},
+      {"fdcId":"171320","grams":1,"name":"Ground cinnamon"}
+    ],
+    "steps": [
+      "Stir the oats, yogurt, and cinnamon together. Add a splash of water for a looser texture.",
+      "Cover and refrigerate overnight.",
+      "Slice the banana over the oats just before serving."
+    ]
+  },
+  {
+    "id": "cumin-chickpea-rice-bowl",
+    "name": "Cumin chickpea rice bowl",
+    "description": "A chana-inspired bowl with cucumber, tomatoes, and lemon.",
+    "category": "Plant-based",
+    "time": "15 min with cooked rice and chickpeas",
+    "servings": 2,
+    "image": "assets/momentum-recipe-photo.png",
+    "imageTile": 1,
+    "ingredients": [
+      {"fdcId":"173801","grams":260,"name":"Cooked or canned chickpeas, drained and rinsed"},
+      {"fdcId":"168878","grams":240,"name":"Cooked white rice"},
+      {"fdcId":"168409","grams":120,"name":"Cucumber"},
+      {"fdcId":"170457","grams":120,"name":"Tomato"},
+      {"fdcId":"171413","grams":12,"name":"Olive oil"},
+      {"fdcId":"170923","grams":2,"name":"Cumin seeds"},
+      {"fdcId":"167747","grams":20,"name":"Lemon juice"}
+    ],
+    "steps": [
+      "Warm the oil in a pan. Stir in cumin until fragrant, then add the drained chickpeas and warm them through.",
+      "Dice the tomato and slice the cucumber.",
+      "Divide the rice and chickpeas between two bowls. Add the vegetables and finish with lemon juice."
+    ]
+  },
+  {
+    "id": "lemon-chicken-rice-bowl",
+    "name": "Lemon chicken rice bowl",
+    "description": "Cooked chicken, broccoli, and rice tossed in a bright lemon dressing.",
+    "category": "Chicken",
+    "time": "15 min with cooked chicken and rice",
+    "servings": 2,
+    "image": "assets/momentum-recipe-photo.png",
+    "imageTile": 2,
+    "ingredients": [
+      {"fdcId":"171477","grams":280,"name":"Cooked chicken breast"},
+      {"fdcId":"168878","grams":240,"name":"Cooked white rice"},
+      {"fdcId":"169967","grams":240,"name":"Cooked broccoli"},
+      {"fdcId":"167747","grams":30,"name":"Lemon juice"},
+      {"fdcId":"171413","grams":14,"name":"Olive oil"}
+    ],
+    "steps": [
+      "Whisk the lemon juice and olive oil together.",
+      "Slice the cooked chicken and toss it with a little dressing. Warm the cooked ingredients if you prefer a hot bowl.",
+      "Divide the rice, broccoli, and chicken between two bowls. Spoon over the remaining dressing."
+    ]
+  }
+]
