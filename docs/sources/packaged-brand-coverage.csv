@@ -1,0 +1,201 @@
+Brand,Direct lookup records,USDA label records,Open Food Facts records,Example product,Example source
+Coca-Cola,3,10,18,Coca-Cola Original Coke (US),https://www.coca-cola.com/us/en/brands/coca-cola/products/original/original-taste
+Pepsi,1,10,18,Pepsi Original Cola (US),https://www.pepsi.com/products/pepsi
+Sprite,0,10,18,"Sprite · Winter Spiced Cranberry Zero Sugar Lemon-Lime Flavored Soda, Winter Spiced Cranberry (United States)",https://fdc.nal.usda.gov/food-details/2375687/nutrients
+Fanta,0,10,18,"Fanta · Orange Flavored Soda, Orange (United States)",https://fdc.nal.usda.gov/food-details/2213299/nutrients
+7UP,0,10,18,"7UP · Diet Naturally Flavored Caffeine Free Soda, Diet (United States)",https://fdc.nal.usda.gov/food-details/2243982/nutrients
+Mountain Dew,0,10,18,"Mountain Dew · Livewire Orange Flavor Soda, Livewire (United States)",https://fdc.nal.usda.gov/food-details/2211916/nutrients
+Dr Pepper,0,10,18,"Dr Pepper · Sweet And A Bit Sassy Baked Beans, Sweet And A Bit Sassy (United States)",https://fdc.nal.usda.gov/food-details/2451784/nutrients
+Red Bull,0,10,18,Red Bull · Energy Drink (United States),https://fdc.nal.usda.gov/food-details/2491190/nutrients
+Monster Energy,0,10,18,"Monster Energy · Monster, Rehab, Iced Tea (United States)",https://fdc.nal.usda.gov/food-details/2490825/nutrients
+Gatorade,0,10,18,"Gatorade · Chocolate Flavored Casein & Whey Protein Shake, Chocolate (United States)",https://fdc.nal.usda.gov/food-details/2488473/nutrients
+Powerade,0,10,18,"Powerade · Sports Freezer Bars, Mountain Berry Blast, Fruit Punch (United States)",https://fdc.nal.usda.gov/food-details/2214899/nutrients
+Schweppes,0,10,18,"Schweppes · Pomegranate Unsweetened Sparkling Seltzer Water, Pomegranate (United States)",https://fdc.nal.usda.gov/food-details/2451615/nutrients
+Tropicana,0,10,18,"Tropicana · Strawberry Fresa, Strawberry (United States)",https://fdc.nal.usda.gov/food-details/2181701/nutrients
+Minute Maid,0,10,18,"Minute Maid · Some Pulp Pure Squeezed Orange Juice, Some Pulp (United States)",https://fdc.nal.usda.gov/food-details/2476247/nutrients
+Ocean Spray,0,10,18,"Ocean Spray · Pomegranate Cranberry Pomegranate Flavored Energy Juice Drink Blended With Grape Juice From Concentrate, Pomegranate (United States)",https://fdc.nal.usda.gov/food-details/2472011/nutrients
+Nongfu Spring,0,0,1,Nongfu Spring · Nongfu Spring Oriental Leaf - Jasmine Tea Drink (no Sugar) (IE),https://world.openfoodfacts.org/product/6921168558049
+Evian,0,3,18,"Evian · Cucumber & Mint Flavored Sparkling Mineral Enhanced Drink, Cucumber & Mint (United States)",https://fdc.nal.usda.gov/food-details/2382473/nutrients
+Aquafina,0,7,9,"Aquafina · Aquafina, Sparkling Beverage, Black Cherry Dragonfruit, Black Cherry Dragonfruit (United States)",https://fdc.nal.usda.gov/food-details/1726715/nutrients
+Dasani,0,10,3,"Dasani · Lime Flavored Sparkling Water, Lime (United States)",https://fdc.nal.usda.gov/food-details/2212076/nutrients
+Perrier,0,10,18,"Perrier · Watermelon Flavored Carbonated Mineral Water, Watermelon (United States)",https://fdc.nal.usda.gov/food-details/2445630/nutrients
+Lay's,2,10,18,Lay's Classic Potato Chips (US),https://evcofoods.com/info/pdf/item/450175.pdf#page=1
+Doritos,0,10,18,"Doritos · Poppin' Jalapeno Flavored Tortilla Chips, Poppin' Jalapeno (United States)",https://fdc.nal.usda.gov/food-details/2210934/nutrients
+Cheetos,0,10,18,"Cheetos · Mac'N Cheese Bold & Cheesy Pasta With Flavored Sauce, Mac'N Cheese Bold & Cheesy (United States)",https://fdc.nal.usda.gov/food-details/2460383/nutrients
+Pringles,0,10,18,"Pringles · Original Potato Chips, Original (United States)",https://fdc.nal.usda.gov/food-details/2449979/nutrients
+Ruffles,0,10,18,"Ruffles · Hot Wings Flavored Potato Chips, Hot Wings (United States)",https://fdc.nal.usda.gov/food-details/2214553/nutrients
+Fritos,0,10,9,"Fritos · Chili Cheese Flavored Corn Chips, Chili Cheese (United States)",https://fdc.nal.usda.gov/food-details/1594595/nutrients
+Takis,0,10,18,"Takis · Fuego Hot Chili Pepper & Lime Artificially Flavored Potato Crisps, Fuego Hot Chili Pepper & Lime (United States)",https://fdc.nal.usda.gov/food-details/2452588/nutrients
+Tostitos,0,10,15,"Tostitos · Bold & Spicy Hummus With Tortilla Chips, Bold & Spicy With Tortilla Chips (United States)",https://fdc.nal.usda.gov/food-details/2055029/nutrients
+Kurkure,0,1,6,Kurkure · Masala Munch Snacks (United States),https://fdc.nal.usda.gov/food-details/1601150/nutrients
+Haldiram's,1,6,18,"Haldiram's Aloo Bhujia Namkeen (India, 1 kg pouch)",https://business.bigbasket.com/pd/20002406/haldirams-namkeen-aloo-bhujia-1-kg-pouch/
+Cadbury,1,10,18,Cadbury Dairy Milk Milk Chocolate (UK),https://www.mondelez-afh.co.uk/products/cadbury-dairy-milk-45g-40032/
+KitKat,0,10,18,"KitKat · Wafer With Fudge Flavored Frozen Dairy Dessert Cones, Wafer With Fudge (United States)",https://fdc.nal.usda.gov/food-details/2484563/nutrients
+Snickers,0,10,18,"Snickers · Snickers Vanilla Light Ice Cream With Snickers Pieces, Caramel Swirl And Chocolatey Coated Peanuts, Snickers (United States)",https://fdc.nal.usda.gov/food-details/2469951/nutrients
+Mars,1,0,18,Mars · Fun Size Chocolate Bar (GB),https://www.marsbar.co.uk/products/chocolate-bar/mars-chocolate-fun-size-bars-multipack-19x18g
+Twix,0,10,18,"Twix · Vanilla Lowfat Yogurt With Cookie Pieces, Vanilla With Cookie Pieces (United States)",https://fdc.nal.usda.gov/food-details/2210410/nutrients
+M&M's,0,10,18,"M&M's · Milk Chocolate Soft Baked Cookie, Milk Chocolate (United States)",https://fdc.nal.usda.gov/food-details/2418301/nutrients
+Kinder,0,10,18,"Kinder · Milk Chocolate With Creamy Mak Filling, Creamy Milk Filling (United States)",https://fdc.nal.usda.gov/food-details/2272647/nutrients
+Ferrero Rocher,0,2,18,Ferrero Rocher · Whole Hazelnut In Milk Chocolate And Nut Croquante (United States),https://fdc.nal.usda.gov/food-details/2092308/nutrients
+Lindt,0,10,18,"Lindt · Raspberry Cheesecake Flavor White Chocolate Truffles, Raspberry Cheesecake (United States)",https://fdc.nal.usda.gov/food-details/2421497/nutrients
+Hershey's,1,10,18,Hershey's Movie Milk Chocolate Bar (US),https://www.hersheyland.com/products/hersheys-milk-chocolate-candy-bar-1-55-oz.html.html
+Reese's,0,10,18,"Reese's · Peanut Butter Cup Gourmet Cookie, Peanut Butter Cup (United States)",https://fdc.nal.usda.gov/food-details/2487050/nutrients
+Toblerone,0,7,18,Toblerone · Toblerone Milk Chocolate 240g (New Zealand),https://fdc.nal.usda.gov/food-details/2317322/nutrients
+Milka,0,10,18,"Milka · Choco & Cookie 100% Alpine Milk Chocolate, Choco & Cookie (United States)",https://fdc.nal.usda.gov/food-details/2170590/nutrients
+Skittles,0,10,18,"Skittles · Original Creamy Yogurt Flavored Coating Dips Bite Size Candies, Original, Creamy Yogurt (United States)",https://fdc.nal.usda.gov/food-details/2472045/nutrients
+Haribo,0,10,18,"Haribo · Pineapple Gummi Candy, Pineapple (United States)",https://fdc.nal.usda.gov/food-details/2487055/nutrients
+Mentos,0,10,18,Mentos · Fresh Mint Flavored Winter Edition Sugarfree Gum (United States),https://fdc.nal.usda.gov/food-details/2385639/nutrients
+Chupa Chups,0,6,18,"Chupa Chups · Watermelon, Strawberry, Cherry Assorted Flavors Lollipops, Watermelon Strawberry Cherry, Assorted (United States)",https://fdc.nal.usda.gov/food-details/2416874/nutrients
+Tic Tac,0,10,18,"Tic Tac · Mints, Count'S Combo (United States)",https://fdc.nal.usda.gov/food-details/2428782/nutrients
+Bounty,0,0,18,Bounty · Miniatures (IN),https://world.openfoodfacts.org/product/8902433007989
+Maltesers,0,3,18,"Maltesers · Maltesers, Chocolate Malt Balls (United States)",https://fdc.nal.usda.gov/food-details/2088640/nutrients
+Oreo,0,10,18,Oreo · Sandwich Cookies (United States),https://fdc.nal.usda.gov/food-details/2477222/nutrients
+Parle,0,4,17,Parle · Crackers (United States),https://fdc.nal.usda.gov/food-details/2089235/nutrients
+Britannia,0,9,16,"Britannia · Britannia, Good Day, Pista-Almond Cookies (United States)",https://fdc.nal.usda.gov/food-details/2088385/nutrients
+McVitie's,0,10,18,"McVitie's · Mcvitie'S, Fruit Shortcake Cookies (United States)",https://fdc.nal.usda.gov/food-details/2044397/nutrients
+Lotus Biscoff,0,10,18,"Lotus Biscoff · Cookie & Cookie Butter Ice Cream Bars, Cookie & Cookie Butter (United States)",https://fdc.nal.usda.gov/food-details/2478974/nutrients
+Chips Ahoy!,0,10,12,"Chips Ahoy! · Vanilla Pudding With Chips Ahoy! Cookie Pieces, Vanilla Pudding (United States)",https://fdc.nal.usda.gov/food-details/2479939/nutrients
+Ritz,0,10,18,Ritz · Ritz Mini Original 150g (New Zealand),https://fdc.nal.usda.gov/food-details/2317024/nutrients
+LU,0,8,18,"LU · Raspberry Flavored European Biscuits, Raspberry (United States)",https://fdc.nal.usda.gov/food-details/2479208/nutrients
+Bimbo,0,10,18,"Bimbo · Powdered Donuts, Powdered (United States)",https://fdc.nal.usda.gov/food-details/2491241/nutrients
+belVita,0,10,18,"belVita · Banana Oatmeal & Chocolate Soft Baked Breakfast Cereal Biscuits, Banana Oatmeal & Chocolate (United States)",https://fdc.nal.usda.gov/food-details/2177824/nutrients
+Nescafé,0,10,18,"Nescafé · Vanilla Espresso Ultra Concentrate 100% Arabica Coffee, Vanilla (United States)",https://fdc.nal.usda.gov/food-details/2375904/nutrients
+Nespresso,0,0,18,Nespresso · Coffee (US),https://world.openfoodfacts.org/product/7630585327556
+Lipton,0,10,18,"Lipton · Pop-Tarts Brown Sugar Cinnamon Flavored Frozen Dairy Dessert Bars, Pop-Tarts Brown Sugar Cinnamon (United States)",https://fdc.nal.usda.gov/food-details/2471069/nutrients
+Twinings,0,0,18,Twinings · Lemon & Ginger tea (US),https://world.openfoodfacts.org/product/0070177075101
+Brooke Bond,0,5,4,"Brooke Bond · Tea, Orange Pekoe (United States)",https://fdc.nal.usda.gov/food-details/1941032/nutrients
+Maxwell House,0,10,12,"Maxwell House · The Original Roast Antioxidants Arabica Ground Coffee K-Cup Pods, The Original Roast (United States)",https://fdc.nal.usda.gov/food-details/1727962/nutrients
+Lavazza,0,4,18,"Lavazza · Organic Cold Brew With 100% Arabica Coffee, Cappuccino Dark Roast, Cappuccino Dark Roast (United States)",https://fdc.nal.usda.gov/food-details/2481995/nutrients
+Milo,0,0,7,Milo · Milo (IN),https://world.openfoodfacts.org/product/8901058004120
+Nesquik,0,10,18,"Nesquik · Nestle Milk, Lowfat, Chocolate (United States)",https://fdc.nal.usda.gov/food-details/2757261/nutrients
+Horlicks,0,0,11,Horlicks · Horlicks Classic Malt 500g pet (IN),https://world.openfoodfacts.org/product/8901030976032
+Maggi,0,10,18,"Maggi · Masala 2-Minute Noodles, Masala (United States)",https://fdc.nal.usda.gov/food-details/2396370/nutrients
+Indomie,0,2,18,"Indomie · Chicken Curry Flavour Instant Noodles, Chicken Curry (United States)",https://fdc.nal.usda.gov/food-details/2390851/nutrients
+Nissin,0,10,18,"Nissin · Seafood Ramen Noodle Soup, Seafood (United States)",https://fdc.nal.usda.gov/food-details/2471302/nutrients
+Nongshim,0,10,18,"Nongshim · Gourmet Spicy Shin Noodle Soup, Gourmet Spicy (United States)",https://fdc.nal.usda.gov/food-details/2420198/nutrients
+Samyang,0,2,18,"Samyang · Hot Chicken Flavor Squid, Hot Chicken (United States)",https://fdc.nal.usda.gov/food-details/604063/nutrients
+Mama,0,10,18,"Mama · Mama, Francesca Premium Cheeses, Parmesan & Garlic, Parmesan & Garlic (United States)",https://fdc.nal.usda.gov/food-details/2442576/nutrients
+Lucky Me!,0,1,5,Lucky Me! · Instant Chow Mein (United States),https://fdc.nal.usda.gov/food-details/411520/nutrients
+Barilla,0,10,18,"Barilla · Grain & Legume Pasta, Spaghetti, Angel Hair (United States)",https://fdc.nal.usda.gov/food-details/2486521/nutrients
+Knorr,0,10,18,"Knorr · Tomato & Parmesan Risotto With Tomato & Parmesan Flavored Sauce, Tomato & Parmesan (United States)",https://fdc.nal.usda.gov/food-details/2425775/nutrients
+Campbell's,0,10,18,"Campbell's · Dichotomy Gourmet Popcorn, Dichotomy (United States)",https://fdc.nal.usda.gov/food-details/2486149/nutrients
+Kellogg's,0,10,18,"Kellogg's · Vanilla Crunch Flavored Chat Snax Graham Snacks, Vanilla Crunch (United States)",https://fdc.nal.usda.gov/food-details/2323543/nutrients
+Cheerios,0,10,18,Cheerios · Apple Cinnamon Cheerios Gluten Free Breakfast Cereal (United States),https://fdc.nal.usda.gov/food-details/2234080/nutrients
+Quaker,0,10,18,"Quaker · Maple & Brown Sugar Flavored Multigrain Cereal, Maple & Brown Sugar (United States)",https://fdc.nal.usda.gov/food-details/2490603/nutrients
+Weetabix,0,4,18,Weetabix · Super Smooth Porridge (United States),https://fdc.nal.usda.gov/food-details/2089623/nutrients
+Chocapic,0,0,11,Chocapic · Chocapic (IN),https://world.openfoodfacts.org/product/6221007004066
+Amul,0,0,6,Amul · Amul Pasteurized Butter (IN),https://world.openfoodfacts.org/product/8901262010016
+Danone,0,10,18,Danone · Dannon Light + Fit Cherry Greek Nonfat Yogurt (United States),https://fdc.nal.usda.gov/food-details/2757641/nutrients
+Yili,1,0,0,"Yili · Pure Milk, 200 mL carton (CN)",https://nlc.chinanutri.cn/food/402881eb55a45f0f0155a481bd1e5328.html
+Yakult,0,0,18,Yakult · Yakult (IN),https://world.openfoodfacts.org/product/8906019270019
+Almarai,0,0,1,Almarai · Almarai (AU),https://world.openfoodfacts.org/product/6281007031264
+Philadelphia,0,10,18,Philadelphia · Philadelphia Neufchatel Cheese - 16oz (United States),https://fdc.nal.usda.gov/food-details/2757786/nutrients
+Häagen-Dazs,1,10,0,"Häagen-Dazs · Vanilla Ice Cream, 2.5 gallon foodservice tub (US)",https://www.icecream.com/content/dam/dreyersgrandicecreaminc/us/en/foodservice/productpdf/bulk/HD_Vanilla_NGM_1x2.5gal_00074570004010.pdf#page=1
+Magnum,0,10,18,"Magnum · Almond Vanilla Ice Cream Dipped In Milk Chocolate And Almonds Mini Ice Cream Bars, Almond (United States)",https://fdc.nal.usda.gov/food-details/2480176/nutrients
+Ben & Jerry's,0,10,18,"Ben & Jerry's · Urban Bourbon Burnt Caramel Ice Cream With Almonds, Fudge Flakes & Bourbon Caramel Swirls, Urban Bourbon (United States)",https://fdc.nal.usda.gov/food-details/2473554/nutrients
+Wall's,0,0,11,Wall's · Vanilla Ice Cream (IN),https://world.openfoodfacts.org/product/8901030735097
+Heinz,1,10,18,Heinz Tomato Ketchup 910 g (UK),https://heinztohome.co.uk/p/tomato-ketchup-910g/14019193/
+Hellmann's,0,10,18,Hellmann's · Real Mayonnaise (United States),https://fdc.nal.usda.gov/food-details/2453888/nutrients
+Nutella,0,5,18,Nutella · Hazelnut Spread With Cocoa Mini Cups (United States),https://fdc.nal.usda.gov/food-details/2286602/nutrients
+Kikkoman,0,10,18,"Kikkoman · Chinese Style Seafood Soup Mix, Chinese Style (United States)",https://fdc.nal.usda.gov/food-details/2464506/nutrients
+Tabasco,0,10,18,"Tabasco · Cayenne Garlic Sauce, Cayenne Garlic (United States)",https://fdc.nal.usda.gov/food-details/2402207/nutrients
+Ajinomoto,0,10,18,"Ajinomoto · Beef Shoyu Ramen Noodles With Tender Beef & Vegetables In A Soy Sauce Broth, Beef Shoyu (United States)",https://fdc.nal.usda.gov/food-details/2178938/nutrients
+Oishi,0,2,18,"Oishi · Oishi, Corn Snack, Nacho Cheese, Nacho Cheese (United States)",https://fdc.nal.usda.gov/food-details/1879388/nutrients
+Want Want,0,4,15,"Want Want · Spicy Rice Cracker Bites Tasty Snax, Spicy Rice Cracker Bites (United States)",https://fdc.nal.usda.gov/food-details/2192501/nutrients
+Master Kong,0,0,5,Master Kong · Ramen de Fideos de carne estofados (ES),https://world.openfoodfacts.org/product/6920152460061
+Uni-President,0,1,3,Uni-President · Tung - 1 Milk Flavored Tea Drink (United States),https://fdc.nal.usda.gov/food-details/2085159/nutrients
+Wahaha,0,0,1,Wahaha · Longan/Lotus Seed Mixed Congee (AT),https://world.openfoodfacts.org/product/9002403835082
+Mengniu,1,0,0,"Mengniu · Pure Milk, 200 mL carton (CN)",https://nlc.chinanutri.cn/food/402881eb55a45f0f0155a481aa2a52bd.html
+Yeo's,0,9,11,Yeo's · Lychee Drink (United States),https://fdc.nal.usda.gov/food-details/2119679/nutrients
+Vitasoy,0,9,7,Vitasoy · Multi-Use Tofu (United States),https://fdc.nal.usda.gov/food-details/2455947/nutrients
+Big Cola,1,0,0,"Big Cola · AJE Cola, 1.035 L (BO)",https://shelfpedia.com/es-bo/producto/7771621061536-big-cola/
+Mirinda,0,0,17,Mirinda · Mirinda (IN),https://world.openfoodfacts.org/product/8902080204021
+Thums Up,0,0,2,Thums Up · Thums up (IN),https://world.openfoodfacts.org/product/8901764042911
+Maaza,0,0,10,Maaza · Maaza (IN),https://world.openfoodfacts.org/product/8901764092206
+Frooti,0,0,2,Frooti · Frooti (IN),https://world.openfoodfacts.org/product/8902579103170
+Bisleri,0,0,3,Bisleri · Bisleri 1ltr MADE IN INDIA (IN),https://world.openfoodfacts.org/product/8906017290040
+Volvic,0,0,18,Volvic · Volvic strawberry (GB),https://world.openfoodfacts.org/product/3057640406843
+S.Pellegrino,0,10,4,"S.Pellegrino · Tangerine & Wild Strawberry Flavored Mineral Water With Natural Co2 Added, Tangerine & Wild Strawberry (United States)",https://fdc.nal.usda.gov/food-details/2447407/nutrients
+Pure Life,1,5,0,Pure Life · Purified Bottled Water (US),https://www.purelifewater.com/products/purified/500-ml-purified-bottled-water/
+Ciel,1,0,4,Ciel · Agua Natural (MX),https://www.fatsecret.com.mx/calor%C3%ADas-nutrici%C3%B3n/ciel/agua-natural/100ml
+Bonafont,0,3,3,"Bonafont · Strawberry Flavored Water, Strawberry (United States)",https://fdc.nal.usda.gov/food-details/1908667/nutrients
+Del Valle,0,0,6,Del Valle · Del Valle nectar clarificado de manzana (MX),https://world.openfoodfacts.org/product/7501055333868
+Simply,0,10,13,"Simply · Sour Apple And Cherry Fruit Bites, Sour Apple And Cherry (United States)",https://fdc.nal.usda.gov/food-details/2413161/nutrients
+Capri-Sun,0,10,18,Capri-Sun · Capri Sun Strawberry Kiwi Flavored Juice Drink Blend (United States),https://fdc.nal.usda.gov/food-details/2234078/nutrients
+Ribena,0,0,11,Ribena · Blackcurrant Squash (GB),https://world.openfoodfacts.org/product/5054267003378
+Ovaltine,0,5,13,"Ovaltine · Classic Malt Mix, Classic Malt (United States)",https://fdc.nal.usda.gov/food-details/2484777/nutrients
+Tang,0,10,14,"Tang · Orange Flavour Crystals, Orange (United States)",https://fdc.nal.usda.gov/food-details/2157766/nutrients
+Nestea,0,10,18,"Nestea · Lemon Flavor Iced Tea, Lemon (United States)",https://fdc.nal.usda.gov/food-details/2287672/nutrients
+AriZona,0,10,18,"AriZona · Arizona, Natural Energy Drink, Watermelon, Watermelon (United States)",https://fdc.nal.usda.gov/food-details/2490464/nutrients
+Bournvita,0,0,3,Bournvita · Bourn vita (IN),https://world.openfoodfacts.org/product/7622201423155
+Boost,0,10,18,"Boost · Nutrition Bar, Chocolate (United States)",https://fdc.nal.usda.gov/food-details/2491360/nutrients
+Anchor,0,4,10,"Anchor · Vintage Cheddar Cheese, Vintage Cheddar (United States)",https://fdc.nal.usda.gov/food-details/2403386/nutrients
+Dutch Lady,1,0,0,Dutch Lady · Professional Full Cream Milk (MY),https://www.dutchlady.com.my/wp-content/uploads/2020/10/Dutch-Lady-Professional-Full-Cream-Brochure.pdf#page=5
+Friso,0,0,1,Friso · Gold - F\u00f3rmula de continuaci\u00f3n 3 Sabor vainilla (MX),https://world.openfoodfacts.org/product/8716200727631
+Puck,0,3,11,Puck · Feta Style Cheese (United States),https://fdc.nal.usda.gov/food-details/2442944/nutrients
+Alpro,0,0,18,Alpro · Greek Style Plain (GB),https://world.openfoodfacts.org/product/5411188121213
+Activia,0,10,18,"Activia · Activia Low Fat Probiotic Vanilla Yogurt, 4 Oz. Cups, 4 Count (United States)",https://fdc.nal.usda.gov/food-details/2757856/nutrients
+Actimel,0,0,18,Actimel · Multifruit (GB),https://world.openfoodfacts.org/product/5016769993724
+Chobani,0,10,18,Chobani · Chobani Strawberry Banana Blended Low- Fat Greek Yogurt 4-5.3 Oz (United States),https://fdc.nal.usda.gov/food-details/2757898/nutrients
+Yoplait,0,10,18,Yoplait · Yoplait Light Harvest Peach & Strawberry Fat Free Yogurt Variety Pack 8-6 Oz (United States),https://fdc.nal.usda.gov/food-details/2757884/nutrients
+Fage,0,10,18,Fage · FAGE Total Milkfat Greek Strained Yogurt - 32 ounce (United States),https://fdc.nal.usda.gov/food-details/2757715/nutrients
+La Vache qui rit,0,10,18,La Vache qui rit · The Laughing Cow Creamy White Cheddar Flavor Spreadable Cheese Wedges - 8 x 0.75 ounce (United States),https://fdc.nal.usda.gov/food-details/2756976/nutrients
+Babybel,0,10,18,Babybel · Babybel Plant- Based Vegan Cheese Alternative - 4.23oz / 6ct (United States),https://fdc.nal.usda.gov/food-details/2756415/nutrients
+Kraft,0,10,18,"Kraft · Kraft Mexican Style Four Cheese Blend Shredded Cheese, 8 oz Bag (United States)",https://fdc.nal.usda.gov/food-details/2757907/nutrients
+Sargento,0,10,6,Sargento · Sargento 4 State Natural Cheddar Shredded Cheese - 7.5oz (United States),https://fdc.nal.usda.gov/food-details/2757882/nutrients
+Arla,0,10,18,"Arla · Lactose Free Cream Cheese Spread, Cream Cheese (United States)",https://fdc.nal.usda.gov/food-details/2409152/nutrients
+Président,0,10,18,"Président · President, Le Brie Spread & Dip (United States)",https://fdc.nal.usda.gov/food-details/2441950/nutrients
+Lurpak,0,1,18,"Lurpak · Lurpak, Unsalted Imported Butter, Unsalted (United States)",https://fdc.nal.usda.gov/food-details/1856663/nutrients
+Country Crock,0,10,4,"Country Crock · Plant Butter With Olive Oil Spread, Plant Butter (United States)",https://fdc.nal.usda.gov/food-details/2483109/nutrients
+Flora,0,2,18,"Flora · Salted Plant Butter, Salted (United States)",https://fdc.nal.usda.gov/food-details/2165439/nutrients
+Blue Band,0,0,6,Blue Band · Goede start halvarine (NL),https://world.openfoodfacts.org/product/8719200250444
+Sadia,0,0,4,Sadia · Margarina (BR),https://world.openfoodfacts.org/product/7893000979932
+Seara,0,0,11,Seara · Chicken Breast Fillets (GB),https://world.openfoodfacts.org/product/7894904291724
+Tyson,0,10,13,"Tyson · Beef Marinara Penne Kit, Beef Marinara (United States)",https://fdc.nal.usda.gov/food-details/2456152/nutrients
+Hormel,0,10,14,Hormel · Black Label Pork Loin Filet (United States),https://fdc.nal.usda.gov/food-details/2475417/nutrients
+Spam,0,10,10,"Spam · Classic Canned Cooked Meat, Classic (United States)",https://fdc.nal.usda.gov/food-details/2106848/nutrients
+Oscar Mayer,0,10,11,"Oscar Mayer · Bacon, Egg & Cheese Breakfast Sandwich, Bacon, Egg & Cheese (United States)",https://fdc.nal.usda.gov/food-details/2479392/nutrients
+Birds Eye,0,10,15,"Birds Eye · Cheddar Mac & Cheese Zucchini Lentil Cavatappi Pasta In A Cheese Sauce With A Bread Crumb Topping Pasta, Cheddar Mac & Cheese (United States)",https://fdc.nal.usda.gov/food-details/2465451/nutrients
+McCain,0,10,18,"McCain · Craft Beer Thin Cut Battered Potatoes, Craft Beer (United States)",https://fdc.nal.usda.gov/food-details/2394798/nutrients
+Findus,0,0,18,Findus · Frites croustillant bistro express (IN),https://world.openfoodfacts.org/product/3599741005421
+Iglo,0,0,18,Iglo · 15 Fischst\u00e4bchen (DE),https://world.openfoodfacts.org/product/4250241203524
+Dr. Oetker,0,10,18,Dr. Oetker · Mozzarella & Pesto Pizza (United States),https://fdc.nal.usda.gov/food-details/2018983/nutrients
+Old El Paso,0,10,18,"Old El Paso · Old El Paso Shredded Cheese Queso Blend with Taco Seasoning, 7 oz. (United States)",https://fdc.nal.usda.gov/food-details/2755693/nutrients
+Prego,0,10,10,Prego · Prego Sauces Tomato Basil (United States),https://fdc.nal.usda.gov/food-details/2233804/nutrients
+Ragú,1,10,7,Ragu Old World Style Traditional Spaghetti Sauce (US),https://www.ragu.com/our-sauces/old-world-style-sauces/old-world-style-traditional-spaghetti-sauce/
+Classico,0,10,11,"Classico · Tomato & Basil Pasta Sauce, Tomato & Basil (United States)",https://fdc.nal.usda.gov/food-details/2446251/nutrients
+Del Monte,0,10,18,Del Monte · Watermelon Chunks (United States),https://fdc.nal.usda.gov/food-details/2484097/nutrients
+Hunt's,0,10,12,Hunt's · Organic Diced Tomatoes (United States),https://fdc.nal.usda.gov/food-details/2436883/nutrients
+Lee Kum Kee,0,10,18,Lee Kum Kee · Concentrated Chicken Bouillon (United States),https://fdc.nal.usda.gov/food-details/2455259/nutrients
+ABC,0,1,6,ABC · Sweet Soy Sauce (United States),https://fdc.nal.usda.gov/food-details/492571/nutrients
+Sempio,0,8,18,Sempio · Vermicelli Soup (United States),https://fdc.nal.usda.gov/food-details/2090786/nutrients
+Cholula,0,9,18,"Cholula · Chipotle Taco Seasoning Mix, Chipotle Taco (United States)",https://fdc.nal.usda.gov/food-details/2411290/nutrients
+Frank's RedHot,0,10,12,"Frank's RedHot · Original Seasoning, Original (United States)",https://fdc.nal.usda.gov/food-details/2446253/nutrients
+French's,0,10,17,"French's · Original Crispy Fried Onions, Original (United States)",https://fdc.nal.usda.gov/food-details/2482546/nutrients
+McCormick,0,10,18,"McCormick · Cilantro Lime Flavored Hint Of Salt Ready To Heat Rice, Cilantro Lime (United States)",https://fdc.nal.usda.gov/food-details/2483341/nutrients
+Kewpie,0,6,18,"Kewpie · Deep Roasted Sesame Dressing & Marinade, Bold Sesame (United States)",https://fdc.nal.usda.gov/food-details/2288539/nutrients
+Mizkan,0,10,13,"Mizkan · Mild & Mellow Natural Rice Vinegar, Mild & Mellow (United States)",https://fdc.nal.usda.gov/food-details/2396266/nutrients
+Saffola,0,3,4,Saffola · 100% Safflower Oil (United States),https://fdc.nal.usda.gov/food-details/2027596/nutrients
+Fortune,0,7,17,"Fortune · Fortune, Crab Meat (United States)",https://fdc.nal.usda.gov/food-details/2288316/nutrients
+Aashirvaad,0,1,6,Aashirvaad · Whole Wheat Flour (United States),https://fdc.nal.usda.gov/food-details/2418260/nutrients
+Pillsbury,0,10,13,Pillsbury · Pillsbury Creamy Supreme Cream Cheese Frosting (United States),https://fdc.nal.usda.gov/food-details/2757620/nutrients
+Gold Medal,0,8,4,Gold Medal · Gold Medal Wondra Quick Mixing Flour (United States),https://fdc.nal.usda.gov/food-details/2235440/nutrients
+Ben's Original,0,0,18,Ben's Original · Ready Rice Whole Grain Brown (US),https://world.openfoodfacts.org/product/0054800423347
+Tilda,0,8,18,Tilda · Pure Original Basmati Rice (United States),https://fdc.nal.usda.gov/food-details/2284442/nutrients
+Goya,0,10,11,Goya · Goya Coconut Milk - 13.5oz (United States),https://fdc.nal.usda.gov/food-details/2756715/nutrients
+La Costeña,0,10,11,"La Costeña · Refried Pinto Beans, Refried Pinto (United States)",https://fdc.nal.usda.gov/food-details/2484724/nutrients
+Oriental Leaf,1,0,0,"Oriental Leaf · Nongfu Spring Unsweetened Jasmine Tea, 500 mL (GB)",https://88speedmart.com/product/nongfu-spring-oriental-leaf-jasmine-tea-%E8%BE%B2%E5%A4%AB%E5%B1%B1%E6%B3%89%E6%9D%B1%E6%96%B9%E6%A8%B9%E8%91%89-%E8%8C%89%E8%8E%89%E8%8A%B1%E8%8C%B6/
+Calbee,0,10,16,"Calbee · Calbee, Saya Snow Pea Crisps, Original, Original (United States)",https://fdc.nal.usda.gov/food-details/2490450/nutrients
+Bourbon,1,0,1,Bourbon · Alfort Chocolate Biscuit (JP),https://www.bourbon.co.jp/product/detail/36079-01.html
+Meiji,0,10,13,"Meiji · Vanilla Creme Center With Crunchy Shell, Vanilla (United States)",https://fdc.nal.usda.gov/food-details/2378245/nutrients
+Glico,0,10,18,"Glico · Caramel Macchiato Flavored Cream Filled Biscuit Sticks, Caramel Macchiato (United States)",https://fdc.nal.usda.gov/food-details/2172145/nutrients
+Pocky,0,6,15,"Pocky · Crunchy Strawberry Cream Covered Chocolate Biscuit Sticks, Crunchy Strawberry (United States)",https://fdc.nal.usda.gov/food-details/2297037/nutrients
+Lotte,0,10,18,"Lotte · Lotte, Koala'S March Creme Cookies, Strawberry, Strawberry (United States)",https://fdc.nal.usda.gov/food-details/2287703/nutrients
+Orion,0,10,18,"Orion · Choco.Pie With Marshmallow Filling, Marshmallow (United States)",https://fdc.nal.usda.gov/food-details/2374253/nutrients
+Ülker,0,1,4,Ülker · Refined Sunflower Oil (United States),https://fdc.nal.usda.gov/food-details/549981/nutrients
+Eti,0,1,18,Eti · Biscotte Toast (United States),https://fdc.nal.usda.gov/food-details/2290156/nutrients
+Loacker,0,10,18,"Loacker · Lemon Classic Crispy Wafers With Lemon Cream Filling, Lemon (United States)",https://fdc.nal.usda.gov/food-details/2450989/nutrients
+Tim Tam,1,0,0,"Tim Tam · Arnott's Original Chocolate Biscuit, 200 g pack (AU)",https://cals.com.au/biscuits/arnott-s-tim-tam-original-chocolate-biscuits-200g/
+Arnott's,0,7,13,Arnott's · Arnott's TeeVee Snacks Fairy Bread 8 Mini Pks 168g (New Zealand),https://fdc.nal.usda.gov/food-details/2317172/nutrients
+Walkers,0,10,18,"Walkers · Chocolate Chip Pure Butter Shortbread, Chocolate Chip (United States)",https://fdc.nal.usda.gov/food-details/2316095/nutrients
+Jacob's,0,4,18,"Jacob's · Jacob'S, Cream Crackers (United States)",https://fdc.nal.usda.gov/food-details/793049/nutrients

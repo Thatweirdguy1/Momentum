@@ -10,7 +10,7 @@
 
 | | |
 | --- | --- |
-| **Find foods** | Search 31,108 food, packaged-product, and restaurant records, enter a packaged barcode, reuse recent foods, or enter calories and macros directly. |
+| **Find foods** | Search foods, restaurant menus, and packaged products across 200 requested brands. Enter a packaged barcode, reuse recent foods, or enter calories and macros directly. |
 | **Log your day** | Use one Log Food button for breakfast, lunch, dinner, and one Snacks section. Track meal macros, water, and notes, or copy foods to another date. |
 | **Save what you cook** | Build foods, meals, and recipes directly in the library without logging them. Reuse meals or scale a recipe by servings. |
 | **Keep your data** | Export food entries as CSV, or export and restore a complete JSON backup including saved meals and recipes. |
@@ -63,9 +63,13 @@ The current design uses olive ink, warm paper, and citron. The landing page incl
 
 ### Packaged foods
 
-Select **Packaged labels** in Log Food to search 16 region- and product-specific entries, including Ragu, Heinz, Myprotein, Optimum Nutrition, Pepsi, Coca-Cola, Lay’s, Haldiram’s, Hershey’s, Cadbury, and fairlife. Each result links to its manufacturer label, manufacturer PDF, or identified retailer label transcription. Values use the published serving. Match the market, flavour and package to your own label.
+Select **Packaged labels** in Log Food and search for a brand or product. The [200-brand coverage report](docs/sources/packaged-brand-coverage.csv) lists source counts and a linked example for each requested brand. Results show the market and serving basis where provided by the source. Compare the flavour, preparation, package and serving with your label. An item can appear in more than one source.
 
-[USDA Global Branded Foods](https://fdc.nal.usda.gov/food-search/?type=Branded) provides searchable label data and [bulk downloads](https://fdc.nal.usda.gov/download-datasets/). Momentum supports [Open Food Facts](https://openfoodfacts.github.io/documentation/docs/Product-Opener/api/) by barcode. [PackSense India](https://huggingface.co/datasets/PackSense/packsense-india) is an Open Food Facts–derived research lead for Indian products. The bulk databases and PackSense are external resources.
+- [Direct product lookups](packaged-catalog.json) include manufacturers, public nutrition-label databases and identified secondary listings.
+- The [USDA branded selection](packaged-usda-catalog.json) comes from the October 2026 [FoodData Central Branded Foods JSON download](https://fdc.nal.usda.gov/download-datasets/). These rows use the published label serving. To rebuild, install `ijson` and run `python build_packaged_usda_catalog.py PATH_TO_BRANDED_JSON_ZIP`.
+- The [community catalog](packaged-off-catalog.json) contains information from [Open Food Facts](https://world.openfoodfacts.org/data), made available under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) with individual contents under [DbCL 1.0](https://opendatacommons.org/licenses/dbcl/1-0/). Momentum selects brand matches from the [Feed Me country export](https://www.feed-me-app.com/open-data.html), adds source links and market labels, and keeps calories and core macros per 100 g or 100 mL. Run `python build_packaged_off_catalog.py` to rebuild. These are community transcriptions.
+
+Run `python check_packaged_coverage.py` to check the catalog fields and regenerate the coverage report.
 
 ### Rajma recipe collection
 

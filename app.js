@@ -1136,7 +1136,9 @@ function foodCatalog() {
       if (!response.ok) throw Error();
       return response.json();
     };
-    catalogCache = Promise.allSettled(['restaurant-catalog.json','chain-catalog.json','packaged-catalog.json','catalog.json','survey-catalog.json','international-catalog.json','foundation-catalog.json'].map(load))
+    catalogCache = Promise.allSettled(['restaurant-catalog.json','chain-catalog.json','packaged-catalog.json',
+      'packaged-usda-catalog.json','packaged-off-catalog.json','catalog.json','survey-catalog.json',
+      'international-catalog.json','foundation-catalog.json'].map(load))
       .then(results => {
         const foods = results.flatMap(result => result.status === 'fulfilled' ? result.value : []);
         if (results.some(result => result.status === 'rejected')) catalogCache = undefined;
