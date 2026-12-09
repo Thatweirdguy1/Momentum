@@ -1,4 +1,4 @@
-import {keys, extraNutrients, meals, macroEnergy, storageKey, initial, normalizeMeals, goalsFor} from './nutrition-data.js';
+import {keys, extraNutrients, meals, macroEnergy, storageKey, initial, normalizeMeals, goalsFor, energyGoal, exerciseCalories, mealName} from './nutrition-data.js';
 const $ = id => document.getElementById(id);
 const dayField = $('nutrition-date');
 const rangeField = $('nutrition-range');
@@ -34,6 +34,7 @@ function summarize() {
   const days = Array.from({length:count},(_,i)=>shift(start,i));
   const rows = state.entries.filter(row=>row.day>=start && row.day<=end);
   const goals = Object.fromEntries(keys.map((key,i)=>[key,days.reduce((total,day)=>total+goalsFor(state,day)[i],0)]));
+  goals.kcal = days.reduce((total,day)=>total+energyGoal(state,day),0);
   for (const [key,value] of Object.entries(state.nutrientGoals ?? {})) goals[key] = value * count;
   const totals = {};
   const coverage = {};
@@ -42,8 +43,8 @@ function summarize() {
     coverage[key] = known.length;
     totals[key] = known.reduce((total,row)=>total+row[key]*row.amount,0);
   }
-  const exercise = days.flatMap(day=>state.exercise?.[day] ?? []).reduce((sum,row)=>sum+(Number.isFinite(row.kcal)?row.kcal:0),0);
-  return {rows, goals, totals, coverage, start, end, count, exercise};
+  const exercise = days.reduce((total,day)=>total+exerciseCalories(state,day),0);
+  return {rows, goals, totals, coverage, start, end, count, exercise, state};
 }
 function card(title) {
   const section = node('section');
@@ -116,7 +117,7 @@ function calorieView(report) {
   const mealTotals = meals.map(meal=>report.rows.filter(row=>row.meal===meal).reduce((n,row)=>n+row.kcal*row.amount,0));
   const section = card('Calories by meal');
   ring(section,mealTotals,num(report.totals.kcal),'kcal logged');
-  table(section,['Meal','Calories','Share'],meals.map((meal,i)=>[legend(meal,i),num(mealTotals[i])+' kcal',percentage(mealTotals[i],report.totals.kcal)]));
+  table(section,['Meal','Calories','Share'],meals.map((meal,i)=>[legend(mealName(report.state,meal),i),num(mealTotals[i])+' kcal',percentage(mealTotals[i],report.totals.kcal)]));
   const balance = card('Calorie balance');
   table(balance,['Measure','Energy'],[
     ['Total calories',num(report.totals.kcal)+' kcal'],['Exercise calories recorded',num(report.exercise)+' kcal'],

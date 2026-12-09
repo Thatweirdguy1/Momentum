@@ -18,3 +18,9 @@ export const storageKey = 'momentum-diary-v1';
 const defaults = [2000, 120, 230, 65];
 export const initial = { entries: [], goals: defaults };
 export const goalsFor = (state, date) => state.goalDays?.[new Date(date + "T12:00:00").getDay()]?.values ?? state.goals;
+export const mealName = (state, meal) => state.mealNames?.[meal] || meal;
+export const exerciseCalories = (state, day) => (state.exercise?.[day] ?? [])
+  .reduce((total, row) => total + (Number.isFinite(row.kcal) ? row.kcal : 0), 0);
+export function energyGoal(state, day) {
+  return goalsFor(state, day)[0] + (state.includeExerciseCalories ? exerciseCalories(state, day) : 0);
+}

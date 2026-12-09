@@ -1,4 +1,4 @@
-import {keys, labels, extraNutrients, extras, mainMeals, meals, macroEnergy, legacySnacks, normalizeMeals, storageKey, initial, goalsFor} from './nutrition-data.js';
+import {keys, labels, extraNutrients, extras, mainMeals, meals, macroEnergy, legacySnacks, normalizeMeals, storageKey, initial, goalsFor, energyGoal, mealName} from './nutrition-data.js';
 const $ = id => document.getElementById(id);
 const weekdays = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const measurementTypes = {weight:['Weight','kg'], waist:['Waist','cm'], hips:['Hips','cm'], neck:['Neck','cm']};
@@ -53,13 +53,17 @@ function render() {
   const totals = sum(entries);
   const weekday = new Date($('day').value + 'T12:00:00').getDay();
   const targets = state.goalDays?.[weekday];
-  const goals = goalsFor(state, day.value);
+  const goals = goalsFor(state, $('day').value);
+  const calorieGoal = energyGoal(state, $('day').value);
+  for (const select of [$('meal'), $('plan-form').elements.meal]) {
+    for (const option of select.options) option.text = mealName(state,option.value);
+  }
   const mealGoals = targets?.meals ?? state.mealGoals ?? {};
-  const balance = goals[0] - totals[0];
+  const balance = calorieGoal - totals[0];
   $('remaining').textContent = number(Math.abs(balance));
   $('energy-label').textContent = balance < 0 ? 'kcal over goal' : 'kcal remaining';
-  $('energy-detail').textContent = number(totals[0]) + ' / ' + number(goals[0]) + ' kcal logged';
-  $('ring').style.setProperty('--progress', Math.min(100, totals[0] / goals[0] * 100) + '%');
+  $('energy-detail').textContent = number(totals[0]) + ' / ' + number(calorieGoal) + ' kcal logged';
+  $('ring').style.setProperty('--progress', Math.min(100, totals[0] / calorieGoal * 100) + '%');
   $('macros').replaceChildren(...labels.slice(1).map((label, j) => {
     const i = j + 1, row = document.createElement('div');
     row.textContent = label + ' · ' + number(totals[i]) + ' / ' + number(goals[i]) + ' g';
@@ -77,7 +81,7 @@ function render() {
     head.className = 'meal-head';
     const title = document.createElement('h2');
     const calories = sum(rows)[0];
-    title.textContent = meal + (rows.length || mealGoals[meal] ?
+    title.textContent = mealName(state,meal) + (rows.length || mealGoals[meal] ?
       ' · ' + number(calories) + (mealGoals[meal] ? ' / ' + number(mealGoals[meal]) : '') + ' kcal' : '');
     head.append(title);
     section.append(head);
@@ -153,7 +157,7 @@ function renderPlan() {
   const plans = state.plans?.[day] ?? [];
   $('plan-list').replaceChildren(...plans.map((plan, index) => {
     const item = document.createElement('li');
-    item.append(plan.meal + ' · ' + plan.name + ' × ' + number(plan.servings) + ' ', button('Remove', () => save({
+    item.append(mealName(state,plan.meal) + ' · ' + plan.name + ' × ' + number(plan.servings) + ' ', button('Remove', () => save({
       ...state, plans:{...state.plans,[day]:plans.filter((_,i) => i !== index)}
     })));
     return item;
@@ -1022,7 +1026,7 @@ function renderBatch() {
   $('save-food').textContent = libraryOnly ? 'Save to library' : 'Log Food';
   $('pending-foods').replaceChildren(...batch.map((row, index) => {
     const item = document.createElement('li');
-    item.append(row.name + (libraryOnly ? ' ' : ' · ' + row.meal + ' '), button('Remove', () => {
+    item.append(row.name + (libraryOnly ? ' ' : ' · ' + mealName(state,row.meal) + ' '), button('Remove', () => {
       batch.splice(index, 1);
       renderBatch();
     }));
@@ -1086,6 +1090,10 @@ for (const meal of meals) {
   label.textContent = meal + ' (kcal)';
   label.append(Object.assign(document.createElement('input'), {name:'meal-' + meal, type:'number', min:0, max:100000, step:'any'}));
   $('meal-goals').append(label);
+  const name = document.createElement('label');
+  name.textContent = meal;
+  name.append(Object.assign(document.createElement('input'), {name:meal, maxLength:40, placeholder:meal}));
+  $('meal-names').append(name);
 }
 function fillGoals() {
   const day = $('goal-day').value;
@@ -1101,14 +1109,28 @@ function fillGoals() {
     field.value = i && percent ? +(100 * values[i] * macroEnergy[i - 1] / values[0]).toFixed(4) : values[i];
     field.parentNode.firstChild.textContent = labels[i] + (i ? percent ? ' (%)' : ' (g)' : ' (kcal)');
   });
-  for (const meal of meals) fields.namedItem('meal-' + meal).value = mealsForDay[meal] ?? '';
+  for (const meal of meals) {
+    const field = fields.namedItem('meal-' + meal);
+    field.value = mealsForDay[meal] ?? '';
+    field.parentNode.firstChild.textContent = mealName(state,meal) + ' (kcal)';
+  }
   $('reset-day-goals').hidden = !override;
 }
 $('settings').onclick = () => {
   $('goal-day').value = '';
   $('goal-unit').value = 'grams';
   fillGoals();
+  for (const meal of meals) $('diary-preferences').elements.namedItem(meal).value = state.mealNames?.[meal] ?? '';
+  $('exercise-goal').checked = !!state.includeExerciseCalories;
   $('preferences').showModal();
+};
+$('diary-preferences').onsubmit = event => {
+  event.preventDefault();
+  const mealNames = Object.fromEntries(meals.map(meal=>[meal,event.target.elements.namedItem(meal).value.trim()]).filter(([,name])=>name));
+  if (save({...state, mealNames, includeExerciseCalories:$('exercise-goal').checked})) {
+    $('preferences').close();
+    notice('Diary preferences saved');
+  }
 };
 $('goal-day').onchange = $('goal-unit').onchange = fillGoals;
 $('reset-day-goals').onclick = () => {
@@ -1136,24 +1158,35 @@ $('goals').onsubmit = e => {
     {...state, goalDays:{...state.goalDays, [day]:{values, meals:mealGoals}}};
   if (save(next)) $('preferences').close();
 };
-function download(contents, type, extension) {
+function download(contents, type, extension, name = 'momentum') {
   const url = URL.createObjectURL(new Blob([contents], {type}));
-  Object.assign(document.createElement('a'), {href:url, download:'momentum-' + date(new Date()) + '.' + extension}).click();
+  Object.assign(document.createElement('a'), {href:url, download:name + '-' + date(new Date()) + '.' + extension}).click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 $('export').onclick = () => download(JSON.stringify(state, null, 2), 'application/json', 'json');
-$('export-csv').onclick = () => {
+function exportCsv(records,name) {
   const cell = value => {
     let text = String(value);
     if (typeof value === 'string' && /^[\s]*[=+@-]|^[\t\r\n]/.test(text)) text = "'" + text;
     return '"' + text.replaceAll('"', '""') + '"';
   };
+  download('\ufeff' + records.map(row => row.map(cell).join(',')).join('\r\n'), 'text/csv;charset=utf-8', 'csv', name);
+}
+$('export-csv').onclick = () => {
   const records = [['Date','Meal','Time eaten','Food','Portions','Unit','Calories','Protein (g)','Carbs (g)','Fat (g)',
     ...Object.values(extraNutrients).map(([name,unit]) => name + ' (' + unit + ')'),'Source']];
-  for (const row of state.entries) records.push([row.day,row.meal,row.time ?? '',row.name,row.amount,row.unit,
+  for (const row of state.entries) records.push([row.day,mealName(state,row.meal),row.time ?? '',row.name,row.amount,row.unit,
     ...[...keys,...extras].map(key => Number.isFinite(row[key]) ? row[key] * row.amount : ''),row.source]);
-  download('\ufeff' + records.map(row => row.map(cell).join(',')).join('\r\n'), 'text/csv;charset=utf-8', 'csv');
+  exportCsv(records,'momentum-food');
 };
+$('exercise-csv').onclick = () => exportCsv([['Date','Activity','Minutes','Reported calories burned'],
+  ...Object.entries(state.exercise ?? {}).sort().flatMap(([day,rows])=>rows.map(row=>[day,row.name,row.minutes,row.kcal ?? '']))
+],'momentum-exercise');
+$('measurements-csv').onclick = () => exportCsv([['Date','Measurement','Value','Unit'],
+  ...Object.entries(state.measurements ?? {}).sort().flatMap(([day,values])=>Object.entries(values).map(([key,value])=>[
+    day, measurementTypes[key][0],value,measurementTypes[key][1]
+  ]))
+],'momentum-measurements');
 $('restore').onchange = async e => {
   const file = e.target.files[0];
   e.target.value = '';
@@ -1163,6 +1196,10 @@ $('restore').onchange = async e => {
     const backup = JSON.parse(await file.text());
     const ids = new Set();
     const numeric = (n, min, max) => Number.isFinite(n) && n >= min && n <= max;
+    if (backup.includeExerciseCalories !== undefined && typeof backup.includeExerciseCalories !== 'boolean') throw Error();
+    if (backup.mealNames !== undefined && (!backup.mealNames || typeof backup.mealNames !== 'object' ||
+        Array.isArray(backup.mealNames) || !Object.entries(backup.mealNames).every(([meal,name]) =>
+          meals.includes(meal) && typeof name === 'string' && name.trim() && name.length <= 40))) throw Error();
     if (backup.nutrientGoals !== undefined && (!backup.nutrientGoals || typeof backup.nutrientGoals !== 'object' ||
         Array.isArray(backup.nutrientGoals) || !Object.entries(backup.nutrientGoals).every(([key,value]) =>
           extras.includes(key) && numeric(value,.01,100000)))) throw Error();

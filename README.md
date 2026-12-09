@@ -104,3 +104,5 @@ Automatic Google Drive sync is pending. The available Drive workflow uses JSON b
 
 Open Nutrition from the homepage or the diary. Switch between Calories, Nutrients, and Macros for a day or seven days ending on the selected date. Reports include meal calorie shares, net calories after recorded exercise, macro energy shares versus goals, nutrient coverage, leading food contributors, and CSV export. Optional nutrient goals are included in JSON backups.
 ![Momentum nutrient report](docs/screenshots/nutrition.png)
+
+In Goals & backup, rename any of the four meal slots while keeping existing food in its original slot. You can opt in to adding reported exercise calories to the daily calorie goal. Macro goals do not change. Exercise and measurements each have a separate CSV export.
