@@ -108,3 +108,5 @@ Open Nutrition from the homepage or the diary. Switch between Calories, Nutrient
 In Goals & backup, rename any of the four meal slots while keeping existing food in its original slot. You can opt in to adding reported exercise calories to the daily calorie goal. Macro goals do not change. Exercise and measurements each have a separate CSV export.
 
 Quick Log adds the displayed default portion directly from search results. The diary can copy one meal to another date or meal, and scheduled meals can be logged with their planned quantities. In Goals & backup, choose a dashboard focused on macros, heart nutrients, or carb nutrients. Nutrition reports include a net-carbohydrate estimate for comparable USDA entries with fiber data and show coverage for partial totals.
+
+In Food library, search saved meals and recipes by name or ingredient. Download a single meal or recipe as a Momentum JSON file, or import one and review it before adding it to your library. Shared files contain the recipe and its nutrition, without diary history or timestamps. The seven-day shopping list supports checkboxes, extra items, and downloadable text.

@@ -229,12 +229,40 @@ function renderPlan() {
       shopping.set(key, (shopping.get(key) ?? 0) + food.amount * plan.servings / plan.yield);
     }
   }
-  $('shopping-list').replaceChildren(...(shopping.size ? [...shopping.entries()].sort() : [['Nothing planned',0]]).map(([name,quantity]) => {
+  const listState = state.daily?.[day];
+  const checked = listState?.shoppingChecked ?? [];
+  const custom = listState?.shoppingExtras ?? [];
+  const rows = [...shopping].sort().map(([name,quantity])=>({key:'plan:'+name,title:name+' × '+number(quantity)}));
+  rows.push(...custom.map(({id,name})=>({key:'extra:'+id,title:name,id})));
+  $('shopping-list').replaceChildren(...rows.map(({key,title,id}) => {
     const item = document.createElement('li');
-    item.textContent = name + (quantity ? ' × ' + number(quantity) : '');
+    const label = document.createElement('label');
+    label.className = 'ingredient';
+    const input = Object.assign(document.createElement('input'),{type:'checkbox',checked:checked.includes(key)});
+    input.onchange = () => {
+      if (updateDay({shoppingChecked:input.checked ? [...checked,key] : checked.filter(value=>value!==key)})) {
+        $('shopping-list').querySelectorAll('input')[rows.findIndex(row=>row.key===key)]?.focus();
+      }
+    };
+    label.append(input,title);
+    item.append(label);
+    if (id) item.append(button('Remove',()=>updateDay({
+      shoppingExtras:custom.filter(extra=>extra.id!==id),shoppingChecked:checked.filter(value=>value!==key)
+    })));
     return item;
   }));
+  if (!rows.length) $('shopping-list').append(Object.assign(document.createElement('li'),{textContent:'Nothing on this list yet.'}));
+  $('shopping-export').disabled = !rows.length;
+  $('shopping-export').onclick = () => download('Shopping list · '+day+' to '+end+'\n\n'+
+    rows.map(({key,title})=>(checked.includes(key)?'[x] ':'[ ] ')+title).join('\n'),'text/plain;charset=utf-8','txt','momentum-shopping');
 }
+$('shopping-add').onsubmit = event => {
+  event.preventDefault();
+  const name = event.target.elements.namedItem('itemName').value.trim();
+  const items = state.daily?.[$('day').value]?.shoppingExtras ?? [];
+  if (!name || items.length>=100) return;
+  if (updateDay({shoppingExtras:[...items,{id:crypto.randomUUID(),name}]})) event.target.reset();
+};
 $('plan-form').elements.meal.replaceChildren(...meals.map(meal => new Option(meal,meal)));
 $('plan-form').onsubmit = event => {
   event.preventDefault();
@@ -459,6 +487,8 @@ function setMode(value) {
   speech?.abort();
   stopCamera();
   mode = value;
+  $('library-search-label').hidden = mode !== 'library';
+  $('library-search').value = '';
   $('voice').hidden = mode !== 'search' || !SpeechRecognition;
   $('scan-label').hidden = mode !== 'barcode';
   $('camera').hidden = $('scan-label').hidden || !navigator.mediaDevices?.getUserMedia;
@@ -525,6 +555,7 @@ function open(meal, row, onlyLibrary = false) {
   $('modes').hidden = !!row;
   $('library-toggle').hidden = !!row;
   $('import-recipe').hidden = !libraryOnly;
+  $('library-import-label').hidden = !libraryOnly;
   $('meal-photo-label').hidden = !!row || libraryOnly || !['localhost','127.0.0.1'].includes(location.hostname);
   setMode(row ? 'manual' : libraryOnly ? 'library' : 'search');
   if (row) fill(row);
@@ -761,7 +792,10 @@ function showLibrary() {
   list.replaceChildren();
   const library = state.library ?? [];
   if (!library.length) list.textContent = 'Log foods, then select Save meal or recipe in the diary.';
-  for (const item of library) {
+  const query = searchText($('library-search').value);
+  const matches = query ? library.filter(item=>searchText([item.name,...item.rows.map(row=>row.name)].join(' ')).includes(query)) : library;
+  if (library.length && !matches.length) list.textContent = 'No meals or recipes match this search.';
+  for (const item of matches) {
     const row = document.createElement('div');
     row.className = 'line';
     const add = button(item.name + (item.kind === 'recipe' ? ' · Recipe' : ' · Meal'), () => {
@@ -788,10 +822,48 @@ function showLibrary() {
       }
     });
     remove.setAttribute('aria-label', 'Delete saved ' + item.name);
-    row.append(add, button('Edit', () => openTemplate(item.rows, item)), remove);
+    row.append(add, button('Edit', () => openTemplate(item.rows, item)));
+    if (libraryOnly) {
+      const share = button('Download',()=>download(JSON.stringify({format:'momentum-meal-v1',item:shareableMeal(item)},null,2),
+        'application/json','json','momentum-meal'));
+      share.setAttribute('aria-label','Download '+item.name);
+      row.append(share);
+    }
+    row.append(remove);
     list.append(row);
   }
 }
+$('library-search').oninput = () => {
+  if (mode === 'library') showLibrary();
+};
+function shareableMeal(item) {
+  return {
+    name:item.name, kind:item.kind, servings:item.servings,
+    rows:item.rows.map(row=>Object.fromEntries(['name','unit','source','amount',...keys,...extras]
+      .filter(key=>row[key]!==undefined).map(key=>[key,row[key]])))
+  };
+}
+const validNutrition = row => row && ['name','unit','source'].every(k=>typeof row[k]==='string' && row[k].length<=500) &&
+  row.name.trim() && Number.isFinite(row.amount) && row.amount>=.01 && row.amount<=1000 &&
+  keys.every(key=>Number.isFinite(row[key]) && row[key]>=0 && row[key]<=100000) &&
+  extras.every(key=>row[key]===undefined || Number.isFinite(row[key]) && row[key]>=0 && row[key]<=100000);
+$('library-import').onchange = async event => {
+  const file = event.target.files[0];
+  event.target.value = '';
+  if (!file) return;
+  try {
+    if (file.size > 2000000) throw Error();
+    const {format,item} = JSON.parse(await file.text());
+    if (format!=='momentum-meal-v1' || !item || typeof item.name!=='string' || !item.name.trim() || item.name.length>160 ||
+        !['meal','recipe'].includes(item.kind) || !Number.isInteger(item.servings) || item.servings<1 || item.servings>1000 ||
+        !Array.isArray(item.rows) || !item.rows.length || item.rows.length>500 || !item.rows.every(validNutrition)) throw Error();
+    if (libraryOnly && foodPageOpen()) {
+      const shared = shareableMeal(item);
+      setMode('library');
+      openTemplate(shared.rows, shared);
+    }
+  } catch { $('search-status').textContent = 'That file is not a valid Momentum meal or recipe.'; }
+};
 function stopCamera() {
   cameraSession?.stream?.getTracks().forEach(track => track.stop());
   cameraSession = undefined;
@@ -1286,13 +1358,14 @@ $('restore').onchange = async e => {
     if ((backup.fastStart != null && !validTimestamp(backup.fastStart)) ||
         (backup.fasts !== undefined && (!Array.isArray(backup.fasts) || !backup.fasts.every(fast =>
           fast && validTimestamp(fast.start) && validTimestamp(fast.end) && fast.end >= fast.start)))) throw Error();
-    if (backup.daily !== undefined && (!backup.daily || typeof backup.daily !== 'object' || Array.isArray(backup.daily) ||
-        !Object.entries(backup.daily).every(([day, log]) => /^\d{4}-\d{2}-\d{2}$/.test(day) && log &&
+    if (!datedRecords(backup.daily, log => log && typeof log === 'object' && !Array.isArray(log) &&
           (log.note === undefined || typeof log.note === 'string' && log.note.length <= 2000) &&
-          (log.water === undefined || Array.isArray(log.water) && log.water.every(ml => Number.isInteger(ml) && numeric(ml,1,10000)))))) throw Error();
-    const validNutrition = row => row && ['name','unit','source'].every(k => typeof row[k] === 'string' && row[k].length <= 500) &&
-      row.name.trim() && numeric(row.amount,.01,1000) && keys.every(k => numeric(row[k],0,100000)) &&
-      extras.every(k => row[k] === undefined || numeric(row[k],0,100000));
+          (log.water === undefined || Array.isArray(log.water) && log.water.every(ml => Number.isInteger(ml) && numeric(ml,1,10000))) &&
+          (log.shoppingChecked === undefined || Array.isArray(log.shoppingChecked) &&
+            log.shoppingChecked.every(key => typeof key === 'string' && key.length <= 1010)) &&
+          (log.shoppingExtras === undefined || Array.isArray(log.shoppingExtras) && log.shoppingExtras.length <= 100 &&
+            log.shoppingExtras.every(item => item && /^[0-9a-f-]{36}$/i.test(item.id) &&
+              typeof item.name === 'string' && item.name.trim() && item.name.length <= 100)))) throw Error();
     if (!datedRecords(backup.plans, plans => Array.isArray(plans) && plans.every(plan => plan &&
         typeof plan.name === 'string' && plan.name.length <= 160 && meals.includes(plan.meal) &&
         numeric(plan.servings,.25,100) && Number.isInteger(plan.yield) && numeric(plan.yield,1,1000) &&

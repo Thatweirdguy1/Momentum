@@ -93,3 +93,4 @@ header nav a{padding:10px;color:inherit}
 .nutrition-legend{display:inline-flex;align-items:center;gap:7px}.nutrition-legend>span{width:10px;height:10px;border-radius:3px}
 #meal-names{border:1px solid var(--line);border-radius:8px}#meal-names input{width:100%}
 .quick-result{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:stretch}.quick-result>button:last-child{font-size:.78rem;padding-inline:7px}.meal-actions{flex-wrap:wrap}#copy-meal-form select{width:100%}
+#shopping-add{flex-wrap:wrap}#shopping-list li{margin-bottom:6px}#shopping-list label:has(input:checked){text-decoration:line-through;color:var(--muted)}#library-search-label{max-width:100%}#results>.line{flex-wrap:wrap}#results>.line>.food{flex-basis:100%}
