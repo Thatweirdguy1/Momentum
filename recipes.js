@@ -1,4 +1,4 @@
-import {initial, storageKey, keys, extras} from './nutrition-data.js';
+import {initial, storageKey, recipeDraftKey, keys, extras} from './nutrition-data.js';
 
 const $ = id => document.getElementById(id);
 const cards = $('recipe-cards');
@@ -75,7 +75,19 @@ function displayRecipe(recipe) {
       status.textContent = 'Unable to save. Your existing diary was left intact.';
     }
   };
-  controls.append(save,status);
+  const customize = element('button','Copy & edit recipe');
+  customize.onclick = () => {
+    try {
+      sessionStorage.setItem(recipeDraftKey,JSON.stringify({
+        name:(recipe.name+' (copy)').slice(0,160),kind:'recipe',servings:recipe.servings,
+        rows:recipe.rows,method:recipe.steps.join('\n').slice(0,4000)
+      }));
+      location.href = 'diary.html#edit-recipe-copy';
+    } catch {
+      status.textContent = 'Could not open the recipe copy. Check browser storage permissions.';
+    }
+  };
+  controls.append(save,customize,status);
   body.append(details,controls);
   card.append(recipePhoto(recipe),body);
   return card;

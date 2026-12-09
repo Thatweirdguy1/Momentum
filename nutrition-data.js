@@ -15,6 +15,7 @@ export const normalizeMeals = data => ({...data, entries:data.entries.map(row =>
   legacySnacks.includes(row.meal) ? {...row, meal:'Snacks'} : row
 )});
 export const storageKey = 'momentum-diary-v1';
+export const recipeDraftKey = 'momentum-recipe-draft-v1';
 // getRandomValues is also available on the local HTTP iPhone trial.
 export function newId() {
   const bytes = crypto.getRandomValues(new Uint8Array(16));

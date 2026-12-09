@@ -122,3 +122,5 @@ On Momentum Recipes, choose **Create your own recipe** to build a private recipe
 Recipe finder filters can be combined by diet, meal, category, calories, minimum protein or fiber, maximum carbohydrates, active time, and preparation style. Vegetarian includes vegan recipes. Nutrition values are per serving and filters are browsing criteria. Public recipe editors can set diet, meal, activeMinutes, and tags alongside the existing recipe fields.
 
 The page also offers live, user-initiated lookup of the USDA MyPlate Kitchen collection through [MyPlate.food](https://myplate.food/recipes). Its search supports a calorie cap and opens the original recipe details. The site does not bulk-republish the third-party API feed. Good Food's lighter-meal and high-protein collections are linked as additional resources.
+
+Choose **Copy & edit recipe** on a public recipe card or **Copy & edit** on a saved recipe. Replace an ingredient by searching the catalog or My Foods, remove it, or add another. When a substitute uses the same serving unit, the old quantity carries over. The nutrition preview updates while you edit, and saving creates a separate library entry.

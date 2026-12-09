@@ -1,4 +1,4 @@
-import {keys, labels, extraNutrients, extras, mainMeals, meals, macroEnergy, legacySnacks, normalizeMeals, storageKey, initial, goalsFor, energyGoal, mealName, netCarbEstimate, newId} from './nutrition-data.js';
+import {keys, labels, extraNutrients, extras, mainMeals, meals, macroEnergy, legacySnacks, normalizeMeals, storageKey, recipeDraftKey, initial, goalsFor, energyGoal, mealName, netCarbEstimate, newId} from './nutrition-data.js';
 const $ = id => document.getElementById(id);
 const weekdays = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const measurementTypes = {weight:['Weight','kg'], waist:['Waist','cm'], hips:['Hips','cm'], neck:['Neck','cm']};
@@ -584,6 +584,19 @@ function hideFoodPage() {
   $('diary').hidden = false;
 }
 function routeFoodPage() {
+  if (location.hash === '#edit-recipe-copy') {
+    history.replaceState(null,'','#food-library');
+    open('Breakfast',undefined,true);
+    try {
+      const draft = JSON.parse(sessionStorage.getItem(recipeDraftKey) || 'null');
+      sessionStorage.removeItem(recipeDraftKey);
+      if (!draft || draft.kind !== 'recipe' || typeof draft.name !== 'string' || draft.name.length>160 ||
+          !Number.isInteger(draft.servings) || draft.servings<1 || draft.servings>1000 ||
+          !Array.isArray(draft.rows) || !draft.rows.length || !draft.rows.every(validNutrition)) throw Error();
+      openTemplate(draft.rows,{...draft,id:undefined,method:String(draft.method ?? '').slice(0,4000)});
+    } catch { notice('Recipe copy unavailable. Open it again from Momentum Recipes.'); }
+    return;
+  }
   if (['#save-food','#food-library','#create-recipe'].includes(location.hash)) {
     const recipe = location.hash === '#create-recipe';
     if (!foodPageOpen() || creatingRecipe !== recipe) open('Breakfast', undefined, location.hash !== '#save-food',recipe);
@@ -713,7 +726,7 @@ function updateRecipePreview() {
 }
 templateForm.oninput = updateRecipePreview;
 function openTemplate(rows, saved) {
-  templateRows = rows;
+  templateRows = [...rows];
   editingTemplate = saved?.id;
   templateForm.reset();
   if (saved) {
@@ -722,28 +735,112 @@ function openTemplate(rows, saved) {
     templateForm.elements.namedItem('yield').value = saved.servings;
     templateForm.elements.namedItem('method').value = saved.method ?? '';
   }
-  const fieldset = $('ingredients');
-  fieldset.querySelectorAll('label').forEach(label => label.remove());
-  rows.forEach((row, index) => {
+  closeIngredientPicker();
+  renderTemplateRows();
+  templateKind.onchange();
+  $('template').showModal();
+}
+function renderTemplateRows(drafts = []) {
+  const fieldset = $('ingredient-rows');
+  fieldset.replaceChildren();
+  templateRows.forEach((row, index) => {
     const label = document.createElement('label');
     label.className = 'ingredient';
     label.append(Object.assign(document.createElement('input'), {
-      type:'checkbox', name:'ingredient', value:index, checked:true
+      type:'checkbox', name:'ingredient', value:index, checked:drafts[index]?.checked ?? true
     }), row.name);
     const quantity = document.createElement('label');
     quantity.textContent = 'Portions of ' + row.name + ' (' + row.unit + ')';
     quantity.append(Object.assign(document.createElement('input'), {
-      type:'number', name:'ingredient-amount-' + index, value:row.amount, min:.01, max:1000, step:'any', required:true
+      type:'number', name:'ingredient-amount-' + index, value:drafts[index]?.amount ?? row.amount, min:.01, max:1000, step:'any', required:true
     }));
     label.firstChild.onchange = () => {
       quantity.hidden = !label.firstChild.checked;
       quantity.lastChild.disabled = quantity.hidden;
     };
-    fieldset.append(label, quantity);
+    label.firstChild.onchange();
+    const replace = button('Replace',()=>openIngredientPicker(index));
+    replace.setAttribute('aria-label','Replace '+row.name);
+    const remove = button('Remove',()=>{
+      const pending = ingredientDrafts();
+      pending.splice(index,1);
+      templateRows.splice(index,1);
+      renderTemplateRows(pending);
+      closeIngredientPicker();
+      $('add-template-ingredient').focus();
+    });
+    remove.setAttribute('aria-label','Remove '+row.name);
+    const group = document.createElement('div');
+    group.className='recipe-ingredient';
+    const actions = document.createElement('div');
+    actions.className='line';
+    actions.append(replace,remove);
+    group.append(label,quantity,actions);
+    fieldset.append(group);
   });
-  templateKind.onchange();
-  $('template').showModal();
+  updateRecipePreview();
 }
+function ingredientDrafts() {
+  return templateRows.map((_,index)=>({
+    checked:$('ingredient-rows').querySelectorAll('input[type=checkbox]')[index].checked,
+    amount:templateForm.elements.namedItem('ingredient-amount-'+index).value
+  }));
+}
+let pickerIndex = null;
+let pickerVersion = 0;
+function closeIngredientPicker() {
+  pickerVersion++;
+  $('ingredient-picker').hidden = true;
+  $('ingredient-matches').replaceChildren();
+}
+function openIngredientPicker(index) {
+  pickerIndex = index;
+  pickerVersion++;
+  $('ingredient-picker').hidden = false;
+  $('ingredient-query').value = '';
+  $('ingredient-matches').replaceChildren();
+  $('ingredient-status').textContent = index === null ? 'Choose an ingredient to add.' : 'Replacing '+templateRows[index].name;
+  $('ingredient-query').focus();
+}
+$('add-template-ingredient').onclick = ()=>openIngredientPicker(null);
+$('ingredient-cancel').onclick = closeIngredientPicker;
+$('ingredient-query').onkeydown = event => {
+  if (event.key==='Enter') {
+    event.preventDefault();
+    $('ingredient-find').click();
+  }
+};
+$('ingredient-find').onclick = async ()=>{
+  const query = searchText($('ingredient-query').value);
+  const status = $('ingredient-status');
+  const results = $('ingredient-matches');
+  results.replaceChildren();
+  if (query.length<2) {status.textContent='Enter at least two characters.';return;}
+  const version = ++pickerVersion;
+  status.textContent='Searching…';
+  try {
+    const favorites = (state.favorites ?? []).map(food=>({food,name:searchText(food.name)}));
+    const catalog = [...favorites,...await foodCatalog()];
+    if (version!==pickerVersion || !$('template').open) return;
+    const terms = query.split(' ');
+    const matches = catalog.filter(row=>terms.every(term=>row.name.includes(term)))
+      .sort((a,b)=>Number(b.name.startsWith(query))-Number(a.name.startsWith(query)) || a.name.length-b.name.length)
+      .slice(0,12);
+    status.textContent = matches.length ? 'Choose an ingredient below.' : 'No matches. Try a different name.';
+    results.replaceChildren(...matches.map(({food})=>button(food.name+' · '+food.unit+' · '+food.source,()=>{
+      const drafts = ingredientDrafts();
+      const index = pickerIndex ?? templateRows.length;
+      const keepAmount = pickerIndex !== null && templateRows[index].unit===food.unit;
+      templateRows[index] = {...food,amount:1};
+      drafts[index] = {checked:true,amount:keepAmount ? drafts[index].amount : '1'};
+      closeIngredientPicker();
+      renderTemplateRows(drafts);
+      templateForm.elements.namedItem('ingredient-amount-'+index).focus();
+    },'food')));
+  } catch {
+    if (pickerVersion===version) status.textContent='Catalog unavailable. Try again.';
+  }
+};
 templateForm.onsubmit = e => {
   e.preventDefault();
   const form = new FormData(templateForm);
@@ -852,6 +949,9 @@ function showLibrary() {
     });
     remove.setAttribute('aria-label', 'Delete saved ' + item.name);
     row.append(add, button('Edit', () => openTemplate(item.rows, item)));
+    if (item.kind === 'recipe') row.append(button('Copy & edit',()=>openTemplate(item.rows,{
+      ...item,id:undefined,name:(item.name+' (copy)').slice(0,160)
+    })));
     if (libraryOnly) {
       const share = button('Download',()=>download(JSON.stringify({format:'momentum-meal-v1',item:shareableMeal(item)},null,2),
         'application/json','json','momentum-meal'));
