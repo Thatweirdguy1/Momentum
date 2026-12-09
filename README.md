@@ -13,4 +13,6 @@ The catalog contains 7,793 USDA FoodData Central SR Legacy records with energy a
 - [MyFitnessPal logging reference](https://support.myfitnesspal.com/hc/en-us/articles/360032622491-Getting-started-with-Quick-Log)
 - [Momentum design in Stitch](https://stitch.withgoogle.com/projects/8082779150695448934)
 
-Camera scanning, photo and voice logging, saved recipes and meals, and native iOS integration are outside the current implementation.
+To reuse logged foods, select Save meal or recipe on a meal card and choose the foods to include. A saved meal logs the original entries together. A recipe calculates nutrition per serving from the batch yield. Both are included in diary backups.
+
+Supported browsers can search by a spoken food name or read a barcode from a package photo. Typed lookup works without those browser features. Meal recognition from photos, natural-language multi-food logging, automatic Drive sync, and native iOS integration are still pending.

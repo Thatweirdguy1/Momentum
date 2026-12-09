@@ -6,7 +6,15 @@
 </main>
 <dialog id="editor"><div class="dialog-head"><h2 id="editor-title">Log food</h2><button aria-label="Close food logger" data-close="editor">×</button></div>
 <label>Meal <select id="meal"></select></label><nav id="modes" aria-label="Food entry mode"><button data-mode="search">Search</button><button data-mode="recent">Recent</button><button data-mode="barcode">Barcode</button><button data-mode="manual">Quick add</button></nav>
+<button type="button" id="library-toggle">Saved meals & recipes</button>
+<button type="button" id="voice" hidden>Speak food name</button><label id="scan-label" class="file" hidden>Scan barcode from photo<input id="scan" type="file" accept="image/*" capture="environment"></label>
 <form id="lookup"><label id="query-label" for="query">Find a food</label><div class="line"><input id="query" required><button>Find</button></div></form><div id="results" aria-live="polite"></div>
 <form id="entry" hidden><label>Food name<input name="name" required maxlength="160"></label><label id="portion-label">Number of portions<input name="amount" type="number" min=".01" max="1000" step="any" required value="1"></label><div class="fields" id="nutrients"></div><p id="source"></p><button class="primary">Save to diary</button><button type="button" id="remove" hidden>Delete entry</button></form></dialog>
 <dialog id="preferences"><div class="dialog-head"><h2>Goals & backup</h2><button aria-label="Close settings" data-close="preferences">×</button></div><form id="goals"><div class="fields" id="targets"></div><button class="primary">Save goals</button></form><hr><div class="line"><button id="export">Download backup</button><label class="file">Restore backup<input id="restore" type="file" accept=".json,application/json"></label></div><p>Diary entries are stored in this browser. Backups can be saved to your <a href="https://drive.google.com/drive/folders/12mxlPFV_1hnw_WLcU2Y5jmxThgfzFPXj" target="_blank" rel="noopener">private Drive folder</a>.</p></dialog>
+<dialog id="template"><div class="dialog-head"><h2>Save foods for reuse</h2><button aria-label="Close" data-close="template">×</button></div>
+<form id="template-form"><label>Name<input name="name" required maxlength="160"></label>
+<label>Save as<select name="kind"><option value="meal">Meal</option><option value="recipe">Recipe</option></select></label>
+<label id="yield-label" hidden>Servings made<input name="yield" type="number" value="1" min="1" max="1000" required></label>
+<fieldset id="ingredients"><legend>Foods to include</legend></fieldset>
+<button class="primary">Save to library</button></form></dialog>
 <div id="notice" role="status"></div><script type="module" src="app.js"></script></html>

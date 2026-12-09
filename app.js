@@ -7,6 +7,8 @@ const defaults = [2000, 120, 230, 65];
 const initial = { entries: [], goals: defaults };
 let state = JSON.parse(localStorage.getItem(storageKey) || 'null') || initial;
 let editing, origin, mode, request;
+const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+let speech;
 const number = n => Number(n.toFixed(1)).toLocaleString();
 const date = d => [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-');
 $('day').value = date(new Date());
@@ -52,6 +54,7 @@ function render() {
     add.setAttribute('aria-label', 'Log food for ' + meal);
     head.append(title, add);
     section.append(head);
+    if (rows.length) section.append(button('Save meal or recipe', () => openTemplate(rows)));
     if (!rows.length) {
       const empty = document.createElement('p');
       empty.textContent = 'Nothing logged yet';
@@ -100,7 +103,10 @@ function showResults(rows) {
 }
 function setMode(value) {
   request?.abort();
+  speech?.abort();
   mode = value;
+  $('voice').hidden = mode !== 'search' || !SpeechRecognition;
+  $('scan-label').hidden = mode !== 'barcode' || !window.BarcodeDetector;
   $('results').replaceChildren();
   $('entry').hidden = true;
   $('lookup').hidden = !['search','barcode'].includes(mode);
@@ -110,6 +116,7 @@ function setMode(value) {
   $('query-label').textContent = mode === 'barcode' ? 'Enter package barcode' : 'Search foods by name';
   for (const b of $('modes').querySelectorAll('button')) b.setAttribute('aria-pressed', b.dataset.mode === mode);
   if (mode === 'manual') fill();
+  if (mode === 'library') showLibrary();
   if (mode === 'recent') {
     const seen = new Set();
     showResults([...state.entries].reverse().filter(row => {
@@ -125,12 +132,117 @@ function open(meal, row) {
   $('meal').value = meal;
   $('editor-title').textContent = row ? 'Edit food' : 'Log food';
   $('modes').hidden = !!row;
+  $('library-toggle').hidden = !!row;
   setMode(row ? 'manual' : 'search');
   if (row) fill(row);
   $('editor').showModal();
 }
 $('modes').onclick = e => { if (e.target.dataset.mode) setMode(e.target.dataset.mode); };
-$('editor').onclose = () => request?.abort();
+$('library-toggle').onclick = () => setMode('library');
+let templateRows = [];
+const templateForm = $('template-form');
+const templateKind = templateForm.elements.namedItem('kind');
+templateKind.onchange = () => $('yield-label').hidden = templateKind.value !== 'recipe';
+function openTemplate(rows) {
+  templateRows = rows;
+  templateForm.reset();
+  templateKind.onchange();
+  const fieldset = $('ingredients');
+  fieldset.querySelectorAll('label').forEach(label => label.remove());
+  rows.forEach((row, index) => {
+    const label = document.createElement('label');
+    label.className = 'ingredient';
+    label.append(Object.assign(document.createElement('input'), {
+      type:'checkbox', name:'ingredient', value:index, checked:true
+    }), row.name + ' · ' + number(row.amount) + ' × ' + row.unit);
+    fieldset.append(label);
+  });
+  $('template').showModal();
+}
+templateForm.onsubmit = e => {
+  e.preventDefault();
+  const form = new FormData(templateForm);
+  const name = form.get('name').trim();
+  const rows = form.getAll('ingredient').map(index => templateRows[index]);
+  if (!name || !rows.length) { alert('Enter a name and select at least one food.'); return; }
+  const item = {id:crypto.randomUUID(), name, kind:form.get('kind'), servings:Number(form.get('yield')), rows};
+  if (save({...state, library:[...(state.library ?? []), item]})) {
+    $('template').close();
+    notice('Saved to library');
+  }
+};
+function showLibrary() {
+  const list = $('results');
+  list.replaceChildren();
+  const library = state.library ?? [];
+  if (!library.length) list.textContent = 'Log foods, then select Save meal or recipe in the diary.';
+  for (const item of library) {
+    const row = document.createElement('div');
+    row.className = 'line';
+    const add = button(item.name + (item.kind === 'recipe' ? ' · Recipe' : ' · Meal'), () => {
+      if (item.kind === 'recipe') {
+        const totals = sum(item.rows);
+        fill({name:item.name, unit:'recipe serving', source:'Saved recipe', ...Object.fromEntries(
+          keys.map((key, index) => [key, totals[index] / item.servings])
+        )});
+      } else {
+        const entries = item.rows.map(food => ({...food, id:crypto.randomUUID(), day:$('day').value, meal:$('meal').value}));
+        if (save({...state, entries:[...state.entries, ...entries]})) {
+          $('editor').close();
+          notice('Meal added to diary');
+        }
+      }
+    }, 'food');
+    const remove = button('Delete', () => {
+      if (confirm('Delete ' + item.name + ' from the library?') &&
+          save({...state, library:library.filter(saved => saved.id !== item.id)})) {
+        $('entry').hidden = true;
+        showLibrary();
+      }
+    });
+    remove.setAttribute('aria-label', 'Delete saved ' + item.name);
+    row.append(add, remove);
+    list.append(row);
+  }
+}
+$('editor').onclose = () => { request?.abort(); speech?.abort(); };
+$('voice').onclick = () => {
+  if (speech) return;
+  speech = new SpeechRecognition();
+  speech.lang = document.documentElement.lang;
+  speech.onend = () => { speech = undefined; $('voice').textContent = 'Speak food name'; };
+  speech.onerror = event => {
+    if (event.error !== 'aborted') $('results').textContent = 'Speech unavailable. Type a food name to search.';
+  };
+  speech.onresult = event => {
+    if (mode !== 'search' || !$('editor').open) return;
+    $('query').value = event.results[0][0].transcript.trim().replace(/[.!?]$/, '');
+    $('lookup').requestSubmit();
+  };
+  try { speech.start(); $('voice').textContent = 'Listening…'; }
+  catch { speech = undefined; $('results').textContent = 'Could not start speech recognition.'; }
+};
+$('scan').onchange = async event => {
+  const file = event.target.files[0];
+  event.target.value = '';
+  if (!file) return;
+  const results = $('results');
+  results.textContent = 'Reading barcode…';
+  try {
+    if (file.size > 20_000_000) throw Error();
+    const bitmap = await createImageBitmap(file);
+    try {
+      const codes = await new BarcodeDetector().detect(bitmap);
+      if (mode !== 'barcode' || !$('editor').open) return;
+      const code = codes.find(item => /^[0-9]{8,14}$/.test(item.rawValue));
+      if (!code) throw Error();
+      $('query').value = code.rawValue;
+      $('lookup').requestSubmit();
+    } finally { bitmap.close(); }
+  } catch {
+    if (mode === 'barcode' && $('editor').open) results.textContent = 'No barcode read. Try a clearer photo or type the code.';
+  }
+};
 $('lookup').onsubmit = async e => {
   e.preventDefault();
   request?.abort();
@@ -203,11 +315,23 @@ $('restore').onchange = async e => {
     const backup = JSON.parse(await file.text());
     const ids = new Set();
     const numeric = (n, min, max) => Number.isFinite(n) && n >= min && n <= max;
+    const validNutrition = row => row && ['name','unit','source'].every(k => typeof row[k] === 'string' && row[k].length <= 500) &&
+      row.name.trim() && numeric(row.amount,.01,1000) && keys.every(k => numeric(row[k],0,100000));
+    const libraryIds = new Set();
+    if (backup.library !== undefined && (!Array.isArray(backup.library) || !backup.library.every(item => {
+      if (!item || typeof item.id !== 'string' || !item.id || libraryIds.has(item.id) ||
+          typeof item.name !== 'string' || !item.name.trim() || item.name.length > 160 ||
+          !['meal','recipe'].includes(item.kind) || !Number.isInteger(item.servings) ||
+          !numeric(item.servings,1,1000) || !Array.isArray(item.rows) || !item.rows.length ||
+          !item.rows.every(validNutrition)) return false;
+      libraryIds.add(item.id);
+      return true;
+    }))) throw Error();
     if (!Array.isArray(backup.goals) || backup.goals.length !== 4 || !backup.goals.every(n => numeric(n,1,100000)) ||
         !Array.isArray(backup.entries) || !backup.entries.every(row => {
-          if (!row || !['id','day','meal','name','unit','source'].every(k => typeof row[k] === 'string' && row[k].length <= 500) ||
+          if (!validNutrition(row) || !['id','day','meal'].every(k => typeof row[k] === 'string' && row[k].length <= 500) ||
               !row.id || ids.has(row.id) || !/^\d{4}-\d{2}-\d{2}$/.test(row.day) || !meals.includes(row.meal) ||
-              !row.name.trim() || !numeric(row.amount,.01,1000) || !keys.every(k => numeric(row[k],0,100000))) return false;
+              !row.name.trim()) return false;
           ids.add(row.id);
           return true;
         })) throw Error();
