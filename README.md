@@ -1,30 +1,54 @@
 # Momentum
 
-A responsive food diary for desktop and mobile browsers.
+**A food diary for the meals you actually eat.** Search foods, track calories and macros, and keep the recipes worth making again.
 
-Run `python -m http.server 8765 --bind 127.0.0.1` in this folder and open http://localhost:8765. Search the bundled catalog, enter a package barcode, reuse a recent food, or enter nutrition manually. A portion of 0.5 for a 100 g food logs 50 g.
+![Momentum landing page with the live portion dial](docs/screenshots/landing.png)
 
-Diary data and goals stay in browser storage. Use Goals & backup to export and restore JSON, and save exported backups to the linked private Drive folder. There is currently no automatic Drive sync. Default goals are editable placeholders.
+[Run locally](#run-locally) · [Feature coverage](#feature-coverage) · [Figma design](https://www.figma.com/design/hA8KhcF9wJDZw0l7oDOZUo) · [Stitch concepts](https://stitch.withgoogle.com/projects/8082779150695448934)
 
-The catalog contains 7,793 USDA FoodData Central SR Legacy records with energy and all three macros. Rebuild it with `python build_catalog.py`. Package barcode lookup uses Open Food Facts (ODbL) and requires a network connection. Verify packaged values against the label.
+## From plate to diary
 
-- [USDA downloads](https://fdc.nal.usda.gov/download-datasets/)
-- [Open Food Facts API and license](https://openfoodfacts.github.io/documentation/docs/Product-Opener/api/)
-- [MyFitnessPal logging reference](https://support.myfitnesspal.com/hc/en-us/articles/360032622491-Getting-started-with-Quick-Log)
-- [Momentum design in Stitch](https://stitch.withgoogle.com/projects/8082779150695448934)
+| | |
+| --- | --- |
+| **Find foods** | Search 7,793 USDA records, enter a packaged barcode, reuse recent foods, or enter calories and macros directly. |
+| **Log your day** | Edit portions and meals, see per-meal macros, track water and notes, or copy foods to another date. |
+| **Save what you cook** | Re-log a saved meal item by item or calculate recipe nutrition from the ingredients and batch yield. |
+| **Keep your data** | Export food entries as CSV, or export and restore a complete JSON backup including saved meals and recipes. |
 
-To reuse logged foods, select Save meal or recipe on a meal card and choose the foods to include. A saved meal logs the original entries together. A recipe calculates nutrition per serving from the batch yield. Both are included in diary backups.
+| Desktop diary | Mobile food search |
+| --- | --- |
+| ![Desktop diary with calorie ring and meal macro totals](docs/screenshots/diary.png) | ![Mobile food search over the diary](docs/screenshots/mobile-logging.png) |
 
-Supported browsers can search by a spoken food name or read a barcode from a package photo. Typed lookup works without those browser features. Meal recognition from photos, natural-language multi-food logging, automatic Drive sync, and native iOS integration are still pending.
+## Run locally
+
+```sh
+python -m http.server 49183 --bind 127.0.0.1
+```
+
+Open [localhost:49183](http://localhost:49183), or bookmark [the direct diary view](http://localhost:49183/#diary). Diary data stays in browser storage. Use **Goals & backup** to export before clearing browser data. Packaged barcode lookup needs an internet connection. Live scanning and speech require compatible browser APIs and device permissions. Use typed entry wherever those APIs are absent.
+
+## Feature coverage
+
+Momentum is working toward the features described in the [MyFitnessPal plan comparison](https://support.myfitnesspal.com/hc/en-us/articles/34889191368077-The-difference-between-Free-Premium-and-Premium) and its [Premium feature guide](https://support.myfitnesspal.com/hc/en-us/articles/360032625951-MyFitnessPal-Premium-features).
+
+| Area | Working in Momentum | Still open |
+| --- | --- | --- |
+| Food logging | Search, typed barcode, compatible live barcode camera and photo scanning, spoken-name search, edit/delete, quick add, recent foods | Meal identification from photos, multi-item voice parsing, broader cross-browser scanning, favourites, timestamps, bulk actions |
+| Diary and goals | Daily calories and macros, per-meal macros, water, notes, copy food to another date, adjustable gram targets | Multiple destination dates, custom meals and goals by weekday or meal, percentage goals, micronutrients, net carbs, fasting |
+| Meals and recipes | Save logged foods as meals or recipes, reuse meals, scale recipe servings | Ingredient editor, recipe import and discovery, meal plans, grocery lists, dietary preferences |
+| Data and progress | Local storage, food CSV, JSON backup and restore | Automatic Drive sync, exercise and measurements, history reports, data sharing and partner integrations |
 
 ## Design references
 
-| Momentum flow | One Page Love reference | Adaptation |
-| --- | --- | --- |
-| Landing, direct diary entry | [Off The Wall](https://onepagelove.com/off-the-wall), [Flow Party](https://onepagelove.com/flow-party-on-demand) | Asymmetrical hero, scroll reveals and a persistent diary link |
-| Portions, calories and macros | [Patina](https://onepagelove.com/patina), [Whirly Birdie](https://onepagelove.com/whirly-birdie) | Live portion control and a dial that responds to the value |
-| Search, recent, barcode, voice and quick add | [Supaste](https://onepagelove.com/supaste), [Clover](https://onepagelove.com/clover) | Search and mode changes within one focused surface |
-| Meal and recipe library | [Addy](https://onepagelove.com/addy) | Separate discovery from the selected item's actions |
-| Goals, export and restore | [Luffu](https://onepagelove.com/luffu) | Keep settings clear and outside the main diary flow |
+The current design uses olive ink, warm paper, and citron. The landing page includes a live portion dial and motion that respects reduced-motion preferences.
 
-[Editable Figma screens](https://www.figma.com/design/hA8KhcF9wJDZw0l7oDOZUo) · [Stitch redesign project](https://stitch.withgoogle.com/projects/8082779150695448934)
+| Flow | One Page Love reference |
+| --- | --- |
+| Landing and navigation | [Off The Wall](https://onepagelove.com/off-the-wall), [Flow Party](https://onepagelove.com/flow-party-on-demand) |
+| Interactive portion preview | [Patina](https://onepagelove.com/patina), [Whirly Birdie](https://onepagelove.com/whirly-birdie) |
+| Search and entry modes | [Supaste](https://onepagelove.com/supaste), [Clover](https://onepagelove.com/clover) |
+| Library and settings | [Addy](https://onepagelove.com/addy), [Luffu](https://onepagelove.com/luffu) |
+
+## Nutrition sources
+
+The bundled catalog uses [USDA FoodData Central SR Legacy](https://fdc.nal.usda.gov/download-datasets/). Rebuild it with `python build_catalog.py`. Barcode results come from [Open Food Facts](https://openfoodfacts.github.io/documentation/docs/Product-Opener/api/) under ODbL. Verify packaged foods against the product label. Default goals are editable placeholders.

@@ -9,6 +9,7 @@ let state = JSON.parse(localStorage.getItem(storageKey) || 'null') || initial;
 let editing, origin, mode, request;
 const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 let speech;
+let cameraSession;
 const number = n => Number(n.toFixed(1)).toLocaleString();
 const date = d => [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-');
 $('day').value = date(new Date());
@@ -29,6 +30,13 @@ function save(next) {
 }
 function render() {
   const entries = state.entries.filter(row => row.day === $('day').value);
+  const log = state.daily?.[$('day').value];
+  const water = log?.water ?? [];
+  $('water-total').textContent = number(water.reduce((total, ml) => total + ml, 0)) + ' mL logged';
+  $('undo-water').disabled = !water.length;
+  const notes = $('note-form').elements.note;
+  if (notes.dataset.day !== $('day').value || document.activeElement !== notes) notes.value = log?.note ?? '';
+  notes.dataset.day = $('day').value;
   const totals = sum(entries);
   const balance = state.goals[0] - totals[0];
   $('remaining').textContent = number(Math.abs(balance));
@@ -54,6 +62,11 @@ function render() {
     add.setAttribute('aria-label', 'Log food for ' + meal);
     head.append(title, add);
     section.append(head);
+    if (rows.length) {
+      const breakdown = document.createElement('p');
+      breakdown.textContent = sum(rows).slice(1).map((value, i) => labels[i + 1] + ' ' + number(value) + ' g').join(' · ');
+      section.append(breakdown);
+    }
     if (rows.length) section.append(button('Save meal or recipe', () => openTemplate(rows)));
     if (!rows.length) {
       const empty = document.createElement('p');
@@ -104,9 +117,11 @@ function showResults(rows) {
 function setMode(value) {
   request?.abort();
   speech?.abort();
+  stopCamera();
   mode = value;
   $('voice').hidden = mode !== 'search' || !SpeechRecognition;
   $('scan-label').hidden = mode !== 'barcode' || !window.BarcodeDetector;
+  $('camera').hidden = $('scan-label').hidden || !navigator.mediaDevices?.getUserMedia;
   $('results').replaceChildren();
   $('entry').hidden = true;
   $('lookup').hidden = !['search','barcode'].includes(mode);
@@ -171,6 +186,39 @@ templateForm.onsubmit = e => {
     notice('Saved to library');
   }
 };
+function updateDay(changes) {
+  const day = $('day').value;
+  return save({...state, daily:{...state.daily, [day]:{...state.daily?.[day], ...changes}}});
+}
+$('water-form').onsubmit = event => {
+  event.preventDefault();
+  const water = state.daily?.[$('day').value]?.water ?? [];
+  updateDay({water:[...water, event.target.elements.ml.valueAsNumber]});
+};
+$('undo-water').onclick = () => {
+  const water = state.daily?.[$('day').value]?.water ?? [];
+  updateDay({water:water.slice(0, -1)});
+};
+$('note-form').onsubmit = event => {
+  event.preventDefault();
+  if (updateDay({note:event.target.elements.note.value})) notice('Notes saved');
+};
+$('copy-form').onsubmit = event => {
+  event.preventDefault();
+  const day = event.target.elements.destination.value;
+  const from = $('day').value;
+  const foods = state.entries.filter(row => row.day === from);
+  if (day === from || !foods.length) {
+    notice(day === from ? 'Choose a different date.' : 'There are no foods to copy.');
+    return;
+  }
+  const copies = foods.map(row => ({...row, day, id:crypto.randomUUID()}));
+  if (save({...state, entries:[...state.entries, ...copies]})) {
+    $('day').value = day;
+    render();
+    notice('Foods copied to ' + day);
+  }
+};
 function showLibrary() {
   const list = $('results');
   list.replaceChildren();
@@ -205,7 +253,45 @@ function showLibrary() {
     list.append(row);
   }
 }
-$('editor').onclose = () => { request?.abort(); speech?.abort(); };
+$('editor').onclose = () => { request?.abort(); speech?.abort(); stopCamera(); };
+function stopCamera() {
+  cameraSession?.stream?.getTracks().forEach(track => track.stop());
+  cameraSession = undefined;
+  $('camera-preview').srcObject = null;
+  $('camera-preview').hidden = true;
+  $('camera').textContent = 'Use live camera';
+}
+$('camera').onclick = async () => {
+  if (cameraSession) { stopCamera(); return; }
+  const session = cameraSession = {};
+  $('camera').textContent = 'Stop camera';
+  const video = $('camera-preview');
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}}, audio:false});
+    if (cameraSession !== session) { stream.getTracks().forEach(track => track.stop()); return; }
+    session.stream = stream;
+    video.srcObject = stream;
+    video.hidden = false;
+    await video.play();
+    const detector = new BarcodeDetector();
+    while (cameraSession === session) {
+      const codes = await detector.detect(video);
+      if (cameraSession !== session) return;
+      const code = codes.find(item => /^[0-9]{8,14}$/.test(item.rawValue));
+      if (code) {
+        stopCamera();
+        $('query').value = code.rawValue;
+        $('lookup').requestSubmit();
+        return;
+      }
+      await new Promise(resolve => setTimeout(resolve, 240));
+    }
+  } catch {
+    if (cameraSession !== session) return;
+    stopCamera();
+    $('results').textContent = 'Live camera unavailable. Try a package photo or type the barcode.';
+  }
+};
 $('voice').onclick = () => {
   if (speech) return;
   speech = new SpeechRecognition();
@@ -301,10 +387,21 @@ $('goals').onsubmit = e => {
   e.preventDefault();
   if (save({...state, goals:keys.map(key => Number(e.target.elements.namedItem(key).value))})) $('preferences').close();
 };
-$('export').onclick = () => {
-  const url = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], {type:'application/json'}));
-  Object.assign(document.createElement('a'), {href:url, download:'momentum-' + date(new Date()) + '.json'}).click();
+function download(contents, type, extension) {
+  const url = URL.createObjectURL(new Blob([contents], {type}));
+  Object.assign(document.createElement('a'), {href:url, download:'momentum-' + date(new Date()) + '.' + extension}).click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+$('export').onclick = () => download(JSON.stringify(state, null, 2), 'application/json', 'json');
+$('export-csv').onclick = () => {
+  const cell = value => {
+    let text = String(value);
+    if (typeof value === 'string' && /^[\s]*[=+@-]|^[\t\r\n]/.test(text)) text = "'" + text;
+    return '"' + text.replaceAll('"', '""') + '"';
+  };
+  const records = [['Date','Meal','Food','Portions','Unit','Calories','Protein (g)','Carbs (g)','Fat (g)','Source']];
+  for (const row of state.entries) records.push([row.day,row.meal,row.name,row.amount,row.unit,...keys.map(key => row[key] * row.amount),row.source]);
+  download('\ufeff' + records.map(row => row.map(cell).join(',')).join('\r\n'), 'text/csv;charset=utf-8', 'csv');
 };
 $('restore').onchange = async e => {
   const file = e.target.files[0];
@@ -315,6 +412,10 @@ $('restore').onchange = async e => {
     const backup = JSON.parse(await file.text());
     const ids = new Set();
     const numeric = (n, min, max) => Number.isFinite(n) && n >= min && n <= max;
+    if (backup.daily !== undefined && (!backup.daily || typeof backup.daily !== 'object' || Array.isArray(backup.daily) ||
+        !Object.entries(backup.daily).every(([day, log]) => /^\d{4}-\d{2}-\d{2}$/.test(day) && log &&
+          (log.note === undefined || typeof log.note === 'string' && log.note.length <= 2000) &&
+          (log.water === undefined || Array.isArray(log.water) && log.water.every(ml => Number.isInteger(ml) && numeric(ml,1,10000)))))) throw Error();
     const validNutrition = row => row && ['name','unit','source'].every(k => typeof row[k] === 'string' && row[k].length <= 500) &&
       row.name.trim() && numeric(row.amount,.01,1000) && keys.every(k => numeric(row[k],0,100000));
     const libraryIds = new Set();
