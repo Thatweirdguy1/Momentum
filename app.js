@@ -1,4 +1,4 @@
-import {keys, labels, extraNutrients, extras, mainMeals, meals, macroEnergy, legacySnacks, normalizeMeals, storageKey, initial, goalsFor, energyGoal, mealName, netCarbEstimate} from './nutrition-data.js';
+import {keys, labels, extraNutrients, extras, mainMeals, meals, macroEnergy, legacySnacks, normalizeMeals, storageKey, initial, goalsFor, energyGoal, mealName, netCarbEstimate, newId} from './nutrition-data.js';
 const $ = id => document.getElementById(id);
 const weekdays = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const measurementTypes = {weight:['Weight','kg'], waist:['Waist','cm'], hips:['Hips','cm'], neck:['Neck','cm']};
@@ -6,6 +6,7 @@ let state = normalizeMeals(JSON.parse(localStorage.getItem(storageKey) || 'null'
 let editing, origin, mode, request;
 let batch = [];
 let libraryOnly = false;
+let creatingRecipe = false;
 const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 let speech;
 let spokenQuery;
@@ -157,7 +158,7 @@ $('copy-meal-form').onsubmit = event => {
     $('copy-meal-status').textContent = 'Choose a different date or meal.';
     return;
   }
-  const entries = mealCopy.rows.map(row=>({...row, id:crypto.randomUUID(), day, meal}));
+  const entries = mealCopy.rows.map(row=>({...row, id:newId(), day, meal}));
   if (save({...state, entries:[...state.entries,...entries]})) {
     $('copy-meal').close();
     notice('Meal copied');
@@ -209,7 +210,7 @@ function renderPlan() {
       // Split very large quantities so diary entries stay within backup validation bounds.
       const entries = scaled.flatMap(food=>{
         const count = Math.ceil(food.amount/1000);
-        return Array.from({length:count},()=>({...food,id:crypto.randomUUID(),amount:food.amount/count}));
+        return Array.from({length:count},()=>({...food,id:newId(),amount:food.amount/count}));
       });
       if (entries.some(row=>row.amount<.01)) {notice('A planned portion is below the minimum loggable amount.');return;}
       if (save({...state,plans:removePlan(),entries:[...state.entries,...entries]})) notice('Planned meal logged');
@@ -261,7 +262,7 @@ $('shopping-add').onsubmit = event => {
   const name = event.target.elements.namedItem('itemName').value.trim();
   const items = state.daily?.[$('day').value]?.shoppingExtras ?? [];
   if (!name || items.length>=100) return;
-  if (updateDay({shoppingExtras:[...items,{id:crypto.randomUUID(),name}]})) event.target.reset();
+  if (updateDay({shoppingExtras:[...items,{id:newId(),name}]})) event.target.reset();
 };
 $('plan-form').elements.meal.replaceChildren(...meals.map(meal => new Option(meal,meal)));
 $('plan-form').onsubmit = event => {
@@ -470,7 +471,7 @@ function showResults(rows) {
     group.className = 'quick-result';
     const quick = button('Quick log',()=>{
       const {suggested,...food} = row;
-      const entry = {...food, id:crypto.randomUUID(), day:$('day').value, meal:$('meal').value,
+      const entry = {...food, id:newId(), day:$('day').value, meal:$('meal').value,
         amount:row.amount ?? 1, time:''};
       if (save({...state,entries:[...state.entries,entry]})) {
         notice('Logged '+row.name+' to '+mealName(state,entry.meal));
@@ -541,13 +542,14 @@ $('back-results').onclick = () => {
   renderBatch();
   $('results').querySelector('button')?.focus();
 };
-function open(meal, row, onlyLibrary = false) {
+function open(meal, row, onlyLibrary = false, recipe = false) {
+  creatingRecipe = recipe;
   libraryOnly = onlyLibrary;
   batch = [];
   renderBatch();
   editing = row?.id;
   $('meal').value = meal;
-  $('editor-title').textContent = libraryOnly ? 'Build your library' : row ? 'Edit food' : 'Log food';
+  $('editor-title').textContent = recipe ? 'Create your own recipe' : libraryOnly ? 'Build your library' : row ? 'Edit food' : 'Log food';
   $('meal-field').hidden = libraryOnly;
   $('time-field').hidden = libraryOnly;
   $('favorite-field').hidden = libraryOnly;
@@ -558,9 +560,10 @@ function open(meal, row, onlyLibrary = false) {
   $('browse-recipes').hidden = !libraryOnly;
   $('library-import-label').hidden = !libraryOnly;
   $('meal-photo-label').hidden = !!row || libraryOnly || !['localhost','127.0.0.1'].includes(location.hostname);
-  setMode(row ? 'manual' : libraryOnly ? 'library' : 'search');
+  setMode(row ? 'manual' : libraryOnly && !recipe ? 'library' : 'search');
+  if (recipe) $('search-status').textContent = 'Search for an ingredient or use Quick add. Review servings and cooking steps before saving.';
   if (row) fill(row);
-  const route = libraryOnly ? '#food-library' : '#save-food';
+  const route = recipe ? '#create-recipe' : libraryOnly ? '#food-library' : '#save-food';
   if (location.hash !== route) history.pushState({foodPage:true}, '', route);
   showFoodPage();
 }
@@ -581,8 +584,9 @@ function hideFoodPage() {
   $('diary').hidden = false;
 }
 function routeFoodPage() {
-  if (['#save-food','#food-library'].includes(location.hash)) {
-    if (!foodPageOpen()) open('Breakfast', undefined, location.hash === '#food-library');
+  if (['#save-food','#food-library','#create-recipe'].includes(location.hash)) {
+    const recipe = location.hash === '#create-recipe';
+    if (!foodPageOpen() || creatingRecipe !== recipe) open('Breakfast', undefined, location.hash !== '#save-food',recipe);
   } else {
     hideFoodPage();
     if (location.hash === '#diary') $('diary').scrollIntoView();
@@ -689,7 +693,25 @@ let templateRows = [];
 let editingTemplate;
 const templateForm = $('template-form');
 const templateKind = templateForm.elements.namedItem('kind');
-templateKind.onchange = () => $('yield-label').hidden = templateKind.value !== 'recipe';
+templateKind.onchange = () => {
+  const recipe = templateKind.value === 'recipe';
+  $('yield-label').hidden = !recipe;
+  $('method-label').hidden = !recipe;
+  updateRecipePreview();
+};
+function selectedIngredients() {
+  const form = new FormData(templateForm);
+  return form.getAll('ingredient').map(index => ({
+    ...templateRows[index], amount:Number(form.get('ingredient-amount-' + index))
+  }));
+}
+function updateRecipePreview() {
+  const rows = selectedIngredients();
+  const servings = templateKind.value === 'recipe' ? templateForm.elements.namedItem('yield').valueAsNumber : 1;
+  $('recipe-preview').textContent = rows.length && servings > 0 ?
+    sum(rows).map((value,i)=>number(value/servings)+(i ? ' g '+labels[i].toLowerCase() : ' kcal')).join(' · ') + ' per serving' : '';
+}
+templateForm.oninput = updateRecipePreview;
 function openTemplate(rows, saved) {
   templateRows = rows;
   editingTemplate = saved?.id;
@@ -698,8 +720,8 @@ function openTemplate(rows, saved) {
     templateForm.elements.namedItem('name').value = saved.name;
     templateKind.value = saved.kind;
     templateForm.elements.namedItem('yield').value = saved.servings;
+    templateForm.elements.namedItem('method').value = saved.method ?? '';
   }
-  templateKind.onchange();
   const fieldset = $('ingredients');
   fieldset.querySelectorAll('label').forEach(label => label.remove());
   rows.forEach((row, index) => {
@@ -719,22 +741,28 @@ function openTemplate(rows, saved) {
     };
     fieldset.append(label, quantity);
   });
+  templateKind.onchange();
   $('template').showModal();
 }
 templateForm.onsubmit = e => {
   e.preventDefault();
   const form = new FormData(templateForm);
   const name = form.get('name').trim();
-  const rows = form.getAll('ingredient').map(index => ({
-    ...templateRows[index], amount:Number(form.get('ingredient-amount-' + index))
-  }));
+  const rows = selectedIngredients();
   if (!name || !rows.length) { alert('Enter a name and select at least one food.'); return; }
-  const item = {id:editingTemplate || crypto.randomUUID(), name, kind:form.get('kind'), servings:Number(form.get('yield')), rows};
+  const item = {id:editingTemplate || newId(), name, kind:form.get('kind'), servings:Number(form.get('yield')), rows};
+  if (item.kind === 'recipe' && form.get('method').trim()) item.method = form.get('method').trim();
   const library = state.library ?? [];
   if (save({...state, library:editingTemplate ? library.map(saved => saved.id === editingTemplate ? item : saved) : [...library, item]})) {
     $('template').close();
     if (foodPageOpen() && mode === 'library') {
       if (libraryOnly) batch = [];
+      if (creatingRecipe) {
+        creatingRecipe = false;
+        history.replaceState(null,'','#food-library');
+        $('editor-title').textContent = 'Build your library';
+      }
+      $('library-search-label').hidden = false;
       $('entry').hidden = true;
       showLibrary();
       renderBatch();
@@ -768,7 +796,7 @@ $('copy-form').onsubmit = event => {
     notice(days.includes(from) ? 'Choose dates other than the source date.' : 'There are no foods to copy.');
     return;
   }
-  const copies = days.flatMap(day => foods.map(row => ({...row, day, id:crypto.randomUUID()})));
+  const copies = days.flatMap(day => foods.map(row => ({...row, day, id:newId()})));
   if (save({...state, entries:[...state.entries, ...copies]})) {
     for (const label of $('copy-dates').querySelectorAll('[data-extra]')) label.remove();
     event.target.reset();
@@ -809,7 +837,7 @@ function showLibrary() {
           key, item.rows.reduce((total,row) => total + row[key] * row.amount, 0) / item.servings
         ]))});
       } else {
-        batch.push(...item.rows.map(food => ({...food, id:crypto.randomUUID(), day:$('day').value, meal:$('meal').value})));
+        batch.push(...item.rows.map(food => ({...food, id:newId(), day:$('day').value, meal:$('meal').value})));
         $('entry').hidden = true;
         renderBatch();
       }
@@ -840,6 +868,7 @@ $('library-search').oninput = () => {
 function shareableMeal(item) {
   return {
     name:item.name, kind:item.kind, servings:item.servings,
+    ...(typeof item.method === 'string' ? {method:item.method} : {}),
     rows:item.rows.map(row=>Object.fromEntries(['name','unit','source','amount',...keys,...extras]
       .filter(key=>row[key]!==undefined).map(key=>[key,row[key]])))
   };
@@ -857,7 +886,8 @@ $('library-import').onchange = async event => {
     const {format,item} = JSON.parse(await file.text());
     if (format!=='momentum-meal-v1' || !item || typeof item.name!=='string' || !item.name.trim() || item.name.length>160 ||
         !['meal','recipe'].includes(item.kind) || !Number.isInteger(item.servings) || item.servings<1 || item.servings>1000 ||
-        !Array.isArray(item.rows) || !item.rows.length || item.rows.length>500 || !item.rows.every(validNutrition)) throw Error();
+        !Array.isArray(item.rows) || !item.rows.length || item.rows.length>500 || !item.rows.every(validNutrition) ||
+        (item.method !== undefined && (typeof item.method !== 'string' || item.method.length>4000))) throw Error();
     if (libraryOnly && foodPageOpen()) {
       const shared = shareableMeal(item);
       setMode('library');
@@ -1156,7 +1186,7 @@ function readFood() {
   const form = new FormData($('entry'));
   const name = form.get('name').trim();
   if (!name || !$('day').value) { $('entry').elements.namedItem('name').focus(); return; }
-  const row = {id:editing || crypto.randomUUID(), day:$('day').value, meal:$('meal').value, name, amount:portionAmount(), unit:origin.unit ?? 'serving', source:origin.source ?? 'Manual entry', time:form.get('time')};
+  const row = {id:editing || newId(), day:$('day').value, meal:$('meal').value, name, amount:portionAmount(), unit:origin.unit ?? 'serving', source:origin.source ?? 'Manual entry', time:form.get('time')};
   if (origin.sourceUrl) row.sourceUrl = origin.sourceUrl;
   for (const key of keys) row[key] = Number(form.get(key));
   for (const key of extras) if (form.get(key) !== '') row[key] = Number(form.get(key));
@@ -1165,7 +1195,7 @@ function readFood() {
 function renderBatch() {
   $('pending').hidden = !batch.length;
   $('save-bar').hidden = $('entry').hidden && !batch.length;
-  $('save-food').textContent = libraryOnly ? 'Save to library' : 'Log Food';
+  $('save-food').textContent = creatingRecipe ? 'Review recipe' : libraryOnly ? 'Save to library' : 'Log Food';
   $('pending-foods').replaceChildren(...batch.map((row, index) => {
     const item = document.createElement('li');
     item.append(row.name + (libraryOnly ? ' ' : ' · ' + mealName(state,row.meal) + ' '), button('Remove', () => {
@@ -1186,9 +1216,9 @@ function saveFoods(rows) {
   if (save({...state, entries:next, favorites})) { closeFoodPage(); notice('Saved to diary'); }
 }
 function saveLibraryFoods(rows) {
-  if (batch.length) {
+  if (batch.length || creatingRecipe) {
     mode = 'library';
-    openTemplate(rows);
+    openTemplate(rows, creatingRecipe ? {name:'',kind:'recipe',servings:1} : undefined);
     return;
   }
   const {name, unit, source, sourceUrl, amount, ...food} = rows[0];
@@ -1378,7 +1408,8 @@ $('restore').onchange = async e => {
           typeof item.name !== 'string' || !item.name.trim() || item.name.length > 160 ||
           !['meal','recipe'].includes(item.kind) || !Number.isInteger(item.servings) ||
           !numeric(item.servings,1,1000) || !Array.isArray(item.rows) || !item.rows.length ||
-          !item.rows.every(validNutrition)) return false;
+          !item.rows.every(validNutrition) ||
+          (item.method !== undefined && (typeof item.method !== 'string' || item.method.length>4000))) return false;
       libraryIds.add(item.id);
       return true;
     }))) throw Error();

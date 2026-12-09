@@ -15,6 +15,14 @@ export const normalizeMeals = data => ({...data, entries:data.entries.map(row =>
   legacySnacks.includes(row.meal) ? {...row, meal:'Snacks'} : row
 )});
 export const storageKey = 'momentum-diary-v1';
+// getRandomValues is also available on the local HTTP iPhone trial.
+export function newId() {
+  const bytes = crypto.getRandomValues(new Uint8Array(16));
+  bytes[6] = (bytes[6] & 15) | 64;
+  bytes[8] = (bytes[8] & 63) | 128;
+  const hex = Array.from(bytes, value => value.toString(16).padStart(2,'0')).join('');
+  return [hex.slice(0,8),hex.slice(8,12),hex.slice(12,16),hex.slice(16,20),hex.slice(20)].join('-');
+}
 const defaults = [2000, 120, 230, 65];
 export const initial = { entries: [], goals: defaults };
 export const goalsFor = (state, date) => state.goalDays?.[new Date(date + "T12:00:00").getDay()]?.values ?? state.goals;

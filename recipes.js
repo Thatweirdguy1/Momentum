@@ -63,7 +63,8 @@ function displayRecipe(recipe) {
     try {
       const state = savedState();
       if (!saved()) {
-        const item = {id:originalId,name:recipe.name,kind:'recipe',servings:recipe.servings,rows:recipe.rows};
+        const item = {id:originalId,name:recipe.name,kind:'recipe',servings:recipe.servings,rows:recipe.rows,
+          method:recipe.steps.join('\n').slice(0,4000)};
         localStorage.setItem(storageKey,JSON.stringify({...state,library:[...(state.library ?? []),item]}));
       }
       save.textContent = 'Saved to your library';

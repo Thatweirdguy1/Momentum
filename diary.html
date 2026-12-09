@@ -31,7 +31,7 @@
 <form id="template-form"><label>Name<input name="name" required maxlength="160"></label>
 <label>Save as<select name="kind"><option value="meal">Meal</option><option value="recipe">Recipe</option></select></label>
 <label id="yield-label" hidden>Servings made<input name="yield" type="number" value="1" min="1" max="1000" required></label>
-<fieldset id="ingredients"><legend>Foods to include</legend></fieldset>
+<fieldset id="ingredients"><legend>Foods to include</legend></fieldset><label id="method-label" hidden>Cooking steps (optional)<textarea name="method" rows="4" maxlength="4000" placeholder="One step per line"></textarea></label><p id="recipe-preview" aria-live="polite"></p>
 <button class="primary">Save to library</button></form></dialog>
 <dialog id="copy-meal"><div class="dialog-head"><h2>Copy meal</h2><button aria-label="Close copy meal" data-close="copy-meal">×</button></div><form id="copy-meal-form"><label>Destination date<input name="day" type="date" required></label><label>Destination meal<select name="meal"></select></label><p id="copy-meal-status" role="status"></p><button class="primary">Copy meal</button></form></dialog><dialog id="recipe-import"><div class="dialog-head"><h2>Import recipe data</h2><button aria-label="Close recipe import" data-close="recipe-import">×</button></div>
 <form id="import-recipe-form"><label>Recipe URL<input name="url" type="url" placeholder="https://example.com/recipe"></label><details><summary>Paste recipe data instead</summary><label>Recipe JSON-LD or recipe page source<textarea name="data" rows="6" maxlength="2000000"></textarea></label></details>
