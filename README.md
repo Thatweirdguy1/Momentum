@@ -1,0 +1,16 @@
+# Momentum
+
+A responsive food diary for desktop and mobile browsers.
+
+Run `python -m http.server 8765 --bind 127.0.0.1` in this folder and open http://localhost:8765. Search the bundled catalog, enter a package barcode, reuse a recent food, or enter nutrition manually. A portion of 0.5 for a 100 g food logs 50 g.
+
+Diary data and goals stay in browser storage. Use Goals & backup to export and restore JSON, and save exported backups to the linked private Drive folder. There is currently no automatic Drive sync. Default goals are editable placeholders.
+
+The catalog contains 7,793 USDA FoodData Central SR Legacy records with energy and all three macros. Rebuild it with `python build_catalog.py`. Package barcode lookup uses Open Food Facts (ODbL) and requires a network connection. Verify packaged values against the label.
+
+- [USDA downloads](https://fdc.nal.usda.gov/download-datasets/)
+- [Open Food Facts API and license](https://openfoodfacts.github.io/documentation/docs/Product-Opener/api/)
+- [MyFitnessPal logging reference](https://support.myfitnesspal.com/hc/en-us/articles/360032622491-Getting-started-with-Quick-Log)
+- [Momentum design in Stitch](https://stitch.withgoogle.com/projects/8082779150695448934)
+
+Camera scanning, photo and voice logging, saved recipes and meals, and native iOS integration are outside the current implementation.
