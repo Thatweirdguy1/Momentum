@@ -12,6 +12,16 @@ ROOT = Path(__file__).parent
 FOOD_INFO = "https://doi.org/10.5281/zenodo.21527348"
 CNF = "https://open.canada.ca/data/en/dataset/1b6139bd-ed7e-4043-bc28-ff00e10f3109"
 MACROS = ("kcal", "protein", "carbs", "fat")
+EXTRA = {
+    ("Fiber, total dietary", "G"): "fiber",
+    ("Total Sugars", "G"): "sugar",
+    ("Fatty acids, total saturated", "G"): "saturatedFat",
+    ("Sodium, Na", "MG"): "sodium",
+    ("Calcium, Ca", "MG"): "calcium",
+    ("Iron, Fe", "MG"): "iron",
+    ("Potassium, K", "MG"): "potassium",
+    ("Vitamin C, total ascorbic acid", "MG"): "vitaminC",
+}
 
 def read(archive, name):
     member = next(file for file in archive.namelist() if file.rsplit("/", 1)[-1] == name)
@@ -32,7 +42,9 @@ def complete(name, values, source, url):
 
 def food_info(path):
     existing = set()
-    for filename in ("catalog.json", "survey-catalog.json"):
+    for filename in ("catalog.json", "survey-catalog.json", "foundation-catalog.json"):
+        if not (ROOT / filename).is_file():
+            continue
         existing.update(row["source"].rsplit(" · ", 1)[-1]
                         for row in json.loads((ROOT / filename).read_text(encoding="utf-8")))
     mapping = {
@@ -44,6 +56,7 @@ def food_info(path):
         ("Carbohydrate, by difference", "G"): "carbs",
         ("Carbohydrate, by summation", "G"): "available",
         ("Total lipid (fat)", "G"): "fat",
+        **EXTRA,
     }
     with ZipFile(path) as archive:
         facts = defaultdict(dict)
@@ -65,13 +78,14 @@ def food_info(path):
             if available:
                 nutrients["carbs"] = nutrients["available"]
             suffix = " · available carbohydrate" if available else ""
-            result = complete(row["food_name"], {k:v for k,v in nutrients.items() if k in MACROS},
+            result = complete(row["food_name"], {k:v for k,v in nutrients.items() if k in MACROS or k in EXTRA.values()},
                               source + " via Food Info" + suffix, FOOD_INFO)
             if result:
                 yield result
 
 def canadian(path):
-    mapping = {"208":"kcal", "203":"protein", "205":"carbs", "204":"fat"}
+    mapping = {"208":"kcal", "203":"protein", "205":"carbs", "204":"fat", "291":"fiber", "269":"sugar",
+               "606":"saturatedFat", "307":"sodium", "301":"calcium", "303":"iron", "306":"potassium", "401":"vitaminC"}
     with ZipFile(path) as archive:
         facts = defaultdict(dict)
         for row in read(archive, "Nutrient_Amount.csv"):
@@ -87,7 +101,8 @@ if __name__ == "__main__":
     folder = Path(sys.argv[1])
     rows = [*food_info(folder / "harmonized.zip"), *canadian(folder / "cnf2026.zip")]
     counts = Counter(row["source"].split(" · available")[0] for row in rows)
-    assert len(counts) == 5 and all(count > 250 for count in counts.values())
+    assert len(counts) == 5 and all(count > 0 for count in counts.values())
+    assert all(count > 2500 for name, count in counts.items() if not name.startswith("USDA"))
     (ROOT / "international-catalog.json").write_text(
         json.dumps(rows, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
     )

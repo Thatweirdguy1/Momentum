@@ -1,10 +1,17 @@
 const $ = id => document.getElementById(id);
 const keys = ['kcal', 'protein', 'carbs', 'fat'];
 const labels = ['Calories', 'Protein', 'Carbs', 'Fat'];
+const extraNutrients = {
+  fiber:['Fiber','g'], sugar:['Total sugar','g'], saturatedFat:['Saturated fat','g'],
+  sodium:['Sodium','mg'], calcium:['Calcium','mg'], iron:['Iron','mg'],
+  potassium:['Potassium','mg'], vitaminC:['Vitamin C','mg']
+};
+const extras = Object.keys(extraNutrients);
 const mainMeals = ['Breakfast', 'Lunch', 'Dinner'];
 const meals = [...mainMeals, 'Snacks'];
 const weekdays = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const macroEnergy = [4, 4, 9];
+const measurementTypes = {weight:['Weight','kg'], waist:['Waist','cm'], hips:['Hips','cm'], neck:['Neck','cm']};
 const legacySnacks = mainMeals.map(meal => meal + ' snack');
 const normalizeMeals = data => ({...data, entries:data.entries.map(row =>
   legacySnacks.includes(row.meal) ? {...row, meal:'Snacks'} : row
@@ -18,7 +25,9 @@ let batch = [];
 let libraryOnly = false;
 const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 let speech;
+let spokenQuery;
 let cameraSession;
+let barcodeLibrary;
 let searchTimer;
 let catalogCache;
 const number = n => Number(n.toFixed(1)).toLocaleString();
@@ -41,6 +50,7 @@ function save(next) {
 }
 function render() {
   const entries = state.entries.filter(row => row.day === $('day').value);
+  renderNutrients(entries);
   const log = state.daily?.[$('day').value];
   const water = log?.water ?? [];
   $('water-total').textContent = number(water.reduce((total, ml) => total + ml, 0)) + ' mL logged';
@@ -49,6 +59,8 @@ function render() {
   if (notes.dataset.day !== $('day').value || document.activeElement !== notes) notes.value = log?.note ?? '';
   notes.dataset.day = $('day').value;
   renderHistory();
+  renderActivity();
+  renderPlan();
   const totals = sum(entries);
   const weekday = new Date($('day').value + 'T12:00:00').getDay();
   const targets = state.goalDays?.[weekday];
@@ -113,6 +125,126 @@ function render() {
     return section;
   }));
 }
+function renderActivity() {
+  const day = $('day').value;
+  const activities = state.exercise?.[day] ?? [];
+  const minutes = activities.reduce((total, row) => total + row.minutes, 0);
+  const recorded = activities.filter(row => Number.isFinite(row.kcal));
+  const kcal = recorded.reduce((total, row) => total + row.kcal, 0);
+  $('exercise-total').textContent = minutes + ' min logged' + (recorded.length ? ' · ' + number(kcal) + ' kcal reported' : '');
+  $('exercise-list').replaceChildren(...activities.map((row, index) => {
+    const item = document.createElement('li');
+    item.append(row.name + ' · ' + row.minutes + ' min ', button('Remove', () => save({...state,
+      exercise:{...state.exercise,[day]:activities.filter((_,i) => i !== index)}
+    })));
+    return item;
+  }));
+  const kind = $('measurement-form').elements.kind.value;
+  const [label, unit] = measurementTypes[kind];
+  const history = Object.entries(state.measurements ?? {}).filter(([,values]) => Number.isFinite(values[kind]))
+    .sort(([a],[b]) => b.localeCompare(a)).slice(0, 8);
+  $('measurement-history').replaceChildren(...history.map(([loggedDay, values]) => {
+    const item = document.createElement('li');
+    item.append(loggedDay + ' · ' + label + ' ' + number(values[kind]) + ' ' + unit + ' ', button('Remove', () => {
+      const next = {...values};
+      delete next[kind];
+      save({...state, measurements:{...state.measurements,[loggedDay]:next}});
+    }));
+    return item;
+  }));
+}
+function renderPlan() {
+  const day = $('day').value;
+  const library = state.library ?? [];
+  const select = $('plan-form').elements.namedItem('item');
+  const previous = select.value;
+  select.replaceChildren(new Option(library.length ? 'Choose from your library' : 'Save a meal or recipe first', ''),
+    ...library.map(item => new Option(item.name, item.id)));
+  if (library.some(item => item.id === previous)) select.value = previous;
+  const plans = state.plans?.[day] ?? [];
+  $('plan-list').replaceChildren(...plans.map((plan, index) => {
+    const item = document.createElement('li');
+    item.append(plan.meal + ' · ' + plan.name + ' × ' + number(plan.servings) + ' ', button('Remove', () => save({
+      ...state, plans:{...state.plans,[day]:plans.filter((_,i) => i !== index)}
+    })));
+    return item;
+  }));
+  const last = new Date(day + 'T12:00:00');
+  last.setDate(last.getDate() + 6);
+  const end = date(last);
+  const shopping = new Map();
+  for (const [plannedDay, scheduled] of Object.entries(state.plans ?? {})) {
+    if (plannedDay < day || plannedDay > end) continue;
+    for (const plan of scheduled) for (const food of plan.rows) {
+      const key = food.name + ' · ' + food.unit;
+      shopping.set(key, (shopping.get(key) ?? 0) + food.amount * plan.servings / plan.yield);
+    }
+  }
+  $('shopping-list').replaceChildren(...(shopping.size ? [...shopping.entries()].sort() : [['Nothing planned',0]]).map(([name,quantity]) => {
+    const item = document.createElement('li');
+    item.textContent = name + (quantity ? ' × ' + number(quantity) : '');
+    return item;
+  }));
+}
+$('plan-form').elements.meal.replaceChildren(...meals.map(meal => new Option(meal,meal)));
+$('plan-form').onsubmit = event => {
+  event.preventDefault();
+  const day = $('day').value;
+  const fields = event.target.elements;
+  const item = (state.library ?? []).find(saved => saved.id === fields.namedItem('item').value);
+  if (!item) return;
+  const plan = {name:item.name, meal:fields.meal.value, servings:fields.servings.valueAsNumber,
+    yield:item.kind === 'recipe' ? item.servings : 1, rows:item.rows};
+  if (save({...state, plans:{...state.plans,[day]:[...(state.plans?.[day] ?? []),plan]}})) event.target.reset();
+};
+$('exercise-form').onsubmit = event => {
+  event.preventDefault();
+  const fields = event.target.elements;
+  const day = $('day').value;
+  const name = fields.namedItem('name').value.trim();
+  if (!name) { fields.namedItem('name').focus(); return; }
+  const entry = {name, minutes:fields.minutes.valueAsNumber};
+  if (fields.kcal.value !== '') entry.kcal = fields.kcal.valueAsNumber;
+  const rows = state.exercise?.[day] ?? [];
+  if (save({...state, exercise:{...state.exercise,[day]:[...rows,entry]}})) event.target.reset();
+};
+$('measurement-form').elements.kind.onchange = renderActivity;
+$('measurement-form').onsubmit = event => {
+  event.preventDefault();
+  const fields = event.target.elements;
+  const day = $('day').value;
+  const kind = fields.kind.value;
+  if (save({...state, measurements:{...state.measurements,[day]:{
+    ...state.measurements?.[day], [kind]:fields.namedItem('value').valueAsNumber
+  }}})) fields.namedItem('value').value = '';
+};
+function renderNutrients(entries) {
+  $('nutrient-report').replaceChildren(...extras.map(key => {
+    const [label, unit] = extraNutrients[key];
+    const known = entries.filter(row => Number.isFinite(row[key]));
+    const details = document.createElement('details');
+    const heading = document.createElement('summary');
+    const amount = row => row[key] * row.amount;
+    const total = known.reduce((sum, row) => sum + amount(row), 0);
+    heading.textContent = label + ' · ' + (known.length ? number(total) + ' ' + unit : 'No data') +
+      (known.length < entries.length ? ' · ' + known.length + '/' + entries.length + ' entries' : '');
+    details.append(heading);
+    if (known.length) {
+      const list = document.createElement('ul');
+      for (const row of known.sort((a,b) => amount(b) - amount(a)).slice(0, 5)) {
+        const item = document.createElement('li');
+        item.textContent = row.name + ' · ' + number(amount(row)) + ' ' + unit;
+        list.append(item);
+      }
+      details.append(list);
+    } else {
+      const note = document.createElement('p');
+      note.textContent = 'Values appear when a food record supplies this nutrient.';
+      details.append(note);
+    }
+    return details;
+  }));
+}
 const fastingDuration = ms => {
   const minutes = Math.floor(Math.max(0, ms) / 60000);
   return Math.floor(minutes / 60) + ' h ' + minutes % 60 + ' min';
@@ -172,6 +304,8 @@ function fill(row = {}) {
   $('entry').hidden = false;
   const fields = $('entry').elements;
   for (const k of ['name', ...keys]) fields.namedItem(k).value = row[k] ?? (k === 'name' ? '' : 0);
+  for (const key of extras) fields.namedItem(key).value = row[key] ?? '';
+  $('extra-details').open = false;
   fields.amount.value = row.amount ?? 1;
   $('portion-measure').value = 'portion';
   $('portion-measure').parentNode.hidden = !gramsPerPortion();
@@ -192,6 +326,12 @@ function fill(row = {}) {
   $('queue-food').hidden = !!editing;
   updatePortion();
   renderBatch();
+}
+for (const [key,[label,unit]] of Object.entries(extraNutrients)) {
+  const field = document.createElement('label');
+  field.textContent = label + ' (' + unit + ')';
+  field.append(Object.assign(document.createElement('input'), {type:'number', name:key, min:0, max:100000, step:'any'}));
+  $('extra-nutrients').append(field);
 }
 function gramsPerPortion() {
   const grams = Number(/^(\d+(?:\.\d+)?) g$/.exec(origin?.unit)?.[1]);
@@ -240,7 +380,8 @@ function showResults(rows) {
     const name = document.createElement('strong');
     name.textContent = row.name;
     const source = document.createElement('small');
-    source.textContent = row.unit + ' · ' + (row.source ?? 'Manual entry');
+    source.textContent = row.unit + ' · ' + (row.source ?? 'Manual entry') +
+      (row.suggested ? ' · Suggested ' + number(row.amount) + ' portions' : '');
     body.append(name,source);
     const energy = document.createElement('span');
     energy.className = 'result-energy';
@@ -257,7 +398,7 @@ function setMode(value) {
   stopCamera();
   mode = value;
   $('voice').hidden = mode !== 'search' || !SpeechRecognition;
-  $('scan-label').hidden = mode !== 'barcode' || !window.BarcodeDetector;
+  $('scan-label').hidden = mode !== 'barcode';
   $('camera').hidden = $('scan-label').hidden || !navigator.mediaDevices?.getUserMedia;
   $('results').replaceChildren();
   $('search-status').textContent = '';
@@ -321,6 +462,7 @@ function open(meal, row, onlyLibrary = false) {
   $('queue-food').textContent = libraryOnly ? 'Add ingredient' : 'Add to batch';
   $('modes').hidden = !!row;
   $('library-toggle').hidden = !!row;
+  $('import-recipe').hidden = !libraryOnly;
   setMode(row ? 'manual' : libraryOnly ? 'library' : 'search');
   if (row) fill(row);
   const route = libraryOnly ? '#food-library' : '#save-food';
@@ -368,6 +510,50 @@ $('open-food').onclick = () => {
 $('open-library').onclick = () => open('Breakfast', undefined, true);
 $('modes').onclick = e => { if (e.target.dataset.mode) setMode(e.target.dataset.mode); };
 $('library-toggle').onclick = () => setMode('library');
+$('import-recipe').onclick = () => {
+  $('import-recipe-form').reset();
+  $('recipe-import-status').textContent = '';
+  $('recipe-import').showModal();
+};
+function structuredRecipe(text) {
+  const embedded = [...text.matchAll(/<script\b[^>]*\btype\s*=\s*["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script\s*>/gi)];
+  const candidates = embedded.length ? embedded.map(match => match[1]) : [text];
+  for (const candidate of candidates) {
+    let pending;
+    try { pending = [JSON.parse(candidate)]; } catch { continue; }
+    while (pending.length) {
+      const value = pending.pop();
+      if (Array.isArray(value)) pending.push(...value);
+      else if (value && typeof value === 'object') {
+        if ([value['@type']].flat().some(type => typeof type === 'string' && /(?:^|\/)Recipe$/.test(type))) return value;
+        if (value['@graph']) pending.push(value['@graph']);
+        if (value.mainEntity) pending.push(value.mainEntity);
+      }
+    }
+  }
+}
+$('import-recipe-form').onsubmit = event => {
+  event.preventDefault();
+  const status = $('recipe-import-status');
+  const recipe = structuredRecipe(event.target.elements.data.value);
+  const name = typeof recipe?.name === 'string' ? recipe.name.trim().slice(0,160) : '';
+  const row = {name, unit:'published serving', amount:1, source:'Imported recipe nutrition'};
+  const data = recipe?.nutrition;
+  const fields = [['kcal','calories','kcal|calories?'],['protein','proteinContent','g|grams?'],
+    ['carbs','carbohydrateContent','g|grams?'],['fat','fatContent','g|grams?']];
+  for (const [key, field, units] of fields) {
+    const value = data?.[field];
+    const parsed = typeof value === 'number' ? value :
+      Number(new RegExp('^\\s*(\\d+(?:\\.\\d+)?)\\s*(?:' + units + ')?\\s*$', 'i').exec(String(value))?.[1]);
+    if (!name || !Number.isFinite(parsed) || parsed < 0 || parsed > 100000) {
+      status.textContent = 'No complete recipe nutrition found. Try another recipe or create one from ingredients.';
+      return;
+    }
+    row[key] = parsed;
+  }
+  $('recipe-import').close();
+  openTemplate([row], {name, kind:'recipe', servings:1});
+};
 let templateRows = [];
 let editingTemplate;
 const templateForm = $('template-form');
@@ -485,7 +671,9 @@ function showLibrary() {
         const totals = sum(item.rows);
         fill({name:item.name, unit:'recipe serving', source:'Saved recipe', ...Object.fromEntries(
           keys.map((key, index) => [key, totals[index] / item.servings])
-        )});
+        ), ...Object.fromEntries(extras.filter(key => item.rows.every(row => Number.isFinite(row[key]))).map(key => [
+          key, item.rows.reduce((total,row) => total + row[key] * row.amount, 0) / item.servings
+        ]))});
       } else {
         batch.push(...item.rows.map(food => ({...food, id:crypto.randomUUID(), day:$('day').value, meal:$('meal').value})));
         $('entry').hidden = true;
@@ -512,6 +700,45 @@ function stopCamera() {
   $('camera-preview').hidden = true;
   $('camera').textContent = 'Use live camera';
 }
+async function makeBarcodeDetector() {
+  const formats = ['ean_13','ean_8','upc_a','upc_e'];
+  if (window.BarcodeDetector) {
+    try {
+      return new BarcodeDetector({formats});
+    } catch { /* Some browsers expose the API without these formats. */ }
+  }
+  barcodeLibrary ??= new Promise((resolve,reject) => {
+    const script = document.createElement('script');
+    script.src = new URL('./vendor/zxing-0.23.0.min.js', import.meta.url);
+    script.onload = () => window.ZXing ? resolve(window.ZXing) : reject(Error('Barcode decoder unavailable'));
+    script.onerror = () => { script.remove(); reject(Error('Barcode decoder unavailable')); };
+    document.head.append(script);
+  }).catch(error => { barcodeLibrary = undefined; throw error; });
+  const zxing = await barcodeLibrary;
+  const reader = new zxing.MultiFormatReader();
+  reader.setHints(new Map([[zxing.DecodeHintType.POSSIBLE_FORMATS, formats.map(format => zxing.BarcodeFormat[format.toUpperCase()])]]));
+  const canvas = document.createElement('canvas');
+  const context = canvas.getContext('2d', {willReadFrequently:true});
+  if (!context) throw Error('Canvas unavailable');
+  return {
+    detect(input) {
+      const width = input.videoWidth || input.naturalWidth || input.width;
+      const height = input.videoHeight || input.naturalHeight || input.height;
+      if (!width || !height) return [];
+      const scale = Math.min(1, 1400 / Math.max(width,height));
+      canvas.width = Math.max(1, Math.round(width * scale));
+      canvas.height = Math.max(1, Math.round(height * scale));
+      context.drawImage(input,0,0,canvas.width,canvas.height);
+      const bitmap = new zxing.BinaryBitmap(new zxing.HybridBinarizer(new zxing.HTMLCanvasElementLuminanceSource(canvas)));
+      try {
+        return [{rawValue:reader.decodeWithState(bitmap).getText()}];
+      } catch (error) {
+        if (error instanceof zxing.ReaderException) return [];
+        throw error;
+      }
+    }
+  };
+}
 $('camera').onclick = async () => {
   if (cameraSession) { stopCamera(); return; }
   const session = cameraSession = {};
@@ -524,7 +751,7 @@ $('camera').onclick = async () => {
     video.srcObject = stream;
     video.hidden = false;
     await video.play();
-    const detector = new BarcodeDetector();
+    const detector = await makeBarcodeDetector();
     while (cameraSession === session) {
       const codes = await detector.detect(video);
       if (cameraSession !== session) return;
@@ -554,6 +781,7 @@ $('voice').onclick = () => {
   speech.onresult = event => {
     if (mode !== 'search' || !foodPageOpen()) return;
     $('query').value = event.results[0][0].transcript.trim().replace(/[.!?]$/, '');
+    spokenQuery = $('query').value;
     $('lookup').requestSubmit();
   };
   try { speech.start(); $('voice').textContent = 'Listening…'; }
@@ -567,20 +795,38 @@ $('scan').onchange = async event => {
   results.textContent = 'Reading barcode…';
   try {
     if (file.size > 20_000_000) throw Error();
-    const bitmap = await createImageBitmap(file);
+    const detector = await makeBarcodeDetector();
+    const url = URL.createObjectURL(file);
     try {
-      const codes = await new BarcodeDetector().detect(bitmap);
+      const picture = new Image();
+      picture.src = url;
+      await picture.decode();
+      const codes = await detector.detect(picture);
       if (mode !== 'barcode' || !foodPageOpen()) return;
       const code = codes.find(item => /^[0-9]{8,14}$/.test(item.rawValue));
       if (!code) throw Error();
       $('query').value = code.rawValue;
       $('lookup').requestSubmit();
-    } finally { bitmap.close(); }
+    } finally { URL.revokeObjectURL(url); }
   } catch {
     if (mode === 'barcode' && foodPageOpen()) results.textContent = 'No barcode read. Try a clearer photo or type the code.';
   }
 };
 const searchText = value => value.normalize('NFKD').replace(/\p{M}|[’']/gu, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+const spokenNumbers = {a:1, an:1, one:1, two:2, three:3, four:4, five:5, six:6, seven:7, eight:8, nine:9, ten:10, half:.5};
+function describedFoods(text) {
+  return text.toLowerCase().replace(/^(?:i (?:ate|had)|log)\s+/,'').split(/[,;]|\s+and\s+/).slice(0,8).map(part => {
+    const phrase = part.trim().replace(/\s+for (?:breakfast|lunch|dinner|a snack)$/,'');
+    const result = /^(\d+(?:\.\d+)?|one|two|three|four|five|six|seven|eight|nine|ten|half|an?)\s+(?:(grams?|g|kilograms?|kg|ounces?|oz|servings?|portions?)\s+(?:of\s+)?)?(.+)$/.exec(phrase);
+    if (!result) return {name:searchText(phrase)};
+    const [,count,unit,name] = result;
+    const amount = spokenNumbers[count] ?? Number(count);
+    const weight = /^(?:gram|g$)/.test(unit ?? '') ? amount :
+      /^(?:kilogram|kg$)/.test(unit ?? '') ? amount * 1000 :
+      /^(?:ounce|oz$)/.test(unit ?? '') ? amount * 28.349523125 : undefined;
+    return {name:searchText(name), amount, weight, unit};
+  }).filter(item => item.name);
+}
 function foodCatalog() {
   if (!catalogCache) {
     const load = async path => {
@@ -588,7 +834,7 @@ function foodCatalog() {
       if (!response.ok) throw Error();
       return response.json();
     };
-    catalogCache = Promise.allSettled(['restaurant-catalog.json','catalog.json','survey-catalog.json','international-catalog.json'].map(load))
+    catalogCache = Promise.allSettled(['restaurant-catalog.json','catalog.json','survey-catalog.json','international-catalog.json','foundation-catalog.json'].map(load))
       .then(results => {
         const foods = results.flatMap(result => result.status === 'fulfilled' ? result.value : []);
         if (results.some(result => result.status === 'rejected')) catalogCache = undefined;
@@ -620,6 +866,8 @@ $('lookup').onsubmit = async e => {
   request?.abort();
   const controller = request = new AbortController();
   const query = $('query').value.trim();
+  const fromSpeech = query === spokenQuery;
+  spokenQuery = undefined;
   const sourceFilter = $('catalog-filter').value;
   if (!query) return;
   $('entry').hidden = true;
@@ -638,6 +886,13 @@ $('lookup').onsubmit = async e => {
       rows = product?.product_name && n && ['energy-kcal','proteins','carbohydrates','fat'].every(k => Number.isFinite(n[k + '_100g'])) ? [{
         name:product.product_name, unit:'100 g', kcal:n['energy-kcal_100g'], protein:n.proteins_100g, carbs:n.carbohydrates_100g, fat:n.fat_100g, source:'Open Food Facts (ODbL)'
       }] : [];
+      if (rows.length) {
+        for (const [key, apiKey, factor] of [['fiber','fiber',1],['sugar','sugars',1],['saturatedFat','saturated-fat',1],
+            ['sodium','sodium',1000],['calcium','calcium',1000],['iron','iron',1000],['potassium','potassium',1000],['vitaminC','vitamin-c',1000]]) {
+          const value = n[apiKey + '_100g'];
+          if (Number.isFinite(value) && value >= 0) rows[0][key] = value * factor;
+        }
+      }
     } else {
       const all = await foodCatalog();
       const catalog = sourceFilter ? all.filter(row => row.food.source.includes(sourceFilter)) : all;
@@ -651,11 +906,26 @@ $('lookup').onsubmit = async e => {
           .slice(0, limit).map(row => row.food);
       };
       rows = matches(searchText(query), 30);
+      if (fromSpeech) {
+        rows = describedFoods(query).flatMap(({name, amount, weight, unit}) => {
+          const shorter = name.endsWith('s') ? name.slice(0,-1) : name;
+          const found = matches(name, 5);
+          return (found.length ? found : matches(shorter,5)).map(food => {
+            const grams = Number(/^(\d+(?:\.\d+)?) g$/.exec(food.unit)?.[1]);
+            const portions = weight !== undefined ? weight / grams : unit ? amount : undefined;
+            return Number.isFinite(portions) && portions >= .01 && portions <= 1000 ?
+              {...food, amount:+portions.toFixed(8), suggested:true} : food;
+          });
+        });
+      }
       if (!rows.length && phrases.length > 1) {
         rows = [...new Set(phrases.flatMap(phrase => matches(phrase, 5)))];
       }
     }
-    if (!controller.signal.aborted) showResults(rows);
+    if (!controller.signal.aborted) {
+      showResults(rows);
+      if (fromSpeech && rows.length) $('search-status').textContent += ' · Review foods and amounts before saving.';
+    }
   } catch {
     if ((!controller.signal.aborted || controller.signal.reason === 'timeout') && request === controller) {
       $('results').replaceChildren();
@@ -670,6 +940,7 @@ function readFood() {
   const row = {id:editing || crypto.randomUUID(), day:$('day').value, meal:$('meal').value, name, amount:portionAmount(), unit:origin.unit ?? 'serving', source:origin.source ?? 'Manual entry', time:form.get('time')};
   if (origin.sourceUrl) row.sourceUrl = origin.sourceUrl;
   for (const key of keys) row[key] = Number(form.get(key));
+  for (const key of extras) if (form.get(key) !== '') row[key] = Number(form.get(key));
   return {...row, favorite:form.has('favorite')};
 }
 function renderBatch() {
@@ -687,7 +958,7 @@ function renderBatch() {
 }
 function saveFoods(rows) {
   const favorites = [...(state.favorites ?? [])];
-  const signature = row => JSON.stringify([row.name, row.unit, ...keys.map(key => row[key])]);
+  const signature = row => JSON.stringify([row.name, row.unit, ...[...keys,...extras].map(key => row[key])]);
   const entries = rows.map(({favorite, ...row}) => {
     if (favorite && !favorites.some(item => signature(item) === signature(row))) favorites.push(row);
     return row;
@@ -702,9 +973,10 @@ function saveLibraryFoods(rows) {
     return;
   }
   const {name, unit, source, sourceUrl, amount, ...food} = rows[0];
-  const saved = {name, unit, source, sourceUrl, amount, ...Object.fromEntries(keys.map(key => [key, food[key]]))};
+  const saved = {name, unit, source, sourceUrl, amount, ...Object.fromEntries([...keys,...extras]
+    .filter(key => Number.isFinite(food[key])).map(key => [key, food[key]]))};
   const favorites = state.favorites ?? [];
-  if (favorites.some(item => item.name === name && item.unit === unit && keys.every(key => item[key] === saved[key]))) {
+  if (favorites.some(item => item.name === name && item.unit === unit && [...keys,...extras].every(key => item[key] === saved[key]))) {
     setMode('favorites');
   } else if (save({...state, favorites:[...favorites, saved]})) setMode('favorites');
 }
@@ -803,8 +1075,10 @@ $('export-csv').onclick = () => {
     if (typeof value === 'string' && /^[\s]*[=+@-]|^[\t\r\n]/.test(text)) text = "'" + text;
     return '"' + text.replaceAll('"', '""') + '"';
   };
-  const records = [['Date','Meal','Time eaten','Food','Portions','Unit','Calories','Protein (g)','Carbs (g)','Fat (g)','Source']];
-  for (const row of state.entries) records.push([row.day,row.meal,row.time ?? '',row.name,row.amount,row.unit,...keys.map(key => row[key] * row.amount),row.source]);
+  const records = [['Date','Meal','Time eaten','Food','Portions','Unit','Calories','Protein (g)','Carbs (g)','Fat (g)',
+    ...Object.values(extraNutrients).map(([name,unit]) => name + ' (' + unit + ')'),'Source']];
+  for (const row of state.entries) records.push([row.day,row.meal,row.time ?? '',row.name,row.amount,row.unit,
+    ...[...keys,...extras].map(key => Number.isFinite(row[key]) ? row[key] * row.amount : ''),row.source]);
   download('\ufeff' + records.map(row => row.map(cell).join(',')).join('\r\n'), 'text/csv;charset=utf-8', 'csv');
 };
 $('restore').onchange = async e => {
@@ -816,6 +1090,14 @@ $('restore').onchange = async e => {
     const backup = JSON.parse(await file.text());
     const ids = new Set();
     const numeric = (n, min, max) => Number.isFinite(n) && n >= min && n <= max;
+    const datedRecords = (records, valid) => records === undefined ||
+      (records && typeof records === 'object' && !Array.isArray(records) &&
+       Object.entries(records).every(([day, value]) => /^\d{4}-\d{2}-\d{2}$/.test(day) && valid(value)));
+    if (!datedRecords(backup.exercise, rows => Array.isArray(rows) && rows.every(row =>
+      row && typeof row.name === 'string' && row.name.trim() && row.name.length <= 100 && numeric(row.minutes,1,1440) &&
+      (row.kcal === undefined || numeric(row.kcal,0,10000)))) ||
+        !datedRecords(backup.measurements, values => values && typeof values === 'object' && !Array.isArray(values) &&
+          Object.entries(values).every(([kind,value]) => Object.hasOwn(measurementTypes,kind) && numeric(value,.1,1000)))) throw Error();
     const validTimestamp = value => Number.isSafeInteger(value) && value > 0 && value <= 8640000000000000;
     if ((backup.fastStart != null && !validTimestamp(backup.fastStart)) ||
         (backup.fasts !== undefined && (!Array.isArray(backup.fasts) || !backup.fasts.every(fast =>
@@ -825,7 +1107,12 @@ $('restore').onchange = async e => {
           (log.note === undefined || typeof log.note === 'string' && log.note.length <= 2000) &&
           (log.water === undefined || Array.isArray(log.water) && log.water.every(ml => Number.isInteger(ml) && numeric(ml,1,10000)))))) throw Error();
     const validNutrition = row => row && ['name','unit','source'].every(k => typeof row[k] === 'string' && row[k].length <= 500) &&
-      row.name.trim() && numeric(row.amount,.01,1000) && keys.every(k => numeric(row[k],0,100000));
+      row.name.trim() && numeric(row.amount,.01,1000) && keys.every(k => numeric(row[k],0,100000)) &&
+      extras.every(k => row[k] === undefined || numeric(row[k],0,100000));
+    if (!datedRecords(backup.plans, plans => Array.isArray(plans) && plans.every(plan => plan &&
+        typeof plan.name === 'string' && plan.name.length <= 160 && meals.includes(plan.meal) &&
+        numeric(plan.servings,.25,100) && Number.isInteger(plan.yield) && numeric(plan.yield,1,1000) &&
+        Array.isArray(plan.rows) && plan.rows.length && plan.rows.every(validNutrition)))) throw Error();
     if (backup.favorites !== undefined && (!Array.isArray(backup.favorites) || !backup.favorites.every(validNutrition))) throw Error();
     const libraryIds = new Set();
     if (backup.library !== undefined && (!Array.isArray(backup.library) || !backup.library.every(item => {

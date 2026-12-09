@@ -10,7 +10,7 @@
 
 | | |
 | --- | --- |
-| **Find foods** | Search 29,721 searchable food and restaurant records, enter a packaged barcode, reuse recent foods, or enter calories and macros directly. |
+| **Find foods** | Search 29,784 searchable food and restaurant records, enter a packaged barcode, reuse recent foods, or enter calories and macros directly. |
 | **Log your day** | Use one Save Food button for breakfast, lunch, dinner, and one Snacks section. Track meal macros, water, and notes, or copy foods to another date. |
 | **Save what you cook** | Build foods, meals, and recipes directly in the library without logging them. Reuse meals or scale a recipe by servings. |
 | **Keep your data** | Export food entries as CSV, or export and restore a complete JSON backup including saved meals and recipes. |
@@ -21,6 +21,8 @@
 
 ![Full-page food search on desktop](docs/screenshots/search.png)
 
+[See the nutrition calculators](docs/screenshots/calculators.png)
+
 ## Run locally
 
 ```sh
@@ -29,16 +31,20 @@ python -m http.server 49183 --bind 127.0.0.1
 
 Open [localhost:49183](http://localhost:49183), or bookmark [the direct diary view](http://localhost:49183/#diary). Open **Save Food** for the dedicated search page. Results update as you type, and weight-based foods accept grams or portions with a live calorie preview. Diary data stays in browser storage. Use **Goals & backup** to export before clearing browser data. Packaged barcode lookup needs an internet connection. Live scanning and speech require compatible browser APIs and device permissions. Use typed entry wherever those APIs are absent.
 
+## Calculators
+
+Open **Calculators** from the header for adult BMI, Mifflin–St Jeor resting energy, estimated maintenance, adjustable cut and bulk scenarios, and macro grams from a calorie split. Estimates are independent of diary goals.
+
 ## Feature coverage
 
 Momentum is working toward the features described in the [MyFitnessPal plan comparison](https://support.myfitnesspal.com/hc/en-us/articles/34889191368077-The-difference-between-Free-Premium-and-Premium) and its [Premium feature guide](https://support.myfitnesspal.com/hc/en-us/articles/360032625951-MyFitnessPal-Premium-features).
 
 | Area | Working in Momentum | Still open |
 | --- | --- | --- |
-| Food logging | Search, typed barcode, compatible live barcode camera and photo scanning, spoken-name search, edit/delete, quick add, recent foods, My Foods, timestamps, and batch logging | Meal identification from photos, voice quantity recognition, broader cross-browser scanning |
-| Diary and goals | Daily calories and macros, per-meal macros, water, notes, copy food to another date, gram or percentage targets, weekday and meal calorie goals, copy to multiple dates, seven-day nutrition summary, fasting timer and history | Custom meal names, micronutrients, net carbs |
-| Meals and recipes | Save logged foods as meals or recipes, reuse meals, edit ingredient portions and batch yield | Recipe import and discovery, meal plans, grocery lists, dietary preferences |
-| Data and progress | Local storage, food CSV, JSON backup and restore | Automatic Drive sync, exercise and measurements, history reports, data sharing and partner integrations |
+| Food logging | Search, typed barcode, compatible live barcode camera and photo scanning, spoken multi-food suggestions with explicit gram, ounce, or serving amounts, edit/delete, quick add, recent foods, My Foods, timestamps, and batch logging | Meal identification from photos, broader natural-language quantity parsing and physical-device camera validation |
+| Diary and goals | Daily calories and macros, per-meal macros, water, notes, copy food to another date, gram or percentage targets, weekday and meal calorie goals, copy to multiple dates, seven-day nutrition summary, fasting history, nutrient breakdown with contributors, exercise and measurements | Custom meal names, nutrient targets, net carbs, integrations |
+| Meals and recipes | Save logged foods as meals or recipes, reuse meals, edit ingredient portions and batch yield, import complete Recipe JSON-LD nutrition, schedule meals and generate shopping quantities | Recipe URL import and discovery, automated meal plans, dietary preferences |
+| Data and progress | Local storage, food CSV, JSON backup and restore | Automatic Drive sync, richer progress reports, diary sharing and partner integrations |
 
 ## Design references
 
@@ -53,7 +59,7 @@ The current design uses olive ink, warm paper, and citron. The landing page incl
 
 ## Nutrition sources
 
-The searchable catalog includes 7,793 USDA SR Legacy foods, 5,431 [USDA FNDDS 2021–23 survey foods](https://fdc.nal.usda.gov/download-datasets/), and 236 restaurant items. Run `python build_catalog.py` for SR Legacy and `python build_catalog.py --survey` for FNDDS. Barcode results come from [Open Food Facts](https://openfoodfacts.github.io/documentation/docs/Product-Opener/api/) under ODbL. Verify packaged foods against the product label. Default goals are editable placeholders.
+The searchable catalog includes 7,793 USDA SR Legacy foods, 5,431 [USDA FNDDS 2021–23 survey foods](https://fdc.nal.usda.gov/download-datasets/), 374 USDA Foundation Foods, and 236 restaurant items. Run `python build_catalog.py` for SR Legacy and `python build_catalog.py --survey` for FNDDS. Use the same builder with `--foundation` for the October 2026 USDA Foundation release. Barcode results come from [Open Food Facts](https://openfoodfacts.github.io/documentation/docs/Product-Opener/api/) under ODbL. Verify packaged foods against the product label. Default goals are editable placeholders.
 
 
 The restaurant catalog includes complete rows extracted from official nutrition PDFs for [McDonald's India (North & East)](https://mcdindia.com/wp-content/uploads/2025/12/product-nutritional-information-bookletpdf.pdf), [Burger King India (2022)](https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf), and [Taco Bell India](https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf). Values are per published serving and apply to the listed market. Results link to their source PDF page. With PyMuPDF installed, run python build_restaurant_catalog.py PATH_TO_PDFS to rebuild the catalog.
@@ -67,8 +73,13 @@ The source selector can restrict a search to a national database or restaurant m
 | Australia AUSNUT | 3,735 |
 | France ANSES Ciqual | 3,315 |
 | UK CoFID | 2,852 |
-| USDA records beyond the existing catalog | 366 |
+| USDA records beyond the existing catalog | 55 |
 
 Canadian data comes from [Health Canada](https://open.canada.ca/data/en/dataset/1b6139bd-ed7e-4043-bc28-ff00e10f3109) under the Open Government Licence – Canada. The other tables are adapted from Peter Carter’s [Food Info Harmonized Food Composition Dataset v1](https://doi.org/10.5281/zenodo.21527348), CC BY 4.0. The importer selects energy and macros, converts published kJ to kcal when needed, removes USDA IDs already bundled, and preserves database attribution. Values are per 100 g and national carbohydrate definitions can differ.
 
 To rebuild, place the Food Info ZIP as `harmonized.zip` and the Canadian archive as `cnf2026.zip` in a folder and pass it to `python build_international_catalog.py`.
+The diary's nutrient breakdown distinguishes missing values from measured zeroes. Exercise calories are shown separately from food goals. Published recipe imports use structured per-serving nutrition and do not infer ingredient quantities.
+
+The barcode fallback bundles [ZXing JS 0.23.0](https://www.npmjs.com/package/@zxing/library/v/0.23.0), under [Apache 2.0](vendor/zxing-LICENSE.txt). Camera access still depends on browser permissions and a secure origin.
+
+Feature design references include [Cronometer’s daily nutrient report](https://support.cronometer.com/hc/en-us/articles/32689033683220-Mobile-Daily-Report) for nutrient contributors and [MacroFactor’s food timeline](https://macrofactor.com/timeline-based-food-logger/) for reviewing a batch before logging.
