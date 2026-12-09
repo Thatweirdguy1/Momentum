@@ -19,6 +19,8 @@ let libraryOnly = false;
 const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 let speech;
 let cameraSession;
+let searchTimer;
+let catalogCache;
 const number = n => Number(n.toFixed(1)).toLocaleString();
 const date = d => [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-');
 $('day').value = date(new Date());
@@ -171,6 +173,8 @@ function fill(row = {}) {
   const fields = $('entry').elements;
   for (const k of ['name', ...keys]) fields.namedItem(k).value = row[k] ?? (k === 'name' ? '' : 0);
   fields.amount.value = row.amount ?? 1;
+  $('portion-measure').value = 'portion';
+  $('portion-measure').parentNode.hidden = !gramsPerPortion();
   fields.time.value = editing ? row.time ?? '' : '';
   fields.favorite.checked = false;
   $('portion-label').firstChild.textContent = 'Portions (' + (row.unit ?? 'serving') + ')';
@@ -186,18 +190,68 @@ function fill(row = {}) {
   }
   $('remove').hidden = !editing;
   $('queue-food').hidden = !!editing;
+  updatePortion();
   renderBatch();
 }
+function gramsPerPortion() {
+  const grams = Number(/^(\d+(?:\.\d+)?) g$/.exec(origin?.unit)?.[1]);
+  return grams > 0 ? grams : 0;
+}
+function portionAmount() {
+  const value = $('entry').elements.amount.valueAsNumber;
+  return value / ($('portion-measure').value === 'grams' ? gramsPerPortion() : 1);
+}
+function updatePortion() {
+  const grams = $('portion-measure').value === 'grams';
+  const unit = origin?.unit ?? 'serving';
+  $('portion-label').firstChild.textContent = grams ? 'Amount eaten (g)' : 'Portions (' + unit + ')';
+  const field = $('entry').elements.amount;
+  field.min = grams ? gramsPerPortion() * .01 : .01;
+  field.max = grams ? gramsPerPortion() * 1000 : 1000;
+  const calories = portionAmount() * $('entry').elements.namedItem('kcal').valueAsNumber;
+  $('portion-total').textContent = Number.isFinite(calories) && calories >= 0 ? number(calories) + ' kcal at this amount' : '';
+}
+$('portion-measure').onchange = () => {
+  const field = $('entry').elements.amount;
+  if (Number.isFinite(field.valueAsNumber)) field.value = +(
+    $('portion-measure').value === 'grams' ? field.valueAsNumber * gramsPerPortion() : field.valueAsNumber / gramsPerPortion()
+  ).toFixed(8);
+  updatePortion();
+};
+$('entry').addEventListener('input', updatePortion);
 function showResults(rows) {
-  $('results').replaceChildren(...rows.map(row => button(row.name + ' · ' + number(row.kcal) + ' kcal / ' + row.unit +
-    (row.source?.includes('FNDDS') ? ' · USDA survey' :
-      row.source?.includes('Food Info') || row.source?.includes('Health Canada') ? ' · ' + row.source.split(' via ')[0] : ''), () => {
-    fill(row);
-    $('entry').elements.amount.focus();
-  }, 'food')));
-  if (!rows.length) $('results').textContent = 'No matches. Try another term or Quick add.';
+  $('search-status').textContent = rows.length ?
+    'Showing ' + rows.length + (rows.length === 1 ? ' match' : ' matches') :
+    'No matches. Try a shorter name, pick another source, or use Quick add.';
+  $('results').replaceChildren(...rows.map((row, index) => {
+    const item = button('', () => {
+      $('results').hidden = true;
+      $('search-status').hidden = true;
+      $('back-results').hidden = false;
+      $('query').blur();
+      fill(row);
+      $('entry').elements.amount.focus();
+    }, 'food search-result');
+    const badge = document.createElement('span');
+    badge.className = 'result-icon';
+    badge.textContent = row.source?.includes('nutrition sheet') ? '▤' : '◈';
+    badge.setAttribute('aria-hidden','true');
+    const body = document.createElement('span');
+    const name = document.createElement('strong');
+    name.textContent = row.name;
+    const source = document.createElement('small');
+    source.textContent = row.unit + ' · ' + (row.source ?? 'Manual entry');
+    body.append(name,source);
+    const energy = document.createElement('span');
+    energy.className = 'result-energy';
+    energy.textContent = number(row.kcal) + ' kcal';
+    item.append(badge, body, energy);
+    item.style.setProperty('--row', Math.min(index, 7));
+    return item;
+  }));
 }
 function setMode(value) {
+  clearTimeout(searchTimer);
   request?.abort();
   speech?.abort();
   stopCamera();
@@ -206,10 +260,13 @@ function setMode(value) {
   $('scan-label').hidden = mode !== 'barcode' || !window.BarcodeDetector;
   $('camera').hidden = $('scan-label').hidden || !navigator.mediaDevices?.getUserMedia;
   $('results').replaceChildren();
+  $('search-status').textContent = '';
+  showResultList();
   $('entry').hidden = true;
   $('lookup').hidden = !['search','barcode'].includes(mode);
   $('catalog-field').hidden = mode !== 'search';
   $('query').value = '';
+  $('query').placeholder = mode === 'barcode' ? 'Enter 8–14 digits' : 'Try banana, paneer, or Burger King';
   $('query').inputMode = mode === 'barcode' ? 'numeric' : 'search';
   $('query').pattern = mode === 'barcode' ? '[0-9]{8,14}' : '.+';
   $('query-label').textContent = mode === 'barcode' ? 'Enter package barcode' : 'Search foods by name';
@@ -218,7 +275,7 @@ function setMode(value) {
   if (mode === 'library') showLibrary();
   if (mode === 'favorites') {
     showResults(state.favorites ?? []);
-    if (!state.favorites?.length) $('results').textContent = 'Choose Keep in My Foods when saving something you log often.';
+    if (!state.favorites?.length) $('search-status').textContent = 'Use Keep in My Foods to save foods you log often.';
     for (const [index, result] of [...$('results').querySelectorAll('button')].entries()) {
       const food = state.favorites[index];
       const remove = button('Remove from My Foods', () => {
@@ -237,8 +294,20 @@ function setMode(value) {
       return true;
     }).slice(0, 25));
   }
+  if (mode === 'search') $('search-status').textContent = 'Search foods, packaged products, and restaurant menus.';
   renderBatch();
 }
+function showResultList() {
+  $('results').hidden = false;
+  $('search-status').hidden = false;
+  $('back-results').hidden = true;
+}
+$('back-results').onclick = () => {
+  $('entry').hidden = true;
+  showResultList();
+  renderBatch();
+  $('results').querySelector('button')?.focus();
+};
 function open(meal, row, onlyLibrary = false) {
   libraryOnly = onlyLibrary;
   batch = [];
@@ -254,8 +323,44 @@ function open(meal, row, onlyLibrary = false) {
   $('library-toggle').hidden = !!row;
   setMode(row ? 'manual' : libraryOnly ? 'library' : 'search');
   if (row) fill(row);
-  $('editor').showModal();
+  const route = libraryOnly ? '#food-library' : '#save-food';
+  if (location.hash !== route) history.pushState({foodPage:true}, '', route);
+  showFoodPage();
 }
+function foodPageOpen() { return !$('editor').hidden; }
+function showFoodPage() {
+  $('top').hidden = true;
+  $('diary').hidden = true;
+  $('editor').hidden = false;
+  window.scrollTo({top:0, behavior:'instant'});
+  $('editor-title').focus();
+}
+function hideFoodPage() {
+  if (!foodPageOpen()) return;
+  clearTimeout(searchTimer);
+  request?.abort();
+  speech?.abort();
+  stopCamera();
+  $('editor').hidden = true;
+  $('top').hidden = false;
+  $('diary').hidden = false;
+}
+function routeFoodPage() {
+  if (['#save-food','#food-library'].includes(location.hash)) {
+    if (!foodPageOpen()) open('Breakfast', undefined, location.hash === '#food-library');
+  } else {
+    hideFoodPage();
+    if (location.hash === '#diary') $('diary').scrollIntoView();
+  }
+}
+function closeFoodPage() {
+  history.replaceState(null, '', '#diary');
+  routeFoodPage();
+  $('open-food').focus({preventScroll:true});
+}
+$('back-diary').onclick = event => { event.preventDefault(); closeFoodPage(); };
+window.addEventListener('hashchange', routeFoodPage);
+window.addEventListener('pagehide', stopCamera);
 $('open-food').onclick = () => {
   const hour = new Date().getHours();
   open(mainMeals[hour < 11 ? 0 : hour < 16 ? 1 : 2]);
@@ -311,7 +416,7 @@ templateForm.onsubmit = e => {
   const library = state.library ?? [];
   if (save({...state, library:editingTemplate ? library.map(saved => saved.id === editingTemplate ? item : saved) : [...library, item]})) {
     $('template').close();
-    if ($('editor').open && mode === 'library') {
+    if (foodPageOpen() && mode === 'library') {
       if (libraryOnly) batch = [];
       $('entry').hidden = true;
       showLibrary();
@@ -400,7 +505,6 @@ function showLibrary() {
     list.append(row);
   }
 }
-$('editor').onclose = () => { request?.abort(); speech?.abort(); stopCamera(); };
 function stopCamera() {
   cameraSession?.stream?.getTracks().forEach(track => track.stop());
   cameraSession = undefined;
@@ -448,7 +552,7 @@ $('voice').onclick = () => {
     if (event.error !== 'aborted') $('results').textContent = 'Speech unavailable. Type a food name to search.';
   };
   speech.onresult = event => {
-    if (mode !== 'search' || !$('editor').open) return;
+    if (mode !== 'search' || !foodPageOpen()) return;
     $('query').value = event.results[0][0].transcript.trim().replace(/[.!?]$/, '');
     $('lookup').requestSubmit();
   };
@@ -466,26 +570,63 @@ $('scan').onchange = async event => {
     const bitmap = await createImageBitmap(file);
     try {
       const codes = await new BarcodeDetector().detect(bitmap);
-      if (mode !== 'barcode' || !$('editor').open) return;
+      if (mode !== 'barcode' || !foodPageOpen()) return;
       const code = codes.find(item => /^[0-9]{8,14}$/.test(item.rawValue));
       if (!code) throw Error();
       $('query').value = code.rawValue;
       $('lookup').requestSubmit();
     } finally { bitmap.close(); }
   } catch {
-    if (mode === 'barcode' && $('editor').open) results.textContent = 'No barcode read. Try a clearer photo or type the code.';
+    if (mode === 'barcode' && foodPageOpen()) results.textContent = 'No barcode read. Try a clearer photo or type the code.';
   }
 };
+const searchText = value => value.normalize('NFKD').replace(/\p{M}|[’']/gu, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+function foodCatalog() {
+  if (!catalogCache) {
+    const load = async path => {
+      const response = await fetch(path, {signal:AbortSignal.timeout(12000)});
+      if (!response.ok) throw Error();
+      return response.json();
+    };
+    catalogCache = Promise.allSettled(['restaurant-catalog.json','catalog.json','survey-catalog.json','international-catalog.json'].map(load))
+      .then(results => {
+        const foods = results.flatMap(result => result.status === 'fulfilled' ? result.value : []);
+        if (results.some(result => result.status === 'rejected')) catalogCache = undefined;
+        if (!foods.length) throw Error();
+        return foods.map(food => ({food, name:searchText(food.name)}));
+      });
+  }
+  return catalogCache;
+}
+function queueSearch() {
+  if (mode !== 'search') return;
+  clearTimeout(searchTimer);
+  request?.abort();
+  if ($('query').value.trim().length < 2) {
+    $('entry').hidden = true;
+    showResultList();
+    renderBatch();
+    $('results').replaceChildren();
+    $('search-status').textContent = 'Enter at least two characters.';
+    return;
+  }
+  searchTimer = setTimeout(() => $('lookup').requestSubmit(), 180);
+}
+$('query').addEventListener('input', queueSearch);
+$('catalog-filter').onchange = queueSearch;
 $('lookup').onsubmit = async e => {
   e.preventDefault();
+  clearTimeout(searchTimer);
   request?.abort();
   const controller = request = new AbortController();
   const query = $('query').value.trim();
   const sourceFilter = $('catalog-filter').value;
   if (!query) return;
   $('entry').hidden = true;
+  showResultList();
   renderBatch();
-  $('results').innerHTML = '<span role="status">Searching…</span><div class="skeleton"></div><div class="skeleton"></div>';
+  $('search-status').textContent = 'Searching…';
+  $('results').innerHTML = '<div class="skeleton"></div><div class="skeleton"></div>';
   const timeout = setTimeout(() => controller.abort('timeout'), 12000);
   try {
     let rows;
@@ -498,43 +639,42 @@ $('lookup').onsubmit = async e => {
         name:product.product_name, unit:'100 g', kcal:n['energy-kcal_100g'], protein:n.proteins_100g, carbs:n.carbohydrates_100g, fat:n.fat_100g, source:'Open Food Facts (ODbL)'
       }] : [];
     } else {
-      const load = async path => {
-        const response = await fetch(path, {signal:controller.signal});
-        if (!response.ok) throw Error();
-        return response.json();
+      const all = await foodCatalog();
+      const catalog = sourceFilter ? all.filter(row => row.food.source.includes(sourceFilter)) : all;
+      const phrases = query.split(/[,;\n]|\s+and\s+/i).map(searchText).filter(Boolean).slice(0, 8);
+      const matches = (phrase, limit) => {
+        if (!phrase) return [];
+        const terms = phrase.split(' ');
+        const score = name => name === phrase ? 0 : name.startsWith(phrase + ' ') ? 1 : name.includes(phrase) ? 2 : 3;
+        return catalog.filter(row => terms.every(term => row.name.includes(term)))
+          .sort((a,b) => score(a.name) - score(b.name) || a.name.length - b.name.length)
+          .slice(0, limit).map(row => row.food);
       };
-      const catalogs = await Promise.allSettled(['restaurant-catalog.json','catalog.json','survey-catalog.json','international-catalog.json'].map(load));
-      const all = catalogs.flatMap(result => result.status === 'fulfilled' ? result.value : []);
-      if (!all.length) throw Error();
-      const catalog = sourceFilter ? all.filter(row => row.source.includes(sourceFilter)) : all;
-      const phrases = query.toLowerCase().split(/[,;\n]|\s+and\s+/).map(value => value.trim()).filter(Boolean).slice(0, 8);
-      const matches = phrase => catalog.filter(row => phrase.split(/\s+/).every(term => row.name.toLowerCase().includes(term)));
-      const normalized = query.toLowerCase().replace(/[’']/g, '');
-      const direct = catalog.filter(row => normalized.split(/\s+/).every(term =>
-        row.name.toLowerCase().replace(/[’']/g, '').includes(term)
-      ));
-      rows = direct.slice(0, 30);
+      rows = matches(searchText(query), 30);
       if (!rows.length && phrases.length > 1) {
-        rows = [...new Set(phrases.flatMap(phrase => matches(phrase).slice(0, 5)))];
+        rows = [...new Set(phrases.flatMap(phrase => matches(phrase, 5)))];
       }
     }
     if (!controller.signal.aborted) showResults(rows);
   } catch {
-    if (!controller.signal.aborted || controller.signal.reason === 'timeout') $('results').textContent = 'Lookup unavailable. Try again or use Quick add.';
+    if ((!controller.signal.aborted || controller.signal.reason === 'timeout') && request === controller) {
+      $('results').replaceChildren();
+      $('search-status').textContent = 'Lookup unavailable. Try again or use Quick add.';
+    }
   } finally { clearTimeout(timeout); }
 };
 function readFood() {
   const form = new FormData($('entry'));
   const name = form.get('name').trim();
   if (!name || !$('day').value) { $('entry').elements.namedItem('name').focus(); return; }
-  const row = {id:editing || crypto.randomUUID(), day:$('day').value, meal:$('meal').value, name, amount:Number(form.get('amount')), unit:origin.unit ?? 'serving', source:origin.source ?? 'Manual entry', time:form.get('time')};
+  const row = {id:editing || crypto.randomUUID(), day:$('day').value, meal:$('meal').value, name, amount:portionAmount(), unit:origin.unit ?? 'serving', source:origin.source ?? 'Manual entry', time:form.get('time')};
   if (origin.sourceUrl) row.sourceUrl = origin.sourceUrl;
   for (const key of keys) row[key] = Number(form.get(key));
   return {...row, favorite:form.has('favorite')};
 }
 function renderBatch() {
   $('pending').hidden = !batch.length;
-  $('save-food').hidden = $('entry').hidden && !batch.length;
+  $('save-bar').hidden = $('entry').hidden && !batch.length;
   $('save-food').textContent = libraryOnly ? 'Save to library' : 'Save Food';
   $('pending-foods').replaceChildren(...batch.map((row, index) => {
     const item = document.createElement('li');
@@ -553,7 +693,7 @@ function saveFoods(rows) {
     return row;
   });
   const next = editing ? state.entries.map(row => row.id === editing ? entries[0] : row) : [...state.entries, ...entries];
-  if (save({...state, entries:next, favorites})) { $('editor').close(); notice('Saved to diary'); }
+  if (save({...state, entries:next, favorites})) { closeFoodPage(); notice('Saved to diary'); }
 }
 function saveLibraryFoods(rows) {
   if (batch.length) {
@@ -585,7 +725,7 @@ $('entry').onsubmit = e => {
   if (food) (libraryOnly ? saveLibraryFoods : saveFoods)([...batch, food]);
 };
 $('remove').onclick = () => {
-  if (confirm('Delete this diary entry?') && save({...state, entries:state.entries.filter(row => row.id !== editing)})) $('editor').close();
+  if (confirm('Delete this diary entry?') && save({...state, entries:state.entries.filter(row => row.id !== editing)})) closeFoodPage();
 };
 $('day').onchange = () => { if (!$('day').value) $('day').value = date(new Date()); render(); };
 for (const [id, delta] of [['previous', -1], ['next', 1]]) $(id).onclick = () => {
@@ -724,3 +864,4 @@ function updatePreview() {
 previewPortion.addEventListener('input', updatePreview);
 updatePreview();
 render();
+routeFoodPage();

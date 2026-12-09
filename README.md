@@ -17,7 +17,9 @@
 
 | Desktop diary | Mobile food search |
 | --- | --- |
-| ![Desktop diary with calorie ring and meal macro totals](docs/screenshots/diary.png) | ![Mobile food search over the diary](docs/screenshots/mobile-logging.png) |
+| ![Desktop diary with calorie ring and meal macro totals](docs/screenshots/diary.png) | ![Mobile food search with stacked result cards](docs/screenshots/mobile-logging.png) |
+
+![Full-page food search on desktop](docs/screenshots/search.png)
 
 ## Run locally
 
@@ -25,7 +27,7 @@
 python -m http.server 49183 --bind 127.0.0.1
 ```
 
-Open [localhost:49183](http://localhost:49183), or bookmark [the direct diary view](http://localhost:49183/#diary). Diary data stays in browser storage. Use **Goals & backup** to export before clearing browser data. Packaged barcode lookup needs an internet connection. Live scanning and speech require compatible browser APIs and device permissions. Use typed entry wherever those APIs are absent.
+Open [localhost:49183](http://localhost:49183), or bookmark [the direct diary view](http://localhost:49183/#diary). Open **Save Food** for the dedicated search page. Results update as you type, and weight-based foods accept grams or portions with a live calorie preview. Diary data stays in browser storage. Use **Goals & backup** to export before clearing browser data. Packaged barcode lookup needs an internet connection. Live scanning and speech require compatible browser APIs and device permissions. Use typed entry wherever those APIs are absent.
 
 ## Feature coverage
 
