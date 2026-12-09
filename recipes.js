@@ -26,7 +26,16 @@ function recipePhoto(recipe) {
   const url = new URL(recipe.image,location.href);
   if (url.origin === location.origin && /^[\w/.%-]+$/.test(recipe.image) && recipe.image.startsWith('assets/')) {
     photo.style.backgroundImage = 'url("' + url.href + '")';
-    if ([0,1,2].includes(recipe.imageTile)) {
+    const rows = recipe.imageRows===2 ? 2 : 4;
+    if (recipe.imageGrid===4 && Number.isInteger(recipe.imageTile) && recipe.imageTile>=0 && recipe.imageTile<4*rows) {
+      const x = recipe.imageTile % 4;
+      const y = Math.floor(recipe.imageTile / 4);
+      photo.style.backgroundSize = '400% ' + (rows * 100) + '%';
+      photo.style.backgroundPosition = (x * 100 / 3) + '% ' + (y * 100 / (rows - 1)) + '%';
+      photo.setAttribute('role','img');
+      photo.setAttribute('aria-label','AI-generated serving illustration for '+recipe.name);
+      photo.title = 'AI-generated serving illustration';
+    } else if ([0,1,2].includes(recipe.imageTile)) {
       photo.classList.add('recipe-tile');
       photo.style.backgroundPosition = (recipe.imageTile * 50) + '% center';
     }
@@ -237,8 +246,10 @@ loadJson('verified-recipes.json').then(recipes=>{
       'No source recipes match these filters.';
     $('verified-list').replaceChildren(...matches.map(recipe=>{
       const card = element('article',undefined,'verified-recipe');
+      const body = element('div');
+      if (recipe.image) card.append(recipePhoto(recipe));
       const approx = recipe.approximate ? 'About ' : '';
-      card.append(element('h3',recipe.name),element('p',recipe.source+' · '+recipe.serving),
+      body.append(element('h3',recipe.name),element('p',recipe.source+' · '+recipe.serving),
         element('p',approx+format.format(recipe.kcal)+' kcal · '+format.format(recipe.protein)+' g protein per serving'));
       const link = element('a','View original recipe');
       link.href=recipe.url;
@@ -268,7 +279,8 @@ loadJson('verified-recipes.json').then(recipes=>{
       };
       const actions=element('div',undefined,'line verified-actions');
       actions.append(link,save,status);
-      card.append(actions);
+      body.append(actions);
+      card.append(body);
       return card;
     }));
   }

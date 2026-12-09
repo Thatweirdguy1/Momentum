@@ -198,3 +198,149 @@ Tim Tam
 Arnott's
 Walkers
 Jacob's
+Fresca
+Fever-Tree
+Dr. Brown's
+A&W
+Canada Dry
+Sunkist
+Snapple
+V8
+Welch's
+V8 Energy
+Sting
+Celsius
+Bang Energy
+Rockstar
+Monster Ultra
+Vitaminwater
+BODYARMOR
+Liquid I.V.
+Pedialyte
+Ensure
+Glucerna
+Pediasure
+Premier Protein
+Quest
+Muscle Milk
+Isopure
+Dymatize
+Orgain
+Barebells
+RXBAR
+CLIF Bar
+KIND
+Nature Valley
+Goldfish
+Cheez-It
+Chex Mix
+Combos
+Bugles
+Snyder's of Hanover
+Utz
+Kettle Brand
+Cape Cod
+SunChips
+Popchips
+PopCorners
+Smartfood
+ACT II
+Angie's BOOMCHICKAPOP
+Wonderful Pistachios
+Blue Diamond
+Planters
+Bikaji
+Balaji Wafers
+Bikano
+Sunfeast
+Too Yumm!
+Unibic
+Tata Sampann
+Kissan
+Veeba
+Bournville
+Galaxy
+Milky Way
+Butterfinger
+Baby Ruth
+Almond Joy
+Jolly Rancher
+Sour Patch Kids
+Trolli
+Starburst
+Werther's Original
+Ghirardelli
+Guylian
+Godiva
+Pepperidge Farm
+Keebler
+Nabisco
+Triscuit
+Wheat Thins
+Teddy Grahams
+Pop-Tarts
+Eggo
+Kodiak
+Bisquick
+Jif
+Skippy
+Smucker's
+Nutiva
+Laoganma
+Sriracha Huy Fong
+Hidden Valley
+Wish-Bone
+A.1.
+Sweet Baby Ray's
+Bertolli
+Rao's Homemade
+Vlasic
+Mt. Olive
+Bush's Best
+Green Giant
+Amy's Kitchen
+Lean Cuisine
+Stouffer's
+Hot Pockets
+Totino's
+DiGiorno
+Jack Link's
+Hillshire Farm
+Jimmy Dean
+Johnsonville
+Swanson
+Progresso
+Pacific Foods
+Tillamook
+Oikos
+Siggi's
+Noosa
+Silk
+Oatly
+Planet Oat
+Horizon Organic
+Lactaid
+Carnation
+Coffee mate
+International Delight
+Land O'Lakes
+Kerrygold
+Cabot
+Breyers
+Blue Bell
+Talenti
+Turkey Hill
+Jell-O
+Dole
+Dabur
+Real Fruit Power
+Paper Boat
+Appy Fizz
+B Natural
+Kinley
+Limca
+Bovonto
+Tata Tea
+Myprotein
+Optimum Nutrition
+fairlife

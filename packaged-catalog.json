@@ -341,5 +341,77 @@
     "protein": 0,
     "carbs": 0,
     "fat": 0
+  },
+  {
+    "name": "Bournville · Cadbury Classic Dark Chocolate (GB)",
+    "brand": "Bournville",
+    "market": "GB",
+    "unit": "100 g",
+    "kcal": 525,
+    "protein": 4.3,
+    "carbs": 60,
+    "fat": 28,
+    "source": "Packaged label · Manufacturer label",
+    "sourceUrl": "https://www.cadbury.co.uk/products/cadbury-bournville-classic-dark-chocolate-bar-100g/"
+  },
+  {
+    "name": "Bovonto · Kalimark Grape Soda (IN)",
+    "brand": "Bovonto",
+    "market": "IN",
+    "unit": "100 ml",
+    "kcal": 64,
+    "protein": 0,
+    "carbs": 16,
+    "fat": 0,
+    "source": "Packaged label · FatSecret India product listing",
+    "sourceUrl": "https://www.fatsecret.co.in/calories-nutrition/kalimark/bovonto/100ml"
+  },
+  {
+    "name": "Monster Ultra · Zero Ultra Energy Drink (US)",
+    "brand": "Monster Ultra",
+    "market": "US",
+    "unit": "16 fl oz (1 can)",
+    "kcal": 10,
+    "protein": 0,
+    "carbs": 6,
+    "fat": 0,
+    "source": "Packaged label · Target package-label transcription",
+    "sourceUrl": "https://www.target.com/p/-/A-14940501"
+  },
+  {
+    "name": "Sriracha Huy Fong · Tuong Ot Hot Chili Sauce (US)",
+    "brand": "Sriracha Huy Fong",
+    "market": "US",
+    "unit": "100 g",
+    "kcal": 79,
+    "protein": 1.86,
+    "carbs": 15.9,
+    "fat": 0.9,
+    "source": "Packaged label · USDA FoodData Central SR Legacy",
+    "sourceUrl": "https://fdc.nal.usda.gov/food-details/171188/nutrients"
+  },
+  {
+    "name": "Almond Joy · Coconut and Almond Chocolate Candy Bar (US)",
+    "brand": "Almond Joy",
+    "market": "US",
+    "unit": "45 g (1 package)",
+    "kcal": 230,
+    "protein": 2,
+    "carbs": 27,
+    "fat": 13,
+    "source": "Packaged label · Manufacturer label",
+    "sourceUrl": "https://www.hersheyland.com/products/almond-joy-coconut-and-almond-chocolate-candy-bar-1-61-oz.html/1000"
+  },
+  {
+    "name": "A.1. · Original Steak Sauce (US)",
+    "brand": "A.1.",
+    "market": "US",
+    "unit": "17 g (1 tbsp)",
+    "kcal": 15,
+    "protein": 0,
+    "carbs": 3,
+    "fat": 0,
+    "source": "Packaged label · Manufacturer label",
+    "sourceUrl": "https://www.kraftheinz.com/a1/products/00054400000054-original-steak-sauce"
   }
 ]

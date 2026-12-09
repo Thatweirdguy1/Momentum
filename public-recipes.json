@@ -351,7 +351,10 @@
       "Dice the onion and tomatoes and mince the garlic. Cook the onion in the oil over medium heat until soft, about 5 minutes. Add garlic and cumin and stir for 30 seconds.",
       "Add tomatoes and cook 8–10 minutes until they break down. Add the beans and simmer for 5 minutes, crushing a spoonful against the pan to thicken the sauce.",
       "Warm the quinoa and spoon over the curry. Finish with all the yoghurt."
-    ]
+    ],
+    "image": "assets/rajma-recipe-photos.png",
+    "imageGrid": 4,
+    "imageTile": 0
   },
   {
     "id": "rajma-edamame-salad",
@@ -405,7 +408,10 @@
     "steps": [
       "Cook shelled edamame according to its packet. Drain and let it cool while you dice the cucumber, pepper and onion.",
       "Whisk lemon juice with cumin. Toss both beans with the vegetables and dressing. Serve immediately or chill until serving."
-    ]
+    ],
+    "image": "assets/rajma-recipe-photos.png",
+    "imageGrid": 4,
+    "imageTile": 1
   },
   {
     "id": "rajma-roasted-chaat",
@@ -465,6 +471,9 @@
       "Toss bite-size cauliflower florets with oil and half the cumin. Roast at 220°C for 22–28 minutes, turning halfway, until browned and tender.",
       "Warm the drained beans with the remaining cumin and a splash of water. Dice the onion and tomato.",
       "Stir lemon juice into the yoghurt. Top with the beans, roasted cauliflower, onion and tomato."
-    ]
+    ],
+    "image": "assets/rajma-recipe-photos.png",
+    "imageGrid": 4,
+    "imageTile": 2
   }
 ]

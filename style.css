@@ -100,3 +100,4 @@ header nav a{padding:10px;color:inherit}
 .recipe-ingredient{padding:8px 0;border-bottom:1px solid var(--line)}#add-template-ingredient{margin-top:10px}#ingredient-picker{padding:12px;background:#262b1d;border:1px solid var(--line);border-radius:8px;margin-block:10px}#ingredient-matches{max-height:250px;overflow:auto}
 .verified-recipe{padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);margin-block:8px}.verified-recipe h3{margin:0}.verified-actions{flex-wrap:wrap;margin-top:8px}.verified-actions a{display:inline-flex;align-items:center;min-height:44px}.verified-actions button{font-size:.85rem}.recipe-explore input{width:100%;min-width:0}
 .recipe-card.no-photo{grid-template-columns:1fr}
+.verified-recipe:has(.recipe-photo){display:grid;grid-template-columns:clamp(76px,22%,130px) minmax(0,1fr);gap:12px;align-items:start}.verified-recipe .recipe-photo{border-radius:8px}

@@ -31,6 +31,16 @@ function notice(message) {
   noticeTimer = setTimeout(() => $('notice').textContent = '', 3800);
 }
 function save(next) {
+  if (next.daily && next.daily === state.daily && next.entries !== state.entries) {
+    const before = new Set(state.entries);
+    const after = new Set(next.entries);
+    const changed = [...state.entries.filter(row=>!after.has(row)), ...next.entries.filter(row=>!before.has(row))];
+    const dates = new Set(changed.map(row=>row.day).filter(day=>next.daily[day]?.completed === true));
+    if (dates.size) {
+      next = {...next, daily:{...next.daily}};
+      for (const day of dates) next.daily[day] = {...next.daily[day], completed:false};
+    }
+  }
   try { localStorage.setItem(storageKey, JSON.stringify(next)); }
   catch { notice('Could not save. Your previous diary is intact.'); return false; }
   state = next;
@@ -42,6 +52,10 @@ function render() {
   const entries = state.entries.filter(row => row.day === $('day').value);
   renderNutrients(entries);
   const log = state.daily?.[$('day').value];
+  const completed = log?.completed === true && entries.length > 0;
+  $('finish-diary').textContent = completed ? 'Reopen diary' : 'Complete diary';
+  $('finish-diary').disabled = !completed && (!entries.length || $('day').value > date(new Date()));
+  $('diary-completion').textContent = completed ? 'Diary complete. Editing food reopens this date.' : '';
   const water = log?.water ?? [];
   $('water-total').textContent = number(water.reduce((total, ml) => total + ml, 0)) + ' mL logged';
   $('undo-water').disabled = !water.length;
@@ -344,7 +358,8 @@ function renderHistory() {
   $('week-history').replaceChildren(...week.map(({day, foods, totals}) => {
     const item = document.createElement('li');
     item.textContent = day.toLocaleDateString(undefined, {weekday:'short', month:'short', day:'numeric'}) +
-      ' · ' + (foods.length ? number(totals[0]) + ' kcal' : 'No entries');
+      ' · ' + (foods.length ? number(totals[0]) + ' kcal' : 'No entries') +
+      (foods.length && state.daily?.[date(day)]?.completed === true ? ' · Complete' : '');
     return item;
   }));
   renderFastStatus();
@@ -871,6 +886,12 @@ function updateDay(changes) {
   const day = $('day').value;
   return save({...state, daily:{...state.daily, [day]:{...state.daily?.[day], ...changes}}});
 }
+$('finish-diary').onclick = () => {
+  const day = $('day').value;
+  const completed = state.daily?.[day]?.completed === true;
+  if ($('finish-diary').disabled) return;
+  if (updateDay({completed:!completed})) notice(completed ? 'Diary reopened' : 'Diary complete');
+};
 $('water-form').onsubmit = event => {
   event.preventDefault();
   const water = state.daily?.[$('day').value]?.water ?? [];
@@ -1492,6 +1513,7 @@ $('restore').onchange = async e => {
         (backup.fasts !== undefined && (!Array.isArray(backup.fasts) || !backup.fasts.every(fast =>
           fast && validTimestamp(fast.start) && validTimestamp(fast.end) && fast.end >= fast.start)))) throw Error();
     if (!datedRecords(backup.daily, log => log && typeof log === 'object' && !Array.isArray(log) &&
+          (log.completed === undefined || typeof log.completed === 'boolean') &&
           (log.note === undefined || typeof log.note === 'string' && log.note.length <= 2000) &&
           (log.water === undefined || Array.isArray(log.water) && log.water.every(ml => Number.isInteger(ml) && numeric(ml,1,10000))) &&
           (log.shoppingChecked === undefined || Array.isArray(log.shoppingChecked) &&

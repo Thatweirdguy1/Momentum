@@ -11,7 +11,7 @@ CATALOGS = ("packaged-catalog", "packaged-usda-catalog", "packaged-off-catalog")
 def run():
     brands = (ROOT / "docs/sources/packaged-brands.txt").read_text(encoding="utf-8-sig").splitlines()
     catalogs = [json.loads((ROOT / (source + ".json")).read_text(encoding="utf-8")) for source in CATALOGS]
-    assert len(brands) == len(set(brands)) == 200
+    assert len(brands) == len(set(brands)) and len(brands) >= 200
     for catalog in catalogs:
         for row in catalog:
             assert row["source"].startswith("Packaged label")

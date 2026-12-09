@@ -53,7 +53,8 @@ for title, body in re.findall(r"^## ([^\n]+)\n(.*?)(?=^## |\Z)", source, re.M | 
     recipes.append(dict(id="rajma-" + re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-"),
         name=title, description="From the Vegetarian Rajma Collection. One serving includes the full plate, sides and sauce.",
         category="Rajma", diet="vegetarian", meal=meal, activeMinutes=int(time.split()[0]),
-        time=time, servings=1, ingredients=ingredients, steps=steps, nutritionNote=note))
+        time=time, servings=1, ingredients=ingredients, steps=steps, nutritionNote=note,
+        image="assets/rajma-recipe-photos.png", imageGrid=4, imageTile=len(recipes)+3))
     print(title, *original)
 
 assert len(recipes) == 13

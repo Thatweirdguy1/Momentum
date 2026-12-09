@@ -25,6 +25,8 @@ ALTERNATES = {
     "Yili": ["伊利"], "Want Want": ["旺旺"],
 }
 PRODUCT_CHECKS = {
+    "A.1.": r"steak|sauce|marinade",
+    "Almond Joy": r"^(?!.*\bmounds\b).*(almond|coconut)",
     "ABC": r"soy|soja|kecap|sambal|chili|chilli|sauce|sardine",
     "Bourbon": r"\balfort\b|\bblanchul\b|\belise\b|\broanne\b|\blumonde\b|アルフォート",
     "Bounty": r"coconut|chocolat|miniatures|bounty",
@@ -35,6 +37,7 @@ PRODUCT_CHECKS = {
     "Pepsi": r"pepsi|\bcola\b",
     "Pure Life": r"water|eau|agua|wasser",
     "Simply": r"lemon|lime|juice|cranberry|fruit|orange|punch|apple|cider|limon|smoothie",
+    "Jolly Rancher": r"^(?!.*\b(?:c4|energy)\b)",
     "Tim Tam": r"tim\s*tam",
 }
 

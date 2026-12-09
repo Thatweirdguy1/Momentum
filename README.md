@@ -10,7 +10,7 @@
 
 | | |
 | --- | --- |
-| **Find foods** | Search foods, restaurant menus, and packaged products across 200 requested brands. Enter a packaged barcode, reuse recent foods, or enter calories and macros directly. |
+| **Find foods** | Search foods, restaurant menus, and packaged products across 346 brands. Enter a packaged barcode, reuse recent foods, or enter calories and macros directly. |
 | **Log your day** | Use one Log Food button for breakfast, lunch, dinner, and one Snacks section. Track meal macros, water, and notes, or copy foods to another date. |
 | **Save what you cook** | Build foods, meals, and recipes directly in the library without logging them. Reuse meals or scale a recipe by servings. |
 | **Keep your data** | Export food entries as CSV, or export and restore a complete JSON backup including saved meals and recipes. |
@@ -44,7 +44,7 @@ Momentum is working toward the features described in the [MyFitnessPal plan comp
 | Area | Working in Momentum | Still open |
 | --- | --- | --- |
 | Food logging | Search, typed barcode, compatible live barcode camera and photo scanning, spoken multi-food suggestions with explicit gram, ounce, or serving amounts, edit/delete, quick add, recent foods, My Foods, timestamps, and batch logging | Meal identification from photos, broader natural-language quantity parsing and physical-device camera validation |
-| Diary and goals | Daily calories and macros, per-meal macros, water, notes, copy food to another date, gram or percentage targets, weekday and meal calorie goals, copy to multiple dates, seven-day nutrition summary, fasting history, nutrient breakdown with contributors, exercise and measurements | Expanded net-carb coverage, exercise-device integrations |
+| Diary and goals | Daily calories and macros, per-meal macros, water, notes, complete or reopen a diary date, copy food to another date, gram or percentage targets, weekday and meal calorie goals, copy to multiple dates, seven-day nutrition summary, fasting history, nutrient breakdown with contributors, exercise and measurements | Five-week completion projection, expanded net-carb coverage, exercise-device integrations |
 | Meals and recipes | Save logged foods as meals or recipes, reuse meals, edit ingredient portions and batch yield, import complete Recipe JSON-LD nutrition, schedule meals and generate shopping quantities | Recipe URL import and discovery, automated meal plans, dietary preferences |
 | Data and progress | Local storage, food CSV, JSON backup and restore | Automatic Drive sync, richer progress reports, diary sharing and partner integrations |
 
@@ -63,7 +63,7 @@ The current design uses olive ink, warm paper, and citron. The landing page incl
 
 ### Packaged foods
 
-Select **Packaged labels** in Log Food and search for a brand or product. The [200-brand coverage report](docs/sources/packaged-brand-coverage.csv) lists source counts and a linked example for each requested brand. Results show the market and serving basis where provided by the source. Compare the flavour, preparation, package and serving with your label. An item can appear in more than one source.
+Select **Packaged labels** in Log Food and search for a brand or product. The [coverage report](docs/sources/packaged-brand-coverage.csv) lists source counts and a linked example for all 346 audited brands. The catalog has 6,561 records, including new protein, dairy, beverage, pantry and snack brands. Results show the market and serving basis where provided by the source. Compare the flavour, preparation, package and serving with your label. An item can appear in more than one source.
 
 - [Direct product lookups](packaged-catalog.json) include manufacturers, public nutrition-label databases and identified secondary listings.
 - The [USDA branded selection](packaged-usda-catalog.json) comes from the October 2026 [FoodData Central Branded Foods JSON download](https://fdc.nal.usda.gov/download-datasets/). These rows use the published label serving. To rebuild, install `ijson` and run `python build_packaged_usda_catalog.py PATH_TO_BRANDED_JSON_ZIP`.
@@ -125,11 +125,13 @@ In Goals & backup, rename any of the four meal slots while keeping existing food
 
 Quick Log adds the displayed default portion directly from search results. The diary can copy one meal to another date or meal, and scheduled meals can be logged with their planned quantities. In Goals & backup, choose a dashboard focused on macros, heart nutrients, or carb nutrients. Nutrition reports include a net-carbohydrate estimate for comparable USDA entries with fiber data and show coverage for partial totals.
 
+Use **Complete diary** below the meal sections to mark a logged day as complete. Completed dates appear in the seven-day nutrition history and persist in JSON backups. Select **Reopen diary** to undo completion, or add, edit or delete food to reopen the date automatically.
+
 In Food library, search saved meals and recipes by name or ingredient. Download a single meal or recipe as a Momentum JSON file, or import one and review it before adding it to your library. Shared files contain the recipe and its nutrition, without diary history or timestamps. The seven-day shopping list supports checkboxes, extra items, and downloadable text.
 
 ## Momentum Recipes
 
-[Momentum Recipes](recipes.html) is the public collection. Visitors can browse it without an account and save recipes to their own browser library. The current collection includes six recipes, such as overnight oats, a tofu and edamame bowl, and a lemon tuna and chickpea salad. Images are illustrative and nutrition is calculated from the USDA ingredients listed.
+[Momentum Recipes](recipes.html) is the public collection. Visitors can browse 22 pictured Momentum recipes and eight pictured source recipes without an account. The Rajma and source-recipe images are AI-generated serving illustrations. Food quantities and nutrition come from the listed ingredients or the linked publisher.
 
 To post as the owner, [edit the public recipe collection on GitHub](https://github.com/Thatweirdguy1/Momentum/edit/main/public-recipes.json). Copy an existing recipe object and give it a new lowercase hyphenated ID. Include a name, category, prep time, number of servings, method, and ingredients with weights in grams and USDA FoodData Central IDs from catalog.json. Upload your image under assets/ and reference that path in image. Omit imageTile for an ordinary single photo. Commit the change to the branch your site serves. GitHub write access controls publishing. Readers can change their own saved copy without editing the public collection.
 
