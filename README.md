@@ -10,7 +10,7 @@
 
 | | |
 | --- | --- |
-| **Find foods** | Search 13,460 USDA and restaurant records, enter a packaged barcode, reuse recent foods, or enter calories and macros directly. |
+| **Find foods** | Search 29,721 searchable food and restaurant records, enter a packaged barcode, reuse recent foods, or enter calories and macros directly. |
 | **Log your day** | Use one Save Food button for breakfast, lunch, dinner, and one Snacks section. Track meal macros, water, and notes, or copy foods to another date. |
 | **Save what you cook** | Build foods, meals, and recipes directly in the library without logging them. Reuse meals or scale a recipe by servings. |
 | **Keep your data** | Export food entries as CSV, or export and restore a complete JSON backup including saved meals and recipes. |
@@ -34,7 +34,7 @@ Momentum is working toward the features described in the [MyFitnessPal plan comp
 | Area | Working in Momentum | Still open |
 | --- | --- | --- |
 | Food logging | Search, typed barcode, compatible live barcode camera and photo scanning, spoken-name search, edit/delete, quick add, recent foods, My Foods, timestamps, and batch logging | Meal identification from photos, voice quantity recognition, broader cross-browser scanning |
-| Diary and goals | Daily calories and macros, per-meal macros, water, notes, copy food to another date, adjustable gram targets | Multiple destination dates, custom meals and goals by weekday or meal, percentage goals, micronutrients, net carbs, fasting |
+| Diary and goals | Daily calories and macros, per-meal macros, water, notes, copy food to another date, gram or percentage targets, weekday and meal calorie goals, copy to multiple dates, seven-day nutrition summary, fasting timer and history | Custom meal names, micronutrients, net carbs |
 | Meals and recipes | Save logged foods as meals or recipes, reuse meals, edit ingredient portions and batch yield | Recipe import and discovery, meal plans, grocery lists, dietary preferences |
 | Data and progress | Local storage, food CSV, JSON backup and restore | Automatic Drive sync, exercise and measurements, history reports, data sharing and partner integrations |
 
@@ -55,3 +55,18 @@ The searchable catalog includes 7,793 USDA SR Legacy foods, 5,431 [USDA FNDDS 20
 
 
 The restaurant catalog includes complete rows extracted from official nutrition PDFs for [McDonald's India (North & East)](https://mcdindia.com/wp-content/uploads/2025/12/product-nutritional-information-bookletpdf.pdf), [Burger King India (2022)](https://d1rgpf387mknul.cloudfront.net/1663579454pdfBurgerKingNutritionAllergenChart190922pdf), and [Taco Bell India](https://www.tacobell.co.in/pub/media/pdf/nutritional-info-new.pdf). Values are per published serving and apply to the listed market. Results link to their source PDF page. With PyMuPDF installed, run python build_restaurant_catalog.py PATH_TO_PDFS to rebuild the catalog.
+### International reference data
+
+The source selector can restrict a search to a national database or restaurant menus.
+
+| Added source | Searchable records |
+| --- | ---: |
+| Health Canada Canadian Nutrient File 2026 | 5,993 |
+| Australia AUSNUT | 3,735 |
+| France ANSES Ciqual | 3,315 |
+| UK CoFID | 2,852 |
+| USDA records beyond the existing catalog | 366 |
+
+Canadian data comes from [Health Canada](https://open.canada.ca/data/en/dataset/1b6139bd-ed7e-4043-bc28-ff00e10f3109) under the Open Government Licence – Canada. The other tables are adapted from Peter Carter’s [Food Info Harmonized Food Composition Dataset v1](https://doi.org/10.5281/zenodo.21527348), CC BY 4.0. The importer selects energy and macros, converts published kJ to kcal when needed, removes USDA IDs already bundled, and preserves database attribution. Values are per 100 g and national carbohydrate definitions can differ.
+
+To rebuild, place the Food Info ZIP as `harmonized.zip` and the Canadian archive as `cnf2026.zip` in a folder and pass it to `python build_international_catalog.py`.
