@@ -113,8 +113,12 @@ In Food library, search saved meals and recipes by name or ingredient. Download 
 
 ## Momentum Recipes
 
-[Momentum Recipes](recipes.html) is the public collection. Visitors can browse it without an account and save recipes to their own browser library. The current collection includes overnight oats, a cumin chickpea bowl, and a lemon chicken bowl. Images are illustrative and nutrition is calculated from the USDA ingredients listed.
+[Momentum Recipes](recipes.html) is the public collection. Visitors can browse it without an account and save recipes to their own browser library. The current collection includes six recipes, such as overnight oats, a tofu and edamame bowl, and a lemon tuna and chickpea salad. Images are illustrative and nutrition is calculated from the USDA ingredients listed.
 
 To post as the owner, [edit the public recipe collection on GitHub](https://github.com/Thatweirdguy1/Momentum/edit/main/public-recipes.json). Copy an existing recipe object and give it a new lowercase hyphenated ID. Include a name, category, prep time, number of servings, method, and ingredients with weights in grams and USDA FoodData Central IDs from catalog.json. Upload your image under assets/ and reference that path in image. Omit imageTile for an ordinary single photo. Commit the change to the branch your site serves. GitHub write access controls publishing. Readers can change their own saved copy without editing the public collection.
 
 On Momentum Recipes, choose **Create your own recipe** to build a private recipe from catalog foods or custom ingredients. Review the serving yield and live nutrition per serving, and add optional cooking steps. Saved and shared recipes preserve the method. The button does not publish to the public collection or log a meal.
+
+Recipe finder filters can be combined by diet, meal, category, calories, minimum protein or fiber, maximum carbohydrates, active time, and preparation style. Vegetarian includes vegan recipes. Nutrition values are per serving and filters are browsing criteria. Public recipe editors can set diet, meal, activeMinutes, and tags alongside the existing recipe fields.
+
+The page also offers live, user-initiated lookup of the USDA MyPlate Kitchen collection through [MyPlate.food](https://myplate.food/recipes). Its search supports a calorie cap and opens the original recipe details. The site does not bulk-republish the third-party API feed. Good Food's lighter-meal and high-protein collections are linked as additional resources.

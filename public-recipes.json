@@ -9,15 +9,38 @@
     "image": "assets/momentum-recipe-photo.png",
     "imageTile": 0,
     "ingredients": [
-      {"fdcId":"173904","grams":40,"name":"Rolled oats"},
-      {"fdcId":"170894","grams":150,"name":"Plain Greek yogurt"},
-      {"fdcId":"173944","grams":90,"name":"Banana"},
-      {"fdcId":"171320","grams":1,"name":"Ground cinnamon"}
+      {
+        "fdcId": "173904",
+        "grams": 40,
+        "name": "Rolled oats"
+      },
+      {
+        "fdcId": "170894",
+        "grams": 150,
+        "name": "Plain Greek yogurt"
+      },
+      {
+        "fdcId": "173944",
+        "grams": 90,
+        "name": "Banana"
+      },
+      {
+        "fdcId": "171320",
+        "grams": 1,
+        "name": "Ground cinnamon"
+      }
     ],
     "steps": [
       "Stir the oats, yogurt, and cinnamon together. Add a splash of water for a looser texture.",
       "Cover and refrigerate overnight.",
       "Slice the banana over the oats just before serving."
+    ],
+    "diet": "vegetarian",
+    "meal": "Breakfast",
+    "activeMinutes": 5,
+    "tags": [
+      "Make ahead",
+      "No cook"
     ]
   },
   {
@@ -30,18 +53,52 @@
     "image": "assets/momentum-recipe-photo.png",
     "imageTile": 1,
     "ingredients": [
-      {"fdcId":"173801","grams":260,"name":"Cooked or canned chickpeas, drained and rinsed"},
-      {"fdcId":"168878","grams":240,"name":"Cooked white rice"},
-      {"fdcId":"168409","grams":120,"name":"Cucumber"},
-      {"fdcId":"170457","grams":120,"name":"Tomato"},
-      {"fdcId":"171413","grams":12,"name":"Olive oil"},
-      {"fdcId":"170923","grams":2,"name":"Cumin seeds"},
-      {"fdcId":"167747","grams":20,"name":"Lemon juice"}
+      {
+        "fdcId": "173801",
+        "grams": 260,
+        "name": "Cooked or canned chickpeas, drained and rinsed"
+      },
+      {
+        "fdcId": "168878",
+        "grams": 240,
+        "name": "Cooked white rice"
+      },
+      {
+        "fdcId": "168409",
+        "grams": 120,
+        "name": "Cucumber"
+      },
+      {
+        "fdcId": "170457",
+        "grams": 120,
+        "name": "Tomato"
+      },
+      {
+        "fdcId": "171413",
+        "grams": 12,
+        "name": "Olive oil"
+      },
+      {
+        "fdcId": "170923",
+        "grams": 2,
+        "name": "Cumin seeds"
+      },
+      {
+        "fdcId": "167747",
+        "grams": 20,
+        "name": "Lemon juice"
+      }
     ],
     "steps": [
       "Warm the oil in a pan. Stir in cumin until fragrant, then add the drained chickpeas and warm them through.",
       "Dice the tomato and slice the cucumber.",
       "Divide the rice and chickpeas between two bowls. Add the vegetables and finish with lemon juice."
+    ],
+    "diet": "vegan",
+    "meal": "Lunch",
+    "activeMinutes": 15,
+    "tags": [
+      "Meal prep"
     ]
   },
   {
@@ -54,16 +111,186 @@
     "image": "assets/momentum-recipe-photo.png",
     "imageTile": 2,
     "ingredients": [
-      {"fdcId":"171477","grams":280,"name":"Cooked chicken breast"},
-      {"fdcId":"168878","grams":240,"name":"Cooked white rice"},
-      {"fdcId":"169967","grams":240,"name":"Cooked broccoli"},
-      {"fdcId":"167747","grams":30,"name":"Lemon juice"},
-      {"fdcId":"171413","grams":14,"name":"Olive oil"}
+      {
+        "fdcId": "171477",
+        "grams": 280,
+        "name": "Cooked chicken breast"
+      },
+      {
+        "fdcId": "168878",
+        "grams": 240,
+        "name": "Cooked white rice"
+      },
+      {
+        "fdcId": "169967",
+        "grams": 240,
+        "name": "Cooked broccoli"
+      },
+      {
+        "fdcId": "167747",
+        "grams": 30,
+        "name": "Lemon juice"
+      },
+      {
+        "fdcId": "171413",
+        "grams": 14,
+        "name": "Olive oil"
+      }
     ],
     "steps": [
       "Whisk the lemon juice and olive oil together.",
       "Slice the cooked chicken and toss it with a little dressing. Warm the cooked ingredients if you prefer a hot bowl.",
       "Divide the rice, broccoli, and chicken between two bowls. Spoon over the remaining dressing."
+    ],
+    "diet": "non-veg",
+    "meal": "Dinner",
+    "activeMinutes": 15,
+    "tags": [
+      "Meal prep"
+    ]
+  },
+  {
+    "id": "tofu-edamame-bowl",
+    "name": "Tofu and edamame bowl",
+    "description": "Pan-browned tofu, green edamame, broccoli, and rice with lemon.",
+    "category": "Plant-based",
+    "diet": "vegan",
+    "meal": "Dinner",
+    "activeMinutes": 20,
+    "time": "20 min active",
+    "servings": 2,
+    "tags": [
+      "Meal prep"
+    ],
+    "image": "assets/momentum-protein-recipes.png",
+    "imageTile": 0,
+    "ingredients": [
+      {
+        "fdcId": "172475",
+        "grams": 340,
+        "name": "Firm tofu"
+      },
+      {
+        "fdcId": "168411",
+        "grams": 180,
+        "name": "Prepared shelled edamame"
+      },
+      {
+        "fdcId": "168878",
+        "grams": 200,
+        "name": "Cooked white rice"
+      },
+      {
+        "fdcId": "169967",
+        "grams": 200,
+        "name": "Cooked broccoli"
+      },
+      {
+        "fdcId": "171413",
+        "grams": 10,
+        "name": "Olive oil"
+      },
+      {
+        "fdcId": "167747",
+        "grams": 24,
+        "name": "Lemon juice"
+      }
+    ],
+    "steps": [
+      "Pat the tofu dry and cut it into cubes. Brown it in the oil, turning to colour several sides.",
+      "Warm the cooked rice, broccoli and prepared edamame. Divide between two bowls.",
+      "Top with tofu and finish with lemon juice."
+    ]
+  },
+  {
+    "id": "strawberry-cottage-cheese",
+    "name": "Strawberry cottage cheese bowl",
+    "description": "A quick bowl of cottage cheese, strawberries, and rolled oats.",
+    "category": "Breakfast",
+    "diet": "vegetarian",
+    "meal": "Breakfast",
+    "activeMinutes": 5,
+    "time": "5 min active",
+    "servings": 1,
+    "tags": [
+      "No cook"
+    ],
+    "image": "assets/momentum-protein-recipes.png",
+    "imageTile": 1,
+    "ingredients": [
+      {
+        "fdcId": "172182",
+        "grams": 220,
+        "name": "Low-fat cottage cheese"
+      },
+      {
+        "fdcId": "167762",
+        "grams": 140,
+        "name": "Strawberries"
+      },
+      {
+        "fdcId": "173904",
+        "grams": 25,
+        "name": "Rolled oats"
+      }
+    ],
+    "steps": [
+      "Spoon the cottage cheese into a bowl.",
+      "Slice the strawberries, add them to the bowl, and scatter the rolled oats on top."
+    ]
+  },
+  {
+    "id": "lemon-tuna-chickpea-salad",
+    "name": "Lemon tuna and chickpea salad",
+    "description": "A chilled salad with tuna, chickpeas, cucumber, and tomato.",
+    "category": "Fish",
+    "diet": "non-veg",
+    "meal": "Lunch",
+    "activeMinutes": 12,
+    "time": "12 min active",
+    "servings": 2,
+    "tags": [
+      "No cook",
+      "Meal prep"
+    ],
+    "image": "assets/momentum-protein-recipes.png",
+    "imageTile": 2,
+    "ingredients": [
+      {
+        "fdcId": "171986",
+        "grams": 220,
+        "name": "Canned light tuna in water, drained"
+      },
+      {
+        "fdcId": "173801",
+        "grams": 160,
+        "name": "Cooked chickpeas, rinsed and drained"
+      },
+      {
+        "fdcId": "168409",
+        "grams": 160,
+        "name": "Cucumber"
+      },
+      {
+        "fdcId": "170457",
+        "grams": 140,
+        "name": "Tomato"
+      },
+      {
+        "fdcId": "167747",
+        "grams": 30,
+        "name": "Lemon juice"
+      },
+      {
+        "fdcId": "171413",
+        "grams": 14,
+        "name": "Olive oil"
+      }
+    ],
+    "steps": [
+      "Drain the tuna and chickpeas. Dice the cucumber and tomato.",
+      "Whisk the lemon juice and olive oil. Toss with the vegetables and chickpeas, then fold in the tuna.",
+      "Divide into two portions."
     ]
   }
 ]

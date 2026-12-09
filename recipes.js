@@ -4,6 +4,7 @@ const $ = id => document.getElementById(id);
 const cards = $('recipe-cards');
 const search = $('recipe-search');
 const category = $('recipe-category');
+const options = $('recipe-options');
 const format = new Intl.NumberFormat(undefined,{maximumFractionDigits:1});
 const element = (tag,text,className) => {
   const node = document.createElement(tag);
@@ -39,10 +40,10 @@ function displayRecipe(recipe) {
   body.append(element('p',recipe.category+' · '+recipe.time),element('h2',recipe.name),element('p',recipe.description));
   const stats = element('ul',undefined,'recipe-stats');
   const names = ['kcal','g protein','g carbs','g fat'];
-  keys.forEach((key,index)=>{
-    const amount=recipe.rows.reduce((total,row)=>total+row[key]*row.amount,0)/recipe.servings;
-    stats.append(element('li',format.format(amount)+' '+names[index]));
-  });
+  keys.forEach((key,index)=>stats.append(element('li',format.format(recipe.nutrition[key])+' '+names[index])));
+  if (Number.isFinite(recipe.nutrition.fiber)) stats.append(element('li',format.format(recipe.nutrition.fiber)+' g fiber'));
+  const diet = {vegan:'Vegan',vegetarian:'Vegetarian','non-veg':'Non-veg'}[recipe.diet];
+  if (diet) stats.append(element('li',diet));
   body.append(stats,element('small','Estimated per serving · Makes '+recipe.servings));
   const details = element('details');
   details.append(element('summary','Ingredients and method'));
@@ -98,18 +99,89 @@ Promise.all([loadJson('public-recipes.json'),loadJson('catalog.json')]).then(([p
     });
     if (rows.length!==recipe.ingredients.length) return [];
     ids.add(recipe.id);
-    return [{...recipe,rows}];
+    const nutrition = Object.fromEntries([...keys,'fiber'].filter(key=>rows.every(row=>Number.isFinite(row[key])))
+      .map(key=>[key,rows.reduce((total,row)=>total+row[key]*row.amount,0)/recipe.servings]));
+    return [{...recipe,rows,nutrition}];
   });
   for (const name of [...new Set(recipes.map(recipe=>recipe.category))].sort()) category.append(new Option(name,name));
   function render() {
     const query=search.value.trim().toLowerCase();
-    const matches=recipes.filter(recipe=>(!category.value || recipe.category===category.value) &&
-      (!query || [recipe.name,recipe.description,...recipe.rows.map(row=>row.name)].join(' ').toLowerCase().includes(query)));
+    const filters = Object.fromEntries(new FormData(options));
+    const matches=recipes.filter(recipe=>{
+      const n=recipe.nutrition;
+      const dietMatch = !filters.diet || recipe.diet===filters.diet || (filters.diet==='vegetarian' && recipe.diet==='vegan');
+      const energyMatch = !filters.energy || (filters.energy==='lighter' && n.kcal<=350) ||
+        (filters.energy==='moderate' && n.kcal>350 && n.kcal<=550) || (filters.energy==='higher' && n.kcal>550);
+      return dietMatch && energyMatch && (!category.value || recipe.category===category.value) &&
+        (!filters.meal || recipe.meal===filters.meal) && (!filters.prep || recipe.tags?.includes(filters.prep)) &&
+        (!filters.protein || n.protein>=Number(filters.protein)) && (!filters.fiber || n.fiber>=Number(filters.fiber)) &&
+        (!filters.carbs || n.carbs<=Number(filters.carbs)) &&
+        (!filters.minutes || (recipe.activeMinutes ?? Infinity)<=Number(filters.minutes)) &&
+        (!query || [recipe.name,recipe.description,...recipe.rows.map(row=>row.name)].join(' ').toLowerCase().includes(query));
+    });
+    if (filters.order==='protein') matches.sort((a,b)=>b.nutrition.protein-a.nutrition.protein);
+    if (filters.order==='calories') matches.sort((a,b)=>a.nutrition.kcal-b.nutrition.kcal);
+    if (filters.order==='fiber') matches.sort((a,b)=>(b.nutrition.fiber ?? -1)-(a.nutrition.fiber ?? -1));
+    if (filters.order==='minutes') matches.sort((a,b)=>(a.activeMinutes ?? Infinity)-(b.activeMinutes ?? Infinity));
     $('recipe-status').textContent=matches.length ? matches.length+' '+(matches.length===1?'recipe':'recipes') : 'No recipes match your filters.';
     cards.replaceChildren(...matches.map(displayRecipe));
   }
   search.oninput=category.onchange=render;
+  options.oninput=render;
+  options.onsubmit=event=>event.preventDefault();
+  $('recipe-reset').onclick=()=>{
+    options.reset();
+    search.value=category.value='';
+    render();
+  };
+  for (const preset of document.querySelectorAll('[data-preset]')) preset.onclick=()=>{
+    if (preset.dataset.preset==='fiber') {
+      options.elements.fiber.value=8;
+      options.elements.order.value='fiber';
+    } else {
+      options.elements.protein.value=25;
+      options.elements.order.value='protein';
+      if (preset.dataset.preset==='lighter') options.elements.energy.value='lighter';
+    }
+    render();
+  };
   render();
 }).catch(()=>{
   $('recipe-status').textContent='Recipes could not load. Reload the page to try again.';
 });
+let externalRequest;
+$('external-recipes').onsubmit = async event=>{
+  event.preventDefault();
+  const fields = event.target.elements;
+  const query = fields.query.value.trim();
+  if (!query) return;
+  externalRequest?.abort();
+  const controller = externalRequest = new AbortController();
+  const status = $('external-recipe-status');
+  const results = $('external-recipe-results');
+  const params = new URLSearchParams({q:query,limit:'12'});
+  if (fields.calories.value) params.set('max_calories',fields.calories.value);
+  results.replaceChildren();
+  status.textContent='Searching USDA MyPlate Kitchen…';
+  try {
+    const response = await fetch('https://myplate.food/api/v1/recipes?'+params,
+      {credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.any([controller.signal,AbortSignal.timeout(10000)])});
+    if (!response.ok) throw Error();
+    const payload = await response.json();
+    if (controller.signal.aborted) return;
+    const matches = payload.results.filter(recipe=>/^[a-z0-9-]+$/.test(recipe.slug));
+    status.textContent=matches.length ? 'Showing '+matches.length+' of '+payload.total+' USDA results.' : 'No USDA recipes match.';
+    results.replaceChildren(...matches.map(recipe=>{
+      const item = element('li');
+      const link = element('a',recipe.name);
+      link.href='https://myplate.food/recipes/'+recipe.slug;
+      link.target='_blank';
+      link.rel='noopener noreferrer';
+      item.append(link);
+      if (Number.isFinite(recipe.calories)) item.append(' · '+format.format(recipe.calories)+' kcal/serving');
+      return item;
+    }));
+  } catch {
+    if (!controller.signal.aborted) status.textContent='USDA recipe search is unavailable. Try again or browse MyPlate.food.';
+  }
+};

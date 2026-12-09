@@ -4,6 +4,27 @@
 <main class="recipes-page">
 <section class="home-lead compact"><h1>Momentum Recipes</h1><p>Browse recipes, see what goes into each serving, and save the ones you want to make.</p><a class="hero-link" href="diary.html#create-recipe">Create your own recipe <span aria-hidden="true">↗</span></a></section>
 <div class="recipe-filters"><label>Find a recipe<input id="recipe-search" type="search" placeholder="Try banana or chickpeas"></label><label>Category<select id="recipe-category"><option value="">All recipes</option></select></label></div>
+<details class="recipe-filter-panel" open>
+<summary>Diet and nutrition filters</summary>
+<form id="recipe-options" class="recipe-filters">
+<label>Diet<select name="diet" aria-label="Diet"><option value="">Any diet</option><option value="vegetarian">Vegetarian or vegan</option><option value="vegan">Vegan</option><option value="non-veg">Non-veg</option></select></label>
+<label>Meal<select name="meal" aria-label="Meal"><option value="">Any meal</option><option>Breakfast</option><option>Lunch</option><option>Dinner</option></select></label>
+<label>Calories per serving<select name="energy" aria-label="Calories per serving"><option value="">Any calories</option><option value="lighter">Up to 350 kcal</option><option value="moderate">Over 350 to 550 kcal</option><option value="higher">Over 550 kcal</option></select></label>
+<label>Minimum protein (g)<input name="protein" type="number" min="0" step="1" placeholder="e.g. 25"></label>
+<label>Minimum fiber (g)<input name="fiber" type="number" min="0" step="1" placeholder="Any"></label>
+<label>Maximum carbs (g)<input name="carbs" type="number" min="0" step="1" placeholder="Any"></label>
+<label>Maximum active minutes<input name="minutes" type="number" min="1" step="1" placeholder="Any"></label>
+<label>Preparation<select name="prep" aria-label="Preparation"><option value="">Any preparation</option><option>No cook</option><option>Meal prep</option><option>Make ahead</option></select></label>
+<label>Sort by<select name="order" aria-label="Sort by"><option value="">Collection order</option><option value="protein">Most protein</option><option value="calories">Fewest calories</option><option value="fiber">Most fiber</option><option value="minutes">Quickest active time</option></select></label>
+<button id="recipe-reset" type="button">Clear filters</button>
+</form>
+<div class="line recipe-presets"><button type="button" data-preset="protein">25 g+ protein</button><button type="button" data-preset="lighter">Lighter + 25 g protein</button><button type="button" data-preset="fiber">8 g+ fiber</button></div>
+<p><small>Nutrition filters use one serving. Active time excludes chilling. The shortcuts are browse filters, not diet targets.</small></p>
+</details>
 <p id="recipe-status" role="status">Loading recipes…</p><div id="recipe-cards"></div>
-<p class="recipe-credit">Food images are illustrative. Nutrition estimates use the listed ingredients and serving sizes.</p>
+<section class="recipe-explore"><h2>Explore USDA MyPlate Kitchen</h2><p>Search the USDA recipe collection via MyPlate.food. Results link to the source and are separate from Momentum’s diet and macro filters.</p>
+<form id="external-recipes" class="recipe-filters"><label>USDA recipe search<input name="query" type="search" required maxlength="80" placeholder="e.g. chicken or lentil"></label><label>Maximum calories per serving<input name="calories" type="number" min="1" max="5000" placeholder="Optional"></label><button>Search USDA recipes</button></form>
+<p id="external-recipe-status" role="status"></p><ul id="external-recipe-results"></ul>
+<p>More ideas: <a href="https://www.bbcgoodfood.com/recipes/collection/healthy-recipes-for-weight-loss">Good Food’s lighter meals</a> · <a href="https://www.bbcgoodfood.com/recipes/collection/high-protein-recipes">Good Food’s high-protein recipes</a>.</p>
+</section><p class="recipe-credit">Food images are illustrative. Nutrition estimates use the listed ingredients and serving sizes.</p>
 </main><script type="module" src="recipes.js"></script></html>
