@@ -338,4 +338,13 @@ $('restore').onchange = async e => {
     if (confirm('Replace this browser’s diary and goals with this backup?') && save(backup)) { $('preferences').close(); notice('Backup restored'); }
   } catch { notice('This is not a valid Momentum backup.'); }
 };
+const previewPortion = $('preview-portion');
+function updatePreview() {
+  const grams = previewPortion.valueAsNumber;
+  $('preview-energy').value = number(89 * grams / 100);
+  $('preview-weight').value = grams + ' g';
+  $('preview-dial').style.setProperty('--dial-fill', grams / 2.5 + '%');
+}
+previewPortion.addEventListener('input', updatePreview);
+updatePreview();
 render();

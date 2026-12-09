@@ -1,7 +1,24 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#15111b"><title>Momentum · Food diary</title><link rel="stylesheet" href="style.css">
-<header><b>◈ MOMENTUM</b><button id="settings">Goals & backup</button></header>
-<main><div class="heading"><h1>Food diary</h1><div class="dates"><button id="previous" aria-label="Previous day">‹</button><input aria-label="Diary date" id="day" type="date"><button id="next" aria-label="Next day">›</button></div></div>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#181a13"><title>Momentum · Food diary</title><link rel="stylesheet" href="style.css">
+<header><a class="brand" href="#top">MOMENTUM<span></span></a><nav aria-label="Main"><a href="#diary">Diary ↘</a><button id="settings">Goals & backup</button></nav></header>
+<div id="top" class="landing">
+  <section class="hero">
+    <div class="hero-copy"><h1>WHAT'S<br>ON YOUR<br><em>PLATE?</em></h1>
+    <p>A food diary for the meals you actually eat.</p><a href="#diary" class="hero-link">Open food diary <span aria-hidden="true">↘</span></a></div>
+    <div class="preview">
+      <div class="preview-top"><span>Portion preview</span><span>USDA</span></div>
+      <div class="dial" id="preview-dial"><div><output id="preview-energy" for="preview-portion">89</output><span>kcal</span></div></div>
+      <label for="preview-portion">Banana <output id="preview-weight" for="preview-portion">100 g</output></label>
+      <input id="preview-portion" type="range" min="25" max="250" value="100" step="5">
+    </div>
+  </section>
+  <div class="workflow">
+    <article><h2>Find your food.</h2><p>Search the catalog, enter a barcode, or add calories and macros yourself.</p></article>
+    <article><h2>Set the portion.</h2><p>See how the serving size changes your daily calories and macros.</p></article>
+    <article><h2>Keep the good ones.</h2><p>Save meals and recipes to log them again without starting over.</p></article>
+  </div>
+</div>
+<main id="diary" tabindex="-1"><div class="heading"><h2 class="page-title">Food diary</h2><div class="dates"><button id="previous" aria-label="Previous day">‹</button><input aria-label="Diary date" id="day" type="date"><button id="next" aria-label="Next day">›</button></div></div>
 <div class="layout"><aside><section class="energy"><h2>Daily energy</h2><div class="ring" id="ring"><div><strong id="remaining"></strong><small id="energy-label"></small></div></div><p id="energy-detail"></p></section><section><h2>Macros</h2><div id="macros"></div></section></aside><div id="meals"></div></div>
 </main>
 <dialog id="editor"><div class="dialog-head"><h2 id="editor-title">Log food</h2><button aria-label="Close food logger" data-close="editor">×</button></div>
