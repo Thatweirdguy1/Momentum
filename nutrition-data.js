@@ -24,3 +24,9 @@ export const exerciseCalories = (state, day) => (state.exercise?.[day] ?? [])
 export function energyGoal(state, day) {
   return goalsFor(state, day)[0] + (state.includeExerciseCalories ? exerciseCalories(state, day) : 0);
 }
+export function netCarbEstimate(rows) {
+  const eligible = rows.filter(row => row.source?.startsWith('USDA FoodData Central ') &&
+    !row.source.includes('via Food Info') && Number.isFinite(row.carbs) && Number.isFinite(row.fiber) &&
+    row.carbs >= row.fiber);
+  return {count:eligible.length, grams:eligible.reduce((total,row)=>total+(row.carbs-row.fiber)*row.amount,0)};
+}

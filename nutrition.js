@@ -1,4 +1,4 @@
-import {keys, extraNutrients, meals, macroEnergy, storageKey, initial, normalizeMeals, goalsFor, energyGoal, exerciseCalories, mealName} from './nutrition-data.js';
+import {keys, extraNutrients, meals, macroEnergy, storageKey, initial, normalizeMeals, goalsFor, energyGoal, exerciseCalories, mealName, netCarbEstimate} from './nutrition-data.js';
 const $ = id => document.getElementById(id);
 const dayField = $('nutrition-date');
 const rangeField = $('nutrition-range');
@@ -157,6 +157,11 @@ function nutrientView(report) {
       known && goal ? num(Math.abs(goal-total))+' '+unit+(total>goal?' over':'') : '—'];
   }));
   section.append(node('p','A dash indicates missing data or an unset goal. Partial totals may be lower than actual intake.'));
+  const net = netCarbEstimate(report.rows);
+  const netCard = card('Net carb estimate');
+  netCard.append(node('p',net.count ? num(net.grams)+' g · '+net.count+'/'+report.rows.length+' foods with comparable data' :
+    'No foods with comparable total carbohydrate and fiber data.'));
+  netCard.append(node('small','Total carbohydrate minus fiber for supported USDA entries. Sugar alcohols are not subtracted.'));
   const highest = card('Food contributors');
   for (const [key,[label,unit]] of Object.entries(nutrients)) contributor(highest,label,key,unit,report.rows);
   const settings = card('Daily nutrient goals');

@@ -44,7 +44,7 @@ Momentum is working toward the features described in the [MyFitnessPal plan comp
 | Area | Working in Momentum | Still open |
 | --- | --- | --- |
 | Food logging | Search, typed barcode, compatible live barcode camera and photo scanning, spoken multi-food suggestions with explicit gram, ounce, or serving amounts, edit/delete, quick add, recent foods, My Foods, timestamps, and batch logging | Meal identification from photos, broader natural-language quantity parsing and physical-device camera validation |
-| Diary and goals | Daily calories and macros, per-meal macros, water, notes, copy food to another date, gram or percentage targets, weekday and meal calorie goals, copy to multiple dates, seven-day nutrition summary, fasting history, nutrient breakdown with contributors, exercise and measurements | Custom meal names, nutrient targets, net carbs, integrations |
+| Diary and goals | Daily calories and macros, per-meal macros, water, notes, copy food to another date, gram or percentage targets, weekday and meal calorie goals, copy to multiple dates, seven-day nutrition summary, fasting history, nutrient breakdown with contributors, exercise and measurements | Expanded net-carb coverage, exercise-device integrations |
 | Meals and recipes | Save logged foods as meals or recipes, reuse meals, edit ingredient portions and batch yield, import complete Recipe JSON-LD nutrition, schedule meals and generate shopping quantities | Recipe URL import and discovery, automated meal plans, dietary preferences |
 | Data and progress | Local storage, food CSV, JSON backup and restore | Automatic Drive sync, richer progress reports, diary sharing and partner integrations |
 
@@ -106,3 +106,5 @@ Open Nutrition from the homepage or the diary. Switch between Calories, Nutrient
 ![Momentum nutrient report](docs/screenshots/nutrition.png)
 
 In Goals & backup, rename any of the four meal slots while keeping existing food in its original slot. You can opt in to adding reported exercise calories to the daily calorie goal. Macro goals do not change. Exercise and measurements each have a separate CSV export.
+
+Quick Log adds the displayed default portion directly from search results. The diary can copy one meal to another date or meal, and scheduled meals can be logged with their planned quantities. In Goals & backup, choose a dashboard focused on macros, heart nutrients, or carb nutrients. Nutrition reports include a net-carbohydrate estimate for comparable USDA entries with fiber data and show coverage for partial totals.

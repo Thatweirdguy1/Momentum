@@ -1,4 +1,4 @@
-import {keys, labels, extraNutrients, extras, mainMeals, meals, macroEnergy, legacySnacks, normalizeMeals, storageKey, initial, goalsFor, energyGoal, mealName} from './nutrition-data.js';
+import {keys, labels, extraNutrients, extras, mainMeals, meals, macroEnergy, legacySnacks, normalizeMeals, storageKey, initial, goalsFor, energyGoal, mealName, netCarbEstimate} from './nutrition-data.js';
 const $ = id => document.getElementById(id);
 const weekdays = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const measurementTypes = {weight:['Weight','kg'], waist:['Waist','cm'], hips:['Hips','cm'], neck:['Neck','cm']};
@@ -72,6 +72,22 @@ function render() {
     row.append(bar);
     return row;
   }));
+  const dashboard = state.dashboardMode;
+  const supplemental = dashboard === 'heart' ? ['sodium','saturatedFat'] : dashboard === 'carb' ? ['fiber','sugar'] : [];
+  for (const key of supplemental) {
+    const [label,unit] = extraNutrients[key];
+    const known = entries.filter(row=>Number.isFinite(row[key]));
+    const line = document.createElement('p');
+    line.textContent = label + ' · ' + (known.length ? number(known.reduce((total,row)=>total+row[key]*row.amount,0))+' '+unit : 'No data') +
+      (known.length<entries.length ? ' ('+known.length+'/'+entries.length+' foods)' : '');
+    $('macros').append(line);
+  }
+  if (dashboard === 'carb') {
+    const estimate = netCarbEstimate(entries);
+    const line = document.createElement('p');
+    line.textContent = estimate.count ? 'Carbs minus fiber · '+number(estimate.grams)+' g ('+estimate.count+'/'+entries.length+' foods)' : 'Carbs minus fiber · No comparable data';
+    $('macros').append(line);
+  }
   $('meals').replaceChildren(...meals.map((meal, index) => {
     const rows = entries.filter(row => row.meal === meal).sort((a,b) => (a.time || '99').localeCompare(b.time || '99'));
     const section = document.createElement('section');
@@ -90,7 +106,12 @@ function render() {
       breakdown.textContent = sum(rows).slice(1).map((value, i) => labels[i + 1] + ' ' + number(value) + ' g').join(' · ');
       section.append(breakdown);
     }
-    if (rows.length) section.append(button('Save meal or recipe', () => openTemplate(rows)));
+    if (rows.length) {
+      const actions = document.createElement('div');
+      actions.className='line meal-actions';
+      actions.append(button('Save meal or recipe', () => openTemplate(rows)),button('Copy meal',()=>openMealCopy(meal,rows)));
+      section.append(actions);
+    }
     if (!rows.length) {
       const empty = document.createElement('p');
       empty.textContent = 'Nothing logged yet';
@@ -118,6 +139,30 @@ function render() {
     return section;
   }));
 }
+let mealCopy;
+function openMealCopy(meal,rows) {
+  const form = $('copy-meal-form');
+  mealCopy = {day:$('day').value,meal,rows};
+  form.elements.day.value = mealCopy.day;
+  form.elements.meal.replaceChildren(...meals.map(value=>new Option(mealName(state,value),value)));
+  form.elements.meal.value = meal;
+  $('copy-meal-status').textContent = '';
+  $('copy-meal').showModal();
+}
+$('copy-meal-form').onsubmit = event => {
+  event.preventDefault();
+  const day = event.target.elements.day.value;
+  const meal = event.target.elements.meal.value;
+  if (day===mealCopy.day && meal===mealCopy.meal) {
+    $('copy-meal-status').textContent = 'Choose a different date or meal.';
+    return;
+  }
+  const entries = mealCopy.rows.map(row=>({...row, id:crypto.randomUUID(), day, meal}));
+  if (save({...state, entries:[...state.entries,...entries]})) {
+    $('copy-meal').close();
+    notice('Meal copied');
+  }
+};
 function renderActivity() {
   const day = $('day').value;
   const activities = state.exercise?.[day] ?? [];
@@ -157,8 +202,19 @@ function renderPlan() {
   const plans = state.plans?.[day] ?? [];
   $('plan-list').replaceChildren(...plans.map((plan, index) => {
     const item = document.createElement('li');
-    item.append(mealName(state,plan.meal) + ' · ' + plan.name + ' × ' + number(plan.servings) + ' ', button('Remove', () => save({
-      ...state, plans:{...state.plans,[day]:plans.filter((_,i) => i !== index)}
+    const removePlan = () => ({...state.plans,[day]:plans.filter((_,i)=>i!==index)});
+    item.append(mealName(state,plan.meal) + ' · ' + plan.name + ' × ' + number(plan.servings) + ' ', button('Log planned meal',()=>{
+      const scaled = plan.rows.map(food=>({...food,day,meal:plan.meal,time:'',
+        amount:food.amount * plan.servings / plan.yield}));
+      // Split very large quantities so diary entries stay within backup validation bounds.
+      const entries = scaled.flatMap(food=>{
+        const count = Math.ceil(food.amount/1000);
+        return Array.from({length:count},()=>({...food,id:crypto.randomUUID(),amount:food.amount/count}));
+      });
+      if (entries.some(row=>row.amount<.01)) {notice('A planned portion is below the minimum loggable amount.');return;}
+      if (save({...state,plans:removePlan(),entries:[...state.entries,...entries]})) notice('Planned meal logged');
+    }), ' ', button('Remove', () => save({
+      ...state, plans:removePlan()
     })));
     return item;
   }));
@@ -381,7 +437,20 @@ function showResults(rows) {
     energy.textContent = number(row.kcal) + ' kcal';
     item.append(badge, body, energy);
     item.style.setProperty('--row', Math.min(index, 7));
-    return item;
+    if (libraryOnly) return item;
+    const group = document.createElement('div');
+    group.className = 'quick-result';
+    const quick = button('Quick log',()=>{
+      const {suggested,...food} = row;
+      const entry = {...food, id:crypto.randomUUID(), day:$('day').value, meal:$('meal').value,
+        amount:row.amount ?? 1, time:''};
+      if (save({...state,entries:[...state.entries,entry]})) {
+        notice('Logged '+row.name+' to '+mealName(state,entry.meal));
+      }
+    });
+    quick.setAttribute('aria-label','Quick log '+row.name+' ('+number(row.amount ?? 1)+' × '+row.unit+')');
+    group.append(item,quick);
+    return group;
   }));
 }
 function setMode(value) {
@@ -410,13 +479,13 @@ function setMode(value) {
   if (mode === 'favorites') {
     showResults(state.favorites ?? []);
     if (!state.favorites?.length) $('search-status').textContent = 'Use Keep in My Foods to save foods you log often.';
-    for (const [index, result] of [...$('results').querySelectorAll('button')].entries()) {
+    for (const [index, result] of [...$('results').querySelectorAll('.search-result')].entries()) {
       const food = state.favorites[index];
       const remove = button('Remove from My Foods', () => {
         if (save({...state, favorites:state.favorites.filter(item => item !== food)})) setMode('favorites');
       });
       remove.setAttribute('aria-label', 'Remove ' + food.name + ' from My Foods');
-      result.after(remove);
+      (result.closest('.quick-result') ?? result).after(remove);
     }
   }
   if (mode === 'recent') {
@@ -1122,12 +1191,13 @@ $('settings').onclick = () => {
   fillGoals();
   for (const meal of meals) $('diary-preferences').elements.namedItem(meal).value = state.mealNames?.[meal] ?? '';
   $('exercise-goal').checked = !!state.includeExerciseCalories;
+  $('dashboard-mode').value = state.dashboardMode ?? 'macros';
   $('preferences').showModal();
 };
 $('diary-preferences').onsubmit = event => {
   event.preventDefault();
   const mealNames = Object.fromEntries(meals.map(meal=>[meal,event.target.elements.namedItem(meal).value.trim()]).filter(([,name])=>name));
-  if (save({...state, mealNames, includeExerciseCalories:$('exercise-goal').checked})) {
+  if (save({...state, mealNames, includeExerciseCalories:$('exercise-goal').checked, dashboardMode:$('dashboard-mode').value})) {
     $('preferences').close();
     notice('Diary preferences saved');
   }
@@ -1197,6 +1267,7 @@ $('restore').onchange = async e => {
     const ids = new Set();
     const numeric = (n, min, max) => Number.isFinite(n) && n >= min && n <= max;
     if (backup.includeExerciseCalories !== undefined && typeof backup.includeExerciseCalories !== 'boolean') throw Error();
+    if (backup.dashboardMode !== undefined && !['macros','heart','carb'].includes(backup.dashboardMode)) throw Error();
     if (backup.mealNames !== undefined && (!backup.mealNames || typeof backup.mealNames !== 'object' ||
         Array.isArray(backup.mealNames) || !Object.entries(backup.mealNames).every(([meal,name]) =>
           meals.includes(meal) && typeof name === 'string' && name.trim() && name.length <= 40))) throw Error();
